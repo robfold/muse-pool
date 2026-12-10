@@ -84,7 +84,7 @@
   @media(max-width:520px){ .stat{padding:0 13px} .stat b{font-size:.92rem} .stat span{font-size:10.5px} }
 
   /* verified */
-  .verified{position:relative;max-width:600px;margin:34px auto 0;padding:26px 24px 22px;border-radius:26px;
+  .hero-card{position:relative;max-width:600px;margin:34px auto 0;padding:26px 24px 22px;border-radius:26px;
     background:linear-gradient(180deg,rgba(139,92,246,.17),rgba(34,211,238,.05) 62%,rgba(255,255,255,.02));
     border:1px solid rgba(139,92,246,.38);
     box-shadow:0 24px 70px -30px rgba(139,92,246,.75), inset 0 1px 0 rgba(255,255,255,.12)}
@@ -108,7 +108,7 @@
   .btn-primary{color:#08080e;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 12px 30px -14px rgba(139,92,246,.9)}
   .btn-outline{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text)}
   .btn-outline:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2)}
-  .seat{margin-top:20px;padding-top:18px;border-top:1px solid var(--line2)}
+  .seat-block{margin-top:20px;padding-top:18px;border-top:1px solid var(--line2)}
   .seat-top{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;margin-bottom:8px}
   .seat-top b{font-weight:800;color:#d6d9ea}
   .seat-top span{color:var(--muted2)}
@@ -318,7 +318,7 @@
     </section>
 
     <!-- Verified -->
-    <section class="verified" id="verified" aria-labelledby="v-label">
+    <section class="hero-card" id="verified" aria-labelledby="v-label">
       <div class="v-head">
         <span class="v-badge">
           <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M16.7 5.3a1 1 0 0 1 0 1.4l-7.5 7.5a1 1 0 0 1-1.4 0L3.3 9.7a1 1 0 1 1 1.4-1.4l3.8 3.8 6.8-6.8a1 1 0 0 1 1.4 0Z"/></svg>
@@ -341,7 +341,7 @@
         </a>
         <a class="btn btn-outline" href="#draw" data-i18n="v.rotate">다른 코드 뽑기</a>
       </div>
-      <div class="seat">
+      <div class="seat-block">
         <div class="seat-top">
           <b data-i18n="v.seatLeft">약 28자리 남음</b>
           <span data-i18n="v.seatCap">30자리 기준</span>
