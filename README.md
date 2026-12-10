@@ -4,7 +4,7 @@
 
 > 비공식 커뮤니티 프로젝트입니다. Meta·Muse와 아무 제휴 관계가 없습니다.
 
-- 라이브: <https://robfold.github.io/muse-pool/>
+- 라이브: <https://botq.dev/muse>
 - 저장소: <https://github.com/robfold/muse-pool>
 - 가입: <https://muse.ai/join>
 
