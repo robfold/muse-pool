@@ -281,7 +281,7 @@
 </script>
 </head>
 <body>
-<a class="sr" href="#pool">커뮤니티 코드 풀로 바로가기</a>
+<a class="sr" href="#pool" data-i18n="skip">커뮤니티 코드 풀로 바로가기</a>
 
 <header class="site-head">
   <div class="wrap head-in">
@@ -310,8 +310,8 @@
       <h1><span data-i18n="hero.title1">Muse 초대코드,</span><br><span class="grad" data-i18n="hero.title2">돌려 쓰면 계속 나옵니다</span></h1>
       <p class="lead" data-i18n="hero.lead">추천 코드와 커뮤니티 코드를 <strong>순환</strong>시켜 지금 쓸 수 있는 코드 하나를 뽑아 드립니다. 가입 후 <strong>48시간 이내</strong>에 입력하면 나와 코드 주인 모두 <strong>10억 토큰</strong>을 받습니다.</p>
       <div class="stats">
-        <div class="stat"><b>10억</b><span data-i18n="hero.s1">양쪽 모두 토큰 지급</span></div>
-        <div class="stat"><b>48시간</b><span data-i18n="hero.s2">가입 후 입력 기한</span></div>
+        <div class="stat"><b data-i18n="hero.n1">10억</b><span data-i18n="hero.s1">양쪽 모두 토큰 지급</span></div>
+        <div class="stat"><b data-i18n="hero.n2">48시간</b><span data-i18n="hero.s2">가입 후 입력 기한</span></div>
         <div class="stat"><b data-pool-count>—</b><span data-i18n="hero.s3">회전 중인 코드</span></div>
       </div>
     </section>
@@ -548,11 +548,13 @@
   /* ---------------- i18n ---------------- */
   var I18N = {
     ko: {
+      "skip":"커뮤니티 코드 풀로 바로가기",
       "nav.code":"추천 코드","nav.draw":"뽑기","nav.how":"사용법","nav.pool":"코드 풀","nav.faq":"FAQ",
       "hero.pill":"2026.12.10 · 한국 정식 오픈",
       "hero.title1":"Muse 초대코드,",
       "hero.title2":"돌려 쓰면 계속 나옵니다",
       "hero.lead":"추천 코드와 커뮤니티 코드를 <strong>순환</strong>시켜 지금 쓸 수 있는 코드 하나를 뽑아 드립니다. 가입 후 <strong>48시간 이내</strong>에 입력하면 나와 코드 주인 모두 <strong>10억 토큰</strong>을 받습니다.",
+      "hero.n1":"10억","hero.n2":"48시간",
       "hero.s1":"양쪽 모두 토큰 지급","hero.s2":"가입 후 입력 기한","hero.s3":"회전 중인 코드",
       "v.time":"마지막 확인 · 2026.12.10","v.label":"지금 바로 되는 코드",
       "v.copy":"코드 복사","v.join":"muse.ai/join 가입하기","v.rotate":"다른 코드 뽑기",
@@ -618,11 +620,13 @@
       "t.now":"방금","t.min":"{n}분 전","t.hour":"{n}시간 전","t.day":"{n}일 전"
     },
     en: {
+      "skip":"Skip to the community code pool",
       "nav.code":"Top code","nav.draw":"Draw","nav.how":"How it works","nav.pool":"Pool","nav.faq":"FAQ",
       "hero.pill":"Live in Korea · Dec 10, 2026",
       "hero.title1":"A Muse invite code,",
       "hero.title2":"rotated so one always works",
       "hero.lead":"We rotate a featured code and community codes and hand you one that should work now. Redeem it <strong>within 48 hours</strong> of signing up and <strong>both of you get 1B tokens</strong>.",
+      "hero.n1":"1B","hero.n2":"48h",
       "hero.s1":"tokens for both","hero.s2":"to redeem it","hero.s3":"codes in rotation",
       "v.time":"Last checked · Dec 10, 2026","v.label":"Code that works right now",
       "v.copy":"Copy code","v.join":"Join at muse.ai/join","v.rotate":"Draw another",
@@ -725,10 +729,10 @@
     document.title = lang === "ko" ? "Muse 초대코드 로테이션 풀 · 지금 쓰는 코드" : "Muse Invite Code Rotation Pool";
     if(persist){ try{ localStorage.setItem("muse-pool-lang", lang); }catch(e){} }
     renderPool();
+    paintDraw();
+    applySeatWarn();
     renderDrawLabels();
   }
-
-  /* ---------------- toast ---------------- */
   var toastEl = document.getElementById("toast");
   var toastTimer = null;
   function toast(msg){
@@ -878,35 +882,62 @@
   }
 
   var current = null;
+  var reportKind = null;
+  var verifiedWarned = false;
+
+  function hintKeyFor(pick){
+    if(pick.featured) return "draw.hintVerified";
+    if(pick.status === "verified") return "draw.hintCommunityOk";
+    if(pick.status === "doubt") return "draw.hintDoubt";
+    if((Date.now() - new Date(pick.createdAt).getTime()) < 6*3600*1000) return "draw.hintNew";
+    return "draw.hintCommunity";
+  }
+
+  function reportUrl(kind, code){
+    var title = "[" + (kind === "worked" ? "WORKED" : "USED") + "] " + code;
+    var body = lang === "ko"
+      ? "코드: " + code + "\n신고: " + (kind === "worked" ? "정상 동작했습니다." : "이미 사용됐습니다.")
+      : "Code: " + code + "\nReport: " + (kind === "worked" ? "this code worked." : "this code was already used.");
+    return "https://github.com/" + REPO + "/issues/new?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
+  }
+
+  function paintDraw(){
+    if(!current) return;
+    document.getElementById("drawRound").textContent = t("draw.round", {n: rot.draws});
+    document.getElementById("drawCode").textContent = current.code;
+    document.getElementById("drawCopy").setAttribute("data-copy", current.code);
+
+    var badges = "";
+    if(current.featured) badges += '<span class="tag verified">VERIFIED</span>';
+    if(current.status === "verified" && !current.featured) badges += '<span class="tag verified">' + esc(t("pool.badgeVerified")) + '</span>';
+    if(current.status === "doubt") badges += '<span class="tag doubt">' + esc(t("pool.badgeDoubt")) + '</span>';
+    if(current.seats != null) badges += '<span class="tag seat">' + esc(t("pool.seatN", {n:current.seats})) + '</span>';
+    document.getElementById("drawBadges").innerHTML = badges;
+
+    document.getElementById("drawHint").textContent =
+      reportKind ? t(reportKind === "worked" ? "draw.workedThanks" : "draw.usedThanks") : t(hintKeyFor(current));
+
+    document.getElementById("fbWorked").classList.toggle("acted", reportKind === "worked");
+    document.getElementById("fbUsed").classList.toggle("acted", reportKind === "used");
+
+    var rep = document.getElementById("drawReport");
+    if(reportKind){
+      rep.innerHTML = '<a href="' + reportUrl(reportKind, current.code) + '" target="_blank" rel="noopener noreferrer">' + esc(t("draw.reportLink")) + '</a>';
+      rep.hidden = false;
+    }else{
+      rep.hidden = true;
+      rep.innerHTML = "";
+    }
+    renderDrawLabels();
+  }
+
   function showDraw(pick){
     current = pick;
+    reportKind = null;
     document.getElementById("drawIdle").hidden = true;
     var live = document.getElementById("drawLive");
     live.hidden = false;
-
-    document.getElementById("drawRound").textContent = t("draw.round", {n: rot.draws});
-    document.getElementById("drawCode").textContent = pick.code;
-    var copyBtn = document.getElementById("drawCopy");
-    copyBtn.setAttribute("data-copy", pick.code);
-
-    var badges = "";
-    if(pick.featured) badges += '<span class="tag verified">VERIFIED</span>';
-    if(pick.status === "verified" && !pick.featured) badges += '<span class="tag verified">' + esc(t("pool.badgeVerified")) + '</span>';
-    if(pick.status === "doubt") badges += '<span class="tag doubt">' + esc(t("pool.badgeDoubt")) + '</span>';
-    if(pick.seats != null) badges += '<span class="tag seat">' + esc(t("pool.seatN", {n:pick.seats})) + '</span>';
-    document.getElementById("drawBadges").innerHTML = badges;
-
-    var hint = "draw.hintCommunity";
-    if(pick.featured) hint = "draw.hintVerified";
-    else if(pick.status === "verified") hint = "draw.hintCommunityOk";
-    else if(pick.status === "doubt") hint = "draw.hintDoubt";
-    else if((Date.now() - new Date(pick.createdAt).getTime()) < 6*3600*1000) hint = "draw.hintNew";
-    document.getElementById("drawHint").textContent = t(hint);
-
-    var fbW = document.getElementById("fbWorked"), fbU = document.getElementById("fbUsed");
-    fbW.classList.remove("acted"); fbU.classList.remove("acted");
-    document.getElementById("drawReport").hidden = true;
-    renderDrawLabels();
+    paintDraw();
     live.scrollIntoView({behavior:"smooth", block:"nearest"});
   }
 
@@ -927,27 +958,22 @@
     else { rot.used[code] = (rot.used[code] || 0) + 1; }
     saveRot();
     enrich();
-
-    var fbW = document.getElementById("fbWorked"), fbU = document.getElementById("fbUsed");
-    (kind === "worked" ? fbW : fbU).classList.add("acted");
-    document.getElementById("drawHint").textContent = t(kind === "worked" ? "draw.workedThanks" : "draw.usedThanks");
-
-    var rep = document.getElementById("drawReport");
-    var title = "[" + (kind === "worked" ? "WORKED" : "USED") + "] " + code;
-    var body = (lang === "ko" ? "신고: " : "Report: ") + (kind === "worked" ? "worked" : "used") +
-      "\n\n" + (lang === "ko" ? "이 코드가 " + (kind === "worked" ? "정상 동작했습니다." : "이미 사용됐습니다.") : "This code " + (kind === "worked" ? "worked." : "was already used."));
-    rep.innerHTML = '<a href="https://github.com/' + REPO + '/issues/new?title=' + encodeURIComponent(title) +
-      '&body=' + encodeURIComponent(body) + '" target="_blank" rel="noopener noreferrer">' +
-      esc(t("draw.reportLink")) + '</a>';
-    rep.hidden = false;
+    reportKind = kind;
+    paintDraw();
 
     if(code === VERIFIED.code && kind === "used"){
-      document.getElementById("seatNote").textContent = t("v.seatWarn");
-      document.getElementById("seatNote").style.color = "#fcd34d";
-      document.getElementById("seatBar").style.width = "0%";
+      verifiedWarned = true;
+      applySeatWarn();
     }
     renderPool();
-    renderDrawLabels();
+  }
+
+  function applySeatWarn(){
+    if(!verifiedWarned) return;
+    var note = document.getElementById("seatNote");
+    note.textContent = t("v.seatWarn");
+    note.style.color = "#fcd34d";
+    document.getElementById("seatBar").style.width = "0%";
   }
 
   /* ---------------- pool render ---------------- */
