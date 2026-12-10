@@ -1,0 +1,68 @@
+# Muse 초대코드 로테이션 풀 (Muse Invite Code Rotation Pool)
+
+메타 뮤즈(Meta Muse) 초대코드를 **돌려 쓰는** 1페이지 웹앱입니다. 방문자는 지금 쓸 수 있는 코드를 뽑아 복사하고, 성공·실패를 신고하고, 자기 코드를 풀에 올릴 수 있습니다.
+
+> 비공식 커뮤니티 프로젝트입니다. Meta·Muse와 아무 제휴 관계가 없습니다.
+
+- 라이브: <https://robfold.github.io/muse-pool/>
+- 저장소: <https://github.com/robfold/muse-pool>
+- 가입: <https://muse.ai/join>
+
+## 무엇을 하나요
+
+| 영역 | 동작 |
+| --- | --- |
+| **추천(Verified) 코드** | `JFT6BL`을 상단에 고정. 남은 자리 추정치·복사 버튼·가입 링크 제공 |
+| **뽑기(로테이션)** | 추천 코드 1개 + 커뮤니티 코드를 "가장 오래 안 나온 순서"로 한 바퀴씩 회전 |
+| **신고** | 뽑은 코드가 됐는지/안 됐는지 기록. 이 브라우저에 즉시 반영, GitHub 이슈로 전체 공유 |
+| **코드 풀** | 공유된 코드 목록·검색·복사·상태 배지(검증 / NEW / 실패 1회 / 종료) |
+| **코드 올리기** | 6자리 검증 후 GitHub 이슈 작성 화면으로 연결(제목 = 코드) |
+| **언어** | 한국어 / 영어 토글 (브라우저 언어 자동 감지, 선택은 localStorage 저장) |
+
+## 로테이션 규칙 (그대로 구현되어 있습니다)
+
+1. **순서** — 가장 오래 뽑히지 않은 코드부터. 후보를 모두 한 번씩 보여 주면 처음부터 다시 돕니다.
+2. **추천** — `JFT6BL`은 매 사이클 한 번씩 후보에 들어갑니다.
+3. **가중치** — 성공 신고가 있는 코드를 같은 순서 안에서 먼저 보여 줍니다.
+4. **제외** — 실패 신고가 2회 누적된 코드(또는 이슈가 닫힌 코드)는 회전에서 빠지고 "지난 코드"로 내려갑니다.
+5. **연속 방지** — 다른 후보가 있으면 같은 코드를 연달아 주지 않습니다.
+
+신고 집계는 `이 기기 신고 × 2 + GitHub 신고 × 1`입니다. 방문자 한 명의 실수(입력 오타 등)가 코드를 바로 죽이지 않게 하려는 가중치입니다.
+
+로테이션 상태(각 코드를 마지막으로 보여 준 시각, 뽑은 횟수, 내 신고)는 `localStorage`의 `muse-rot` 키에만 저장됩니다. 서버도 계정도 없습니다.
+
+## 코드 공유하기
+
+풀은 **GitHub Issues를 데이터베이스로** 씁니다. 읽기는 인증이 필요 없습니다.
+
+- **코드 등록** — [새 이슈](https://github.com/robfold/muse-pool/issues/new)에서 제목을 6자리 코드로, 본문에 `남은 자리: 28` 같은 한 줄을 적습니다.
+- **신고** — 제목을 `[WORKED] ABC123` 또는 `[USED] ABC123` 형식으로 남깁니다. 페이지가 이 제목을 집계합니다.
+- 이슈를 **닫으면** 그 코드는 종료로 처리되어 회전에서 빠집니다.
+
+## 개인정보
+
+페이지와 저장소에는 어떤 개인정보도 넣지 않습니다. 코드 6자리 외에는 이름·이메일·핸들·IP를 수집하거나 저장하지 않고, 방문자 상태는 각자 브라우저에만 남습니다.
+
+## 로컬에서 열기
+
+빌드 없음, 의존성 없음. `index.html` 하나입니다.
+
+```bash
+git clone https://github.com/robfold/muse-pool.git
+cd muse-pool
+python3 -m http.server 8000   # http://localhost:8000
+```
+
+`file://`로 열어도 화면은 뜨지만, GitHub API 호출과 클립보드는 `http(s)`에서만 안정적으로 동작합니다.
+
+## 배포
+
+GitHub Pages (branch `main`, root). `.nojekyll`이 있어 Jekyll 처리를 건너뜁니다.
+
+## English
+
+A single-page rotation pool for Meta Muse invite codes. Press **Draw a code** and the pool returns the code you have not seen for the longest time — the featured code `JFT6BL` comes up once per cycle, success-reported codes go first, and codes with two failure reports drop out of the rotation. Submit your own code (title = the 6-character code on a GitHub issue) and report `[WORKED] CODE` or `[USED] CODE`. No accounts, no tracking: rotation state lives in your browser's `localStorage`. Unofficial project, not affiliated with Meta.
+
+## 라이선스 / License
+
+MIT

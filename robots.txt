@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://robfold.github.io/muse-pool/sitemap.xml
