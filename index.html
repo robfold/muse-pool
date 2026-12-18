@@ -800,11 +800,16 @@
     var fields = [issue.title || "", issue.body || ""];
     for(var i=0;i<fields.length;i++){
       var text = fields[i].replace(/https?:\/\/\S+/gi, "").replace(/[*`]/g, "");
-      var match = text.match(/(?:^|\s|\[)(?:invite\s+codes?|codes?|(?:초대\s*)?코드|邀请码|邀請碼|\[invite\])[\s\]:：-]+([a-z0-9]{6}(?:\s*[,/]\s*[a-z0-9]{6})*)(?![a-z0-9])/i)
-        || text.match(/^\s*([a-z0-9]{6})\s*$/im)
-        || text.match(/^\s*([A-Z0-9]{6})(?=\s|[,，。—-])/);
-      if(!match) continue;
-      var found = match[1].toUpperCase().split(/\s*[,/]\s*/).filter(function(code){
+      var labelled = text.match(/(?:^|\s|\[)(?:invite\s+codes?|codes?|(?:초대\s*)?코드|邀请码|邀請碼|\[invite\])[\s\]:：-]+([a-z0-9]{6}(?:\s*[,/，、]\s*[a-z0-9]{6})*)(?![a-z0-9])/i);
+      var leading = text.match(/^\s*([A-Z0-9]{6})(?=\s|[,，。—-])/);
+      var values = labelled ? labelled[1].split(/\s*[,/，、]\s*/) : [];
+      // Contributors also post one code per line, often as a Markdown list.
+      text.split(/\r?\n/).forEach(function(line){
+        var item = line.match(/^\s*(?:(?:[-+•]|\d+[.)])\s+)?([a-z0-9]{6})\s*$/i);
+        if(item) values.push(item[1]);
+      });
+      if(!values.length && leading) values.push(leading[1]);
+      var found = Array.from(new Set(values.map(function(code){ return code.toUpperCase(); }))).filter(function(code){
         return !/^(INVITE|REDEEM|TOKENS|REWARD|WITHIN|PLEASE|SHARED|SIGNUP|UNUSED|WORKED)$/.test(code);
       });
       if(found.length) return found;
