@@ -114,6 +114,7 @@
   .seat-top span{color:var(--muted2)}
   .seat-bar{height:8px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
   .seat-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 16px rgba(34,211,238,.6)}
+  #museTools{display:inline-block;margin-top:12px;padding:4px 0;color:var(--accent2);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
   .seat-note{margin:9px 0 0;font-size:11.5px;color:var(--muted2);line-height:1.6}
 
   /* sections */
@@ -348,6 +349,7 @@
         </div>
         <div class="seat-bar" role="img" aria-label="remaining seats"><i id="seatBar" style="width:93%"></i></div>
         <p class="seat-note" id="seatNote" data-i18n="v.seatNote">남은 자리는 마지막 확인 시점의 추정치이고, 초대코드는 선착순으로 소진됩니다. 실패하면 아래 뽑기나 코드 풀의 다른 코드를 쓰세요.</p>
+        <a id="museTools" data-i18n="v.tools" href="https://lovedbyagents.com/?screen=assistants&amp;assistant=muse&amp;utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=muse_pool" referrerpolicy="no-referrer">뮤즈로 쓸 도구 찾기 · Loved by Agents →</a>
       </div>
     </section>
 
@@ -560,6 +562,7 @@
       "v.time":"마지막 확인 · 2026.12.10","v.label":"지금 바로 되는 코드",
       "v.copy":"코드 복사","v.join":"muse.ai/join 가입하기","v.rotate":"다른 코드 뽑기",
       "v.seatLeft":"약 28자리 남음","v.seatCap":"30자리 기준",
+      "v.tools":"뮤즈로 쓸 도구 찾기 · Loved by Agents →",
       "v.seatNote":"남은 자리는 마지막 확인 시점의 추정치이고, 초대코드는 선착순으로 소진됩니다. 실패하면 아래 뽑기나 코드 풀의 다른 코드를 쓰세요.",
       "v.seatWarn":"이 기기에서 이 코드가 실패했다는 신고가 있어요. 다른 코드도 함께 시도해 보세요.",
       "draw.kicker":"ROTATION","draw.title":"코드 뽑기",
@@ -632,6 +635,7 @@
       "v.time":"Last checked · Dec 10, 2026","v.label":"Code that works right now",
       "v.copy":"Copy code","v.join":"Join at muse.ai/join","v.rotate":"Draw another",
       "v.seatLeft":"~28 seats left","v.seatCap":"of 30",
+      "v.tools":"Find tools for Muse · Loved by Agents →",
       "v.seatNote":"Seats are an estimate from the last check and codes run out first come, first served. If it fails, draw another code below.",
       "v.seatWarn":"You reported this code as failed on this device. Try another one too.",
       "draw.kicker":"ROTATION","draw.title":"Draw a code",
@@ -718,6 +722,8 @@
   function applyLang(next, persist){
     lang = next === "en" ? "en" : "ko";
     document.documentElement.lang = lang;
+    var tools = document.getElementById("museTools");
+    if(tools) tools.pathname = lang === "en" ? "/en/" : "/";
     var nodes = document.querySelectorAll("[data-i18n]");
     for(var i=0;i<nodes.length;i++){
       var key = nodes[i].getAttribute("data-i18n");
@@ -787,19 +793,23 @@
   var searchEl = document.getElementById("searchInput");
   var refreshBtn = document.getElementById("refreshBtn");
 
-  var CODE_RE = /(?:^|[^A-Z0-9])([A-Z0-9]{6})(?![A-Z0-9])/;
-  var REPORT_RE = /^\s*\[(USED|WORKED|FAIL|OK)\]\s*([A-Z0-9]{6})/i;
+  var REPORT_RE = /^\s*\[(USED|WORKED|FAIL|OK)\]\s*([A-Z0-9]{6})(?![A-Z0-9])/i;
 
-  function codeFromIssue(issue){
-    var src = [issue.title || "", issue.body || ""];
-    for(var i=0;i<src.length;i++){
-      var up = src[i].toUpperCase();
-      var m = up.match(/CODE\s*[:：]\s*([A-Z0-9]{6})/);
-      if(m) return m[1];
-      m = up.match(CODE_RE);
-      if(m) return m[1];
+  function codesFromIssue(issue){
+    // Read fields, not arbitrary six-letter words in the surrounding prose.
+    var fields = [issue.title || "", issue.body || ""];
+    for(var i=0;i<fields.length;i++){
+      var text = fields[i].replace(/https?:\/\/\S+/gi, "").replace(/[*`]/g, "");
+      var match = text.match(/(?:^|\s|\[)(?:invite\s+codes?|codes?|(?:초대\s*)?코드|邀请码|邀請碼|\[invite\])[\s\]:：-]+([a-z0-9]{6}(?:\s*[,/]\s*[a-z0-9]{6})*)(?![a-z0-9])/i)
+        || text.match(/^\s*([a-z0-9]{6})\s*$/im)
+        || text.match(/^\s*([A-Z0-9]{6})(?=\s|[,，。—-])/);
+      if(!match) continue;
+      var found = match[1].toUpperCase().split(/\s*[,/]\s*/).filter(function(code){
+        return !/^(INVITE|REDEEM|TOKENS|REWARD|WITHIN|PLEASE|SHARED|SIGNUP|UNUSED|WORKED)$/.test(code);
+      });
+      if(found.length) return found;
     }
-    return "";
+    return [];
   }
   function seatsFromIssue(issue){
     var m = (issue.body || "").match(/(?:seats?|remaining|남은\s*자리)\s*[:：]?\s*(\d{1,2})/i);
@@ -1044,19 +1054,36 @@
     }
   }
 
+  async function fetchPoolIssues(){
+    var url = "https://api.github.com/repos/" + REPO + "/issues?state=all&per_page=100&sort=created&direction=desc";
+    var issues = new Map();
+    var timeout = typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(30000) : undefined;
+    for(var page=1; ;page++){
+      var res = await fetch(url + "&page=" + page, {
+        headers:{ "Accept":"application/vnd.github+json" }, cache:"no-store", signal:timeout
+      });
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      var list = await res.json();
+      if(!Array.isArray(list)) throw new Error("bad payload");
+      // New submissions can shift the page boundary. Count each report once.
+      var before = issues.size;
+      list.forEach(function(i){ if(!issues.has(i.number)) issues.set(i.number, i); });
+      var link = res.headers.get("Link");
+      if(link ? !link.includes('rel="next"') : list.length < 100) break;
+      if(issues.size === before) throw new Error("repeated page");
+    }
+    return Array.from(issues.values());
+  }
+
   function loadPool(){
+    if(refreshBtn.disabled) return;
+    refreshBtn.disabled = true;
     poolState = "loading";
     renderPool();
     refreshBtn.classList.add("spin");
 
-    fetch("https://api.github.com/repos/" + REPO + "/issues?state=all&per_page=100&sort=created&direction=desc",
-          { headers:{ "Accept":"application/vnd.github+json" }, cache:"no-store" })
-      .then(function(res){
-        if(!res.ok) throw new Error("HTTP " + res.status);
-        return res.json();
-      })
+    fetchPoolIssues()
       .then(function(list){
-        if(!Array.isArray(list)) throw new Error("bad payload");
         rawCodes = []; globalReports = { used:{}, worked:{} };
         list.forEach(function(i){
           if(i.pull_request) return;
@@ -1068,9 +1095,11 @@
             globalReports[kind][rc] = (globalReports[kind][rc] || 0) + 1;
             return;
           }
-          var code = codeFromIssue(i);
-          if(!code || code === VERIFIED.code) return;
-          rawCodes.push({ code:code, createdAt:i.created_at, seats:seatsFromIssue(i), closed:i.state === "closed", url:i.html_url });
+          if(/^\s*\[(USED|WORKED|FAIL|OK)\]/i.test(title)) return;
+          codesFromIssue(i).forEach(function(code){
+            if(code === VERIFIED.code) return;
+            rawCodes.push({ code:code, createdAt:i.created_at, seats:seatsFromIssue(i), closed:i.state === "closed", url:i.html_url });
+          });
         });
         // de-duplicate, newest wins
         var seen = {};
@@ -1083,6 +1112,7 @@
       })
       .catch(function(){ poolState = "error"; })
       .then(function(){
+        refreshBtn.disabled = false;
         refreshBtn.classList.remove("spin");
         renderPool();
         renderDrawLabels();
