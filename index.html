@@ -541,6 +541,8 @@
 <script>
 (function(){
   "use strict";
+  if(window.musePoolInitialized) return;
+  window.musePoolInitialized = true;
 
   var REPO = "robfold/muse-pool";
   var SITE = "https://robfold.github.io/muse-pool/";
@@ -699,6 +701,59 @@
   };
 
   var lang = "ko";
+
+  /* Visit-only transport. No SDK, autocapture, profiles, cookies, or URL fields.
+     Explicit adapters remain available for offline tests and disabling collection. */
+  function captureVisit(event, properties){
+    if(event !== "muse_pool_view") return;
+    // Restrict collection to this production page. Staging must not add traffic.
+    if(window.location.origin !== "https://robfold.github.io" ||
+       !/^\/muse-pool\/(?:index\.html)?$/.test(window.location.pathname)) return;
+    if(typeof window.crypto.randomUUID !== "function") return;
+    var storageKey = "muse-pool-anonymous-v1";
+    var uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+    var visitor;
+    // Fail closed if stable anonymous identity cannot be stored; do not inflate UV.
+    try{
+      visitor = localStorage.getItem(storageKey);
+      if(!uuidPattern.test(visitor || "")){
+        visitor = window.crypto.randomUUID();
+        localStorage.setItem(storageKey, visitor);
+      }
+      if(localStorage.getItem(storageKey) !== visitor) return;
+    }catch(e){ return; }
+    var payload = {
+      api_key: "phc_nJFNYWt2YkFoUh7KesQuHucjxPht4Eq8mWYz79oxgFhJ",
+      event: "muse_pool_view",
+      distinct_id: "github_pages:" + visitor,
+      uuid: window.crypto.randomUUID(),
+      properties: {
+        source: "github_pages", language: properties.language,
+        $process_person_profile: false, $geoip_disable: true, $ip: "0.0.0.0"
+      }
+    };
+    // No automatic retry: an uncertain response must not create another event.
+    return fetch("https://us.i.posthog.com/i/v0/e/?ip=0", {
+      method: "POST", headers: {"Content-Type":"application/json"},
+      body: JSON.stringify(payload), credentials: "omit", referrerPolicy: "no-referrer",
+      keepalive: true
+    });
+  }
+  function measure(event){
+    try{
+      var metrics = window.musePoolMetrics || {enabled:true, capture:captureVisit};
+      if(!metrics || metrics.enabled !== true || typeof metrics.capture !== "function") return;
+      if(event !== "muse_pool_view" && metrics.captureActions !== true) return;
+      if(navigator.globalPrivacyControl === true || navigator.doNotTrack === "1" ||
+         navigator.doNotTrack === "yes" || navigator.msDoNotTrack === "1" ||
+         window.doNotTrack === "1") return;
+      if(navigator.webdriver === true || /bot|crawler|spider|headless|preview/i.test(navigator.userAgent || "")) return;
+      if(window.musePoolVerification === true) return;
+      var result = metrics.capture(event, {source:"github_pages", language:lang});
+      if(result && typeof result.catch === "function") result.catch(function(){});
+    }catch(e){ /* Measurement must never interrupt page actions. */ }
+  }
+
   function t(key, vars){
     var s = (I18N[lang] && I18N[lang][key]) || I18N.ko[key] || key;
     if(vars) for(var k in vars){ s = s.split("{" + k + "}").join(vars[k]); }
@@ -761,7 +816,9 @@
     return ok;
   }
   function copyText(text, btn){
+    if(!text) return;
     var done = function(){
+      measure("muse_code_copy_success");
       toast(t("pool.copied", {code:text}));
       if(btn){ btn.classList.add("done"); setTimeout(function(){ btn.classList.remove("done"); }, 1600); }
     };
@@ -1189,6 +1246,8 @@
     window.open("https://github.com/" + REPO + "/issues/new?title=" + encodeURIComponent(code) +
                 "&body=" + encodeURIComponent(issueBody(code, seatSel.value || "")),
                 "_blank", "noopener,noreferrer");
+    // This records the opening action, not issue creation or popup delivery.
+    measure("muse_issue_open");
     toast(t("sub.opened"));
   });
 
@@ -1204,6 +1263,16 @@
     }
   });
 
+  var museTools = document.getElementById("museTools");
+  if(museTools){
+    museTools.addEventListener("click", function(ev){
+      if(!ev.defaultPrevented) measure("muse_tools_click");
+    });
+    museTools.addEventListener("auxclick", function(ev){
+      if(ev.button === 1 && !ev.defaultPrevented) measure("muse_tools_click");
+    });
+  }
+
   /* ---------------- init ---------------- */
   document.querySelectorAll(".lang button").forEach(function(b){
     b.addEventListener("click", function(){ applyLang(b.getAttribute("data-lang"), true); });
@@ -1212,6 +1281,7 @@
   try{ saved = localStorage.getItem("muse-pool-lang"); }catch(e){}
   if(!saved) saved = (navigator.language || "ko").toLowerCase().indexOf("ko") === 0 ? "ko" : "en";
   applyLang(saved, false);
+  measure("muse_pool_view");
   loadPool();
 })();
 </script>
