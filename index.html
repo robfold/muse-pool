@@ -706,6 +706,13 @@
      checking privacy and verification signals, never from a third-party CDN. */
   var metricsKey = "phc_nJFNYWt2YkFoUh7KesQuHucjxPht4Eq8mWYz79oxgFhJ";
   function measurementExcluded(){
+    // Verification query flags must stop the SDK before any identifier is created.
+    if(window.location){
+      var verificationQuery = new URL(window.location.href).searchParams;
+      if(["muse_pool_test", "muse_pool_verification", "qa"].some(function(name){
+        return verificationQuery.getAll(name).indexOf("1") !== -1;
+      })) return true;
+    }
     if(navigator.globalPrivacyControl === true || navigator.doNotTrack === "1" ||
        navigator.doNotTrack === "yes" || navigator.msDoNotTrack === "1" || window.doNotTrack === "1") return true;
     if(navigator.webdriver === true || /bot|crawler|spider|headless|preview/i.test(navigator.userAgent || "")) return true;

@@ -51,3 +51,18 @@ test('fresh document reuses SDK anonymous identity and has fresh UUID',async()=>
 
 for(const method of ['saved','gpc','verification'])test('queued retry respects later '+method,async()=>{const b=await boot({status:503});try{const q=b.w.posthog._retryQueue;assert.equal(q._queue.length,1);if(method==='saved')b.w.localStorage.setItem('muse_pool_consent','0');if(method==='gpc')Object.defineProperty(b.w.navigator,'globalPrivacyControl',{value:true});if(method==='verification')b.w.__MUSE_POOL_TEST__=true;q._queue[0].retryAt=0;q._flush();await tick();assert.equal(b.requests.length,1);assert.equal(q._queue.length,0)}finally{b.close()}});
 test('English and private form input never add automatic properties',async()=>{const b=await boot({saved:{'muse-pool-lang':'en'}});try{b.w.document.getElementById('codeInput').value='SECRET';b.w.document.dispatchEvent(new b.w.Event('click'));await tick();assert.equal(b.requests.length,1);assert.equal(payload(b.requests[0]).properties.lang,'en');assert.doesNotMatch(b.requests[0].init.body,/SECRET|PRIVATE/)}finally{b.close()}});
+
+for(const name of ['muse_pool_test','muse_pool_verification','qa']){
+ for(const query of [name+'=1',name+'=0&'+name+'=1'])test(query+' blocks real SDK before load',async()=>{
+  const b=await boot({url:'https://robfold.github.io/muse-pool/?'+query,nav:{webdriver:false,userAgent:'Mozilla/5.0 Chrome/159.0.0.0 Safari/537.36'}});
+  try{assert.equal(b.loads.length,0);assert.equal(b.requests.length,0);assert.equal(b.w.posthog,undefined);assert.ok(b.w.document.querySelector('[data-lang="en"]'));}finally{b.close()}
+ });
+ test(name+'=0 remains a normal visit',async()=>{
+  const b=await boot({url:'https://robfold.github.io/muse-pool/?'+name+'=0',nav:{webdriver:false,userAgent:'Mozilla/5.0 Chrome/159.0.0.0 Safari/537.36'}});
+  try{assert.equal(b.loads.length,1);assert.equal(b.requests.length,1);assert.equal(payload(b.requests[0]).properties.source,'github_pages');}finally{b.close()}
+ });
+}
+for(const lang of ['ko','en'])test('normal '+lang+' visit control without automation exclusion',async()=>{
+ const b=await boot({url:'https://robfold.github.io/muse-pool/',saved:{'muse-pool-lang':lang},nav:{webdriver:false,userAgent:'Mozilla/5.0 Chrome/159.0.0.0 Safari/537.36'}});
+ try{assert.equal(b.loads.length,1);assert.equal(b.requests.length,1);assert.equal(payload(b.requests[0]).properties.lang,lang);}finally{b.close()}
+});
