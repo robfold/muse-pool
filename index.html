@@ -10,14 +10,14 @@
 <link rel="canonical" href="https://robfold.github.io/muse-pool/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Muse Pool">
-<meta property="og:title" content="Muse 초대코드 로테이션 풀 · 지금 쓰는 코드">
-<meta property="og:description" content="추천 코드 1개 + 커뮤니티 코드를 순환하며 뽑아 주는 초대코드 풀. 가입 후 48시간 안에 입력하면 양쪽 모두 10억 토큰.">
+<meta property="og:title" content="Muse Invite Code Pool — working codes, rotated">
+<meta property="og:description" content="Draw a Muse invite code that still works, report success or failure, and share yours. Free, unofficial, no sign-up.">
 <meta property="og:url" content="https://robfold.github.io/muse-pool/">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Muse 초대코드 로테이션 풀">
-<meta name="twitter:description" content="지금 쓸 수 있는 초대코드를 뽑아 쓰세요. 성공·실패 신고로 풀이 계속 스스로 정리됩니다.">
+<meta name="twitter:title" content="Muse Invite Code Pool — working codes, rotated">
+<meta name="twitter:description" content="Draw a Muse invite code that still works, report success or failure, and share yours. Free, unofficial, no sign-up.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Helvetica,Arial,sans-serif' font-size='34' font-weight='bold' fill='%2309090f' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
 <style>
   :root{
@@ -248,6 +248,13 @@
   .btn-ghost{border:1px solid var(--line);background:transparent;color:var(--muted);height:42px;font-size:13px;font-weight:600}
   .btn-ghost:hover{color:var(--text);background:rgba(255,255,255,.05)}
   .privacy{margin:12px 0 0;font-size:11.5px;color:var(--muted2);line-height:1.6}
+  .pool-by{margin-top:8px}
+  .copy-note{max-width:640px;margin:12px auto 0;padding:0 4px;text-align:center;font-size:12.5px;color:var(--muted2);line-height:1.65}
+  .copy-note a,.draw-star a,.pool-by a,.foot-credit a{color:#a5b4fc;border-bottom:1px solid rgba(165,180,252,.4)}
+  .copy-note a:hover,.draw-star a:hover,.pool-by a:hover,.foot-credit a:hover{color:var(--text);border-color:rgba(255,255,255,.4)}
+  .draw-star{display:block;margin-top:8px;color:var(--muted2);font-size:12px;line-height:1.65}
+  .foot-meta{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;gap:4px 12px;margin:0}
+  .foot-credit{color:var(--muted2)}
 
   /* faq */
   .faq{max-width:780px;margin:0 auto;display:grid;gap:9px}
@@ -352,6 +359,7 @@
         <a id="museTools" data-i18n="v.tools" href="https://lovedbyagents.com/?screen=assistants&amp;assistant=muse&amp;utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=muse_pool" referrerpolicy="no-referrer">뮤즈로 쓸 도구 찾기 · Loved by Agents →</a>
       </div>
     </section>
+    <p class="copy-note" id="copyNoteVerified" hidden data-i18n="copy.star"><a href="https://github.com/robfold/muse-pool" target="_blank" rel="noopener">복사했습니다. 무료로 운영 중인 풀입니다 — 도움이 됐다면 GitHub ⭐로 응원해 주세요.</a></p>
 
     <!-- Rotation -->
     <section class="section" id="draw">
@@ -396,6 +404,7 @@
           <p class="dl-report" id="drawReport" hidden></p>
         </div>
       </div>
+      <p class="copy-note" id="copyNoteDraw" hidden data-i18n="copy.star"><a href="https://github.com/robfold/muse-pool" target="_blank" rel="noopener">복사했습니다. 무료로 운영 중인 풀입니다 — 도움이 됐다면 GitHub ⭐로 응원해 주세요.</a></p>
       <div class="rules">
         <div class="rule"><b data-i18n="rules.1t">순서</b><p data-i18n="rules.1d">가장 오래 뽑히지 않은 코드부터. 한 바퀴 돌면 다시 처음부터.</p></div>
         <div class="rule"><b data-i18n="rules.2t">추천</b><p data-i18n="rules.2d">검증된 추천 코드는 매 사이클 한 번씩 포함됩니다.</p></div>
@@ -460,6 +469,7 @@
             <summary><span data-i18n="pool.past">지난 코드 (사용됐거나 만료됨)</span></summary>
             <div class="list past" id="pastList" style="margin-top:10px;max-height:240px"></div>
           </details>
+          <p class="copy-note" id="copyNotePool" hidden data-i18n="copy.star"><a href="https://github.com/robfold/muse-pool" target="_blank" rel="noopener">복사했습니다. 무료로 운영 중인 풀입니다 — 도움이 됐다면 GitHub ⭐로 응원해 주세요.</a></p>
           <noscript><p class="state">코드 목록을 보려면 자바스크립트가 필요합니다. 위의 추천 코드는 그대로 사용할 수 있어요.</p></noscript>
         </div>
 
@@ -484,6 +494,7 @@
             <button class="btn btn-primary" type="submit" id="submitBtn" data-i18n="sub.submit">GitHub로 코드 올리기</button>
             <button class="btn btn-ghost" type="button" id="templateBtn" data-i18n="sub.template">공유용 문구 복사</button>
             <p class="privacy" data-i18n="sub.privacy">이름·이메일·핸들은 적지 마세요. 코드만 공개됩니다. 코드를 올리려면 GitHub 계정이 필요하고, 새 창의 이슈 화면에서 등록을 눌러야 반영됩니다.</p>
+            <p class="privacy pool-by" data-i18n="sub.by">robfold가 운영하는 코드 풀입니다 — 다른 작은 도구 보기: <a href="https://robfold.dev" target="_blank" rel="noopener">robfold.dev</a></p>
           </form>
         </div>
       </div>
@@ -532,7 +543,7 @@
 <footer>
   <div class="wrap f-in">
     <p class="disclaimer" data-i18n="foot.left">비공식 커뮤니티 페이지입니다. Meta·Muse와 제휴 관계가 없으며, 가입과 초대코드 입력은 <a href="https://muse.ai/join" target="_blank" rel="noopener noreferrer">muse.ai</a>에서 직접 진행하세요.</p>
-    <p><a href="https://github.com/robfold/muse-pool" target="_blank" rel="noopener noreferrer" data-i18n="foot.repo">코드 풀 저장소</a></p>
+    <p class="foot-meta"><a href="https://github.com/robfold/muse-pool" target="_blank" rel="noopener noreferrer" data-i18n="foot.repo">코드 풀 저장소</a><span class="foot-credit" data-i18n="foot.credit">제작 robfold · <a href="https://robfold.dev" target="_blank" rel="noopener">robfold.dev</a> · <a href="https://x.com/robfold" target="_blank" rel="noopener">@robfold</a></span></p>
   </div>
 </footer>
 
@@ -580,6 +591,7 @@
       "draw.workedThanks":"사용 성공으로 표시했습니다. 이 사이트·브라우저에만 반영하며 저장은 확인할 수 없습니다. GitHub에는 공유하지 않았습니다.",
       "draw.usedThanks":"이미 사용됨으로 표시했습니다. 이 사이트·브라우저에만 반영하며 저장은 확인할 수 없습니다. GitHub에는 공유하지 않았습니다.",
       "draw.reportLink":"다른 사람에게도 알리기 → GitHub에 신고 남기기",
+      "draw.star":"성공했나요? GitHub ⭐ 하나가 다음 사람의 코드 탐색을 돕습니다 → <a href=\"https://github.com/robfold/muse-pool\" target=\"_blank\" rel=\"noopener\">⭐ robfold/muse-pool</a>",
       "draw.empty":"회전 풀에 코드가 없습니다.","draw.emptyDesc":"아래에서 코드를 올리면 바로 회전에 들어갑니다.",
       "rules.1t":"순서","rules.1d":"가장 오래 뽑히지 않은 코드부터. 한 바퀴 돌면 다시 처음부터.",
       "rules.2t":"추천","rules.2d":"검증된 추천 코드는 매 사이클 한 번씩 포함됩니다.",
@@ -600,11 +612,13 @@
       "pool.retry":"다시 시도","pool.new":"NEW","pool.seatN":"{n}자리",
       "pool.badgeVerified":"검증","pool.badgeDoubt":"실패 1회","pool.badgeUsed":"종료",
       "pool.copied":"{code} 복사됨","pool.copyFail":"복사하지 못했습니다. 코드를 직접 선택해 주세요.",
+      "copy.star":"<a href=\"https://github.com/robfold/muse-pool\" target=\"_blank\" rel=\"noopener\">복사했습니다. 무료로 운영 중인 풀입니다 — 도움이 됐다면 GitHub ⭐로 응원해 주세요.</a>",
       "sub.title":"내 코드 올리기","sub.code":"초대 코드 (6자리)",
       "sub.codeHint":"영문 대문자와 숫자 6자리. Muse 앱 설정에서 확인할 수 있어요.",
       "sub.codeErr":"6자리 영문·숫자 코드가 아닙니다.","sub.seats":"남은 자리 (선택)","sub.seatUnknown":"모름",
       "sub.submit":"GitHub로 코드 올리기","sub.template":"공유용 문구 복사",
       "sub.privacy":"이름·이메일·핸들은 적지 마세요. 코드만 공개됩니다. 코드를 올리려면 GitHub 계정이 필요하고, 새 창의 이슈 화면에서 등록을 눌러야 반영됩니다.",
+      "sub.by":"robfold가 운영하는 코드 풀입니다 — 다른 작은 도구 보기: <a href=\"https://robfold.dev\" target=\"_blank\" rel=\"noopener\">robfold.dev</a>",
       "sub.tplCopied":"공유 문구를 복사했습니다.","sub.opened":"GitHub 창에서 등록을 눌러 주세요.",
       "faq.title":"자주 묻는 것들",
       "faq.q1":"초대코드는 어디에 입력하나요?",
@@ -623,6 +637,7 @@
       "faq.a7":"아닙니다. 사용자들이 코드를 나누려고 만든 비공식 페이지이고, Meta·Muse와 아무 제휴 관계가 없습니다. 가입과 코드 입력은 muse.ai에서 직접 하세요.",
       "foot.left":"비공식 커뮤니티 페이지입니다. Meta·Muse와 제휴 관계가 없으며, 가입과 초대코드 입력은 <a href=\"https://muse.ai/join\" target=\"_blank\" rel=\"noopener noreferrer\">muse.ai</a>에서 직접 진행하세요.",
       "foot.repo":"코드 풀 저장소",
+      "foot.credit":"제작 robfold · <a href=\"https://robfold.dev\" target=\"_blank\" rel=\"noopener\">robfold.dev</a> · <a href=\"https://x.com/robfold\" target=\"_blank\" rel=\"noopener\">@robfold</a>",
       "t.now":"방금","t.min":"{n}분 전","t.hour":"{n}시간 전","t.day":"{n}일 전"
     },
     en: {
@@ -653,6 +668,7 @@
       "draw.workedThanks":"Marked as reported working on this site in this browser only. Storage is unconfirmed. Not shared on GitHub.",
       "draw.usedThanks":"Marked as already used on this site in this browser only. Storage is unconfirmed. Not shared on GitHub.",
       "draw.reportLink":"Tell everyone → open a GitHub report",
+      "draw.star":"Got in? A star helps the next person find a working code → <a href=\"https://github.com/robfold/muse-pool\" target=\"_blank\" rel=\"noopener\">⭐ robfold/muse-pool</a>",
       "draw.empty":"No codes in rotation.","draw.emptyDesc":"Post one below and it joins the rotation immediately.",
       "rules.1t":"Order","rules.1d":"The code you haven't drawn for longest goes first, then wraps around.",
       "rules.2t":"Featured","rules.2d":"The verified featured code is included once per cycle.",
@@ -673,11 +689,13 @@
       "pool.retry":"Retry","pool.new":"NEW","pool.seatN":"{n} left",
       "pool.badgeVerified":"Verified","pool.badgeDoubt":"1 failure","pool.badgeUsed":"Closed",
       "pool.copied":"{code} copied","pool.copyFail":"Copy failed. Please select the code manually.",
+      "copy.star":"<a href=\"https://github.com/robfold/muse-pool\" target=\"_blank\" rel=\"noopener\">Copied. This pool is free and maintained by robfold — ⭐ star it on GitHub if it helped.</a>",
       "sub.title":"Post your code","sub.code":"Invite code (6 characters)",
       "sub.codeHint":"Six uppercase letters or digits. You can find it in the Muse app settings.",
       "sub.codeErr":"Not a 6-character code.","sub.seats":"Seats left (optional)","sub.seatUnknown":"Unknown",
       "sub.submit":"Post it on GitHub","sub.template":"Copy a share text",
       "sub.privacy":"Don't include your name, email or handle — only the code goes public. Posting needs a GitHub account, and you must press Submit in the new window.",
+      "sub.by":"Codes are pooled by robfold — more small tools at <a href=\"https://robfold.dev\" target=\"_blank\" rel=\"noopener\">robfold.dev</a>",
       "sub.tplCopied":"Share text copied.","sub.opened":"Press Submit in the GitHub window.",
       "faq.title":"Common questions",
       "faq.q1":"Where do I enter the code?",
@@ -696,6 +714,7 @@
       "faq.a7":"No. It's an unofficial page where users share codes, not affiliated with Meta or Muse. Sign up and redeem on muse.ai.",
       "foot.left":"Unofficial community page, not affiliated with Meta or Muse. Sign up and redeem codes directly on <a href=\"https://muse.ai/join\" target=\"_blank\" rel=\"noopener noreferrer\">muse.ai</a>.",
       "foot.repo":"Repo",
+      "foot.credit":"Built by robfold · <a href=\"https://robfold.dev\" target=\"_blank\" rel=\"noopener\">robfold.dev</a> · <a href=\"https://x.com/robfold\" target=\"_blank\" rel=\"noopener\">@robfold</a>",
       "t.now":"just now","t.min":"{n}m ago","t.hour":"{n}h ago","t.day":"{n}d ago"
     }
   };
@@ -862,6 +881,7 @@
     var done = function(){
       measure("muse_code_copy_success");
       toast(t("pool.copied", {code:text}));
+      showCopyNote(btn);
       if(btn){ btn.classList.add("done"); setTimeout(function(){ btn.classList.remove("done"); }, 1600); }
     };
     if(navigator.clipboard && window.isSecureContext){
@@ -872,6 +892,18 @@
       if(fallbackCopy(text)) done(); else toast(t("pool.copyFail"));
     }
   }
+  function showCopyNote(btn){
+    var id = "copyNotePool";
+    var btnId = btn && btn.getAttribute ? btn.getAttribute("id") : "";
+    if(btnId === "drawCopy") id = "copyNoteDraw";
+    else if(btn && btn.classList && btn.classList.contains("copy-main")) id = "copyNoteVerified";
+    var note = document.getElementById(id);
+    if(note) note.hidden = false;
+  }
+  ["copyNoteVerified","copyNoteDraw","copyNotePool"].forEach(function(id){
+    var note = document.getElementById(id);
+    if(note) note.hidden = true;
+  });
   document.addEventListener("click", function(ev){
     var el = ev.target.closest ? ev.target.closest("[data-copy]") : null;
     if(!el) return;
@@ -1038,7 +1070,9 @@
 
     var rep = document.getElementById("drawReport");
     if(reportKind){
-      rep.innerHTML = '<a href="' + reportUrl(reportKind, current.code) + '" target="_blank" rel="noopener noreferrer">' + esc(t("draw.reportLink")) + '</a>';
+      var reportHtml = '<a href="' + reportUrl(reportKind, current.code) + '" target="_blank" rel="noopener noreferrer">' + esc(t("draw.reportLink")) + '</a>';
+      if(reportKind === "worked") reportHtml += '<span class="draw-star">' + t("draw.star") + '</span>';
+      rep.innerHTML = reportHtml;
       rep.hidden = false;
     }else{
       rep.hidden = true;
