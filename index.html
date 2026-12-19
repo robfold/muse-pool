@@ -541,6 +541,8 @@
 <script>
 (function(){
   "use strict";
+  if(window.musePoolInitialized) return;
+  window.musePoolInitialized = true;
 
   var REPO = "robfold/muse-pool";
   var SITE = "https://robfold.github.io/muse-pool/";
@@ -569,14 +571,14 @@
       "draw.desc":"버튼을 누르면 회전 풀에서 코드 하나를 골라 드립니다. 가장 오래 안 나온 코드부터 순서대로 돌아가고, 추천 코드는 매 사이클 한 번씩 들어갑니다.",
       "draw.btn":"코드 뽑기","draw.again":"다른 코드 뽑기",
       "draw.waiting":"회전 대기 중인 코드 <b>{n}</b>개 · 지금까지 {d}회 뽑힘",
-      "draw.round":"회전 #{n}","draw.fb":"써 봤나요?","draw.worked":"됐어요","draw.used":"안 됐어요",
+      "draw.round":"회전 #{n}","draw.fb":"써 봤나요?","draw.worked":"됐어요","draw.used":"이미 사용됨",
       "draw.hintVerified":"운영자 추천 코드입니다. 매 사이클 한 번씩 다시 돌아옵니다.",
       "draw.hintNew":"커뮤니티에서 새로 올라온 코드입니다.",
       "draw.hintCommunity":"커뮤니티 코드입니다. 다음 사이클에 다시 만나요.",
       "draw.hintCommunityOk":"성공 신고가 있는 커뮤니티 코드입니다.",
       "draw.hintDoubt":"실패 신고가 한 번 있는 코드입니다. 그래도 한 번 더 시도해 볼 만해요.",
-      "draw.workedThanks":"신고 고마워요! 이 코드는 검증된 코드로 올라갑니다.",
-      "draw.usedThanks":"알려줘서 고마워요. 다음 뽑기에는 이 코드를 뒤로 밀게요.",
+      "draw.workedThanks":"사용 성공으로 표시했습니다. 이 사이트·브라우저에만 반영하며 저장은 확인할 수 없습니다. GitHub에는 공유하지 않았습니다.",
+      "draw.usedThanks":"이미 사용됨으로 표시했습니다. 이 사이트·브라우저에만 반영하며 저장은 확인할 수 없습니다. GitHub에는 공유하지 않았습니다.",
       "draw.reportLink":"다른 사람에게도 알리기 → GitHub에 신고 남기기",
       "draw.empty":"회전 풀에 코드가 없습니다.","draw.emptyDesc":"아래에서 코드를 올리면 바로 회전에 들어갑니다.",
       "rules.1t":"순서","rules.1d":"가장 오래 뽑히지 않은 코드부터. 한 바퀴 돌면 다시 처음부터.",
@@ -642,14 +644,14 @@
       "draw.desc":"One press picks a code from the rotation pool. It cycles the code you haven't seen for the longest time, and the featured code comes up once per cycle.",
       "draw.btn":"Draw a code","draw.again":"Draw another",
       "draw.waiting":"<b>{n}</b> codes in rotation · {d} draws so far",
-      "draw.round":"Rotation #{n}","draw.fb":"Did it work?","draw.worked":"It worked","draw.used":"It failed",
+      "draw.round":"Rotation #{n}","draw.fb":"Did it work?","draw.worked":"It worked","draw.used":"Already used",
       "draw.hintVerified":"Featured code. It returns once every cycle.",
       "draw.hintNew":"Freshly shared by the community.",
       "draw.hintCommunity":"A community code. You'll see it again next cycle.",
       "draw.hintCommunityOk":"A community code with a success report.",
       "draw.hintDoubt":"One failure report on this code. Still worth one try.",
-      "draw.workedThanks":"Thanks! This code is now marked as verified.",
-      "draw.usedThanks":"Thanks for telling us. It moves to the back of the rotation.",
+      "draw.workedThanks":"Marked as reported working on this site in this browser only. Storage is unconfirmed. Not shared on GitHub.",
+      "draw.usedThanks":"Marked as already used on this site in this browser only. Storage is unconfirmed. Not shared on GitHub.",
       "draw.reportLink":"Tell everyone → open a GitHub report",
       "draw.empty":"No codes in rotation.","draw.emptyDesc":"Post one below and it joins the rotation immediately.",
       "rules.1t":"Order","rules.1d":"The code you haven't drawn for longest goes first, then wraps around.",
@@ -699,6 +701,101 @@
   };
 
   var lang = "ko";
+
+  /* Only this page's anonymous visit is collected. Load the pinned SDK after
+     checking privacy and verification signals, never from a third-party CDN. */
+  var metricsKey = "phc_nJFNYWt2YkFoUh7KesQuHucjxPht4Eq8mWYz79oxgFhJ";
+  function measurementExcluded(){
+    // Verification query flags must stop the SDK before any identifier is created.
+    if(window.location){
+      var verificationQuery = new URL(window.location.href).searchParams;
+      if(["muse_pool_test", "muse_pool_verification", "qa"].some(function(name){
+        return verificationQuery.getAll(name).indexOf("1") !== -1;
+      })) return true;
+    }
+    if(navigator.globalPrivacyControl === true || navigator.doNotTrack === "1" ||
+       navigator.doNotTrack === "yes" || navigator.msDoNotTrack === "1" || window.doNotTrack === "1") return true;
+    if(navigator.webdriver === true || /bot|crawler|spider|headless|preview/i.test(navigator.userAgent || "")) return true;
+    if(window.musePoolVerification === true || window.__MUSE_POOL_TEST__ === true) return true;
+    try{
+      if(window.sessionStorage && window.sessionStorage.getItem("muse_pool_test") === "1") return true;
+      if(localStorage.getItem("muse_pool_opt_out") === "1" ||
+         localStorage.getItem("muse_pool_consent") === "0" ||
+         localStorage.getItem("__ph_opt_in_out_" + metricsKey) === "0") return true;
+      var cookies = document.cookie || "";
+      if(cookies.split(";").some(function(c){
+        var pair = c.trim().split("=");
+        return pair[0] === "__ph_opt_in_out_" + metricsKey && pair[1] === "0";
+      })) return true;
+    }catch(e){ return true; }
+    return false;
+  }
+  function captureVisit(event, properties){
+    if(event !== "muse_pool_view" || measurementExcluded()) return;
+    if(window.location.origin !== "https://robfold.github.io" ||
+       !/^\/muse-pool\/(?:index\.html)?$/.test(window.location.pathname)) return;
+    // Storage must work before the SDK creates any anonymous identity.
+    try{
+      localStorage.setItem("muse_pool_storage_probe", "1");
+      if(localStorage.getItem("muse_pool_storage_probe") !== "1") return;
+      localStorage.removeItem("muse_pool_storage_probe");
+    }catch(e){ return; }
+    var visitLanguage = properties.language === "en" ? "en" : "ko";
+    var sdkScript = document.createElement("script");
+    sdkScript.src = "./vendor/posthog-1.467.1.js";
+    sdkScript.async = true;
+    sdkScript.onload = function(){
+      if(measurementExcluded() || !window.posthog) return;
+      window.posthog.init(metricsKey, {
+        api_host:"https://us.i.posthog.com", persistence:"localStorage",
+        persistence_name:"muse_pool_pages", consent_persistence_name:"muse_pool_consent",
+        cross_subdomain_cookie:false, person_profiles:"never", ip:false,
+        autocapture:false, capture_pageview:false, capture_pageleave:false,
+        capture_performance:false, capture_exceptions:false, capture_heatmaps:false,
+        rageclick:false, disable_session_recording:true, disable_surveys:true,
+        disable_conversations:true, disable_product_tours:true, disable_web_experiments:true,
+        disable_external_dependency_loading:true, advanced_disable_flags:true,
+        advanced_disable_decide:true, advanced_disable_feature_flags:true,
+        advanced_disable_toolbar_metrics:true, enable_recording_console_log:false,
+        save_referrer:false, save_campaign_params:false, respect_dnt:true,
+        request_batching:false, disable_compression:true, disable_beacon:true,
+        rewriteRequestPath:function(url){ url.searchParams.set("ip", "0"); return url; },
+        api_transport:"fetch", fetch_options:{credentials:"omit", referrerPolicy:"no-referrer"},
+        before_send:function(data){
+          if(measurementExcluded() || data.event !== "muse_pool_view") return null;
+          // Reconstruct the envelope: default URL, device, session and person
+          // enrichment must not survive serialization, including top-level sets.
+          return {event:"muse_pool_view", uuid:data.uuid, timestamp:data.timestamp,
+            properties:{token:metricsKey, distinct_id:data.properties.distinct_id,
+              source:"github_pages", lang:visitLanguage,
+              $process_person_profile:false, $geoip_disable:true, $ip:"0.0.0.0"}};
+        },
+        loaded:function(client){
+          var retryQueue = client._retryQueue;
+          if(!retryQueue || typeof retryQueue.retriableRequest !== "function") return;
+          var attempt = retryQueue.retriableRequest;
+          retryQueue.retriableRequest = function(){
+            if(measurementExcluded() || client.has_opted_out_capturing()) return;
+            return attempt.apply(this, arguments);
+          };
+          if(!measurementExcluded() && !client.has_opted_out_capturing())
+            client.capture("muse_pool_view", {}, {transport:"fetch", send_instantly:true});
+        }
+      });
+    };
+    document.head.appendChild(sdkScript);
+  }
+  function measure(event){
+    try{
+      var metrics = window.musePoolMetrics || {enabled:true, capture:captureVisit};
+      if(!metrics || metrics.enabled !== true || typeof metrics.capture !== "function") return;
+      if(event !== "muse_pool_view" && metrics.captureActions !== true) return;
+      if(measurementExcluded()) return;
+      var result = metrics.capture(event, {source:"github_pages", language:lang});
+      if(result && typeof result.catch === "function") result.catch(function(){});
+    }catch(e){ /* Measurement must never interrupt page actions. */ }
+  }
+
   function t(key, vars){
     var s = (I18N[lang] && I18N[lang][key]) || I18N.ko[key] || key;
     if(vars) for(var k in vars){ s = s.split("{" + k + "}").join(vars[k]); }
@@ -761,7 +858,9 @@
     return ok;
   }
   function copyText(text, btn){
+    if(!text) return;
     var done = function(){
+      measure("muse_code_copy_success");
       toast(t("pool.copied", {code:text}));
       if(btn){ btn.classList.add("done"); setTimeout(function(){ btn.classList.remove("done"); }, 1600); }
     };
@@ -798,6 +897,7 @@
   function codesFromIssue(issue){
     // Read fields, not arbitrary six-letter words in the surrounding prose.
     var fields = [issue.title || "", issue.body || ""];
+    var all = [];
     for(var i=0;i<fields.length;i++){
       var text = fields[i].replace(/https?:\/\/\S+/gi, "").replace(/[*`]/g, "");
       var labelled = text.match(/(?:^|\s|\[)(?:invite\s+codes?|codes?|(?:초대\s*)?코드|邀请码|邀請碼|\[invite\])[\s\]:：-]+([a-z0-9]{6}(?:\s*[,/，、]\s*[a-z0-9]{6})*)(?![a-z0-9])/i);
@@ -812,9 +912,9 @@
       var found = Array.from(new Set(values.map(function(code){ return code.toUpperCase(); }))).filter(function(code){
         return !/^(INVITE|REDEEM|TOKENS|REWARD|WITHIN|PLEASE|SHARED|SIGNUP|UNUSED|WORKED)$/.test(code);
       });
-      if(found.length) return found;
+      all = all.concat(found);
     }
-    return [];
+    return Array.from(new Set(all));
   }
   function seatsFromIssue(issue){
     var m = (issue.body || "").match(/(?:seats?|remaining|남은\s*자리)\s*[:：]?\s*(\d{1,2})/i);
@@ -1189,6 +1289,8 @@
     window.open("https://github.com/" + REPO + "/issues/new?title=" + encodeURIComponent(code) +
                 "&body=" + encodeURIComponent(issueBody(code, seatSel.value || "")),
                 "_blank", "noopener,noreferrer");
+    // This records the opening action, not issue creation or popup delivery.
+    measure("muse_issue_open");
     toast(t("sub.opened"));
   });
 
@@ -1204,6 +1306,16 @@
     }
   });
 
+  var museTools = document.getElementById("museTools");
+  if(museTools){
+    museTools.addEventListener("click", function(ev){
+      if(!ev.defaultPrevented) measure("muse_tools_click");
+    });
+    museTools.addEventListener("auxclick", function(ev){
+      if(ev.button === 1 && !ev.defaultPrevented) measure("muse_tools_click");
+    });
+  }
+
   /* ---------------- init ---------------- */
   document.querySelectorAll(".lang button").forEach(function(b){
     b.addEventListener("click", function(){ applyLang(b.getAttribute("data-lang"), true); });
@@ -1212,6 +1324,7 @@
   try{ saved = localStorage.getItem("muse-pool-lang"); }catch(e){}
   if(!saved) saved = (navigator.language || "ko").toLowerCase().indexOf("ko") === 0 ? "ko" : "en";
   applyLang(saved, false);
+  measure("muse_pool_view");
   loadPool();
 })();
 </script>
