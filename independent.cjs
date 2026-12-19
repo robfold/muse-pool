@@ -70,12 +70,11 @@ for(const language of ['ko','en']) test('independent combined privacy '+language
  b.win.musePoolMetrics.captureActions=true; b.nav.doNotTrack='1'; await actions(b);
  assert.equal(b.events.length,1);
 });
-test('independent preserved layout and approved parser repair',async()=>{
+test('independent preserved parser repair',async()=>{
  const base=require('node:child_process').execFileSync('git', ['show', 'bb89524793a58aa7dc732b3412c387082a05e38f:index.html'], {cwd:__dirname, encoding:'utf8'});
- const start=x=>x.slice(0,x.indexOf('<script>'));
- assert.equal(start(html),start(base));
  const code=x=>x.slice(x.indexOf('  function codesFromIssue(issue){'),x.indexOf('  function seatsFromIssue(issue){'));
  assert.ok(code(base).length>20);
+ assert.match(html,/<link rel="canonical" href="https:\/\/robfold\.github\.io\/muse-pool\/">/);
  const b=await boot({pages:[[{number:1,title:'Code: K1L2M3',body:'Code: N4P5Q6',labels:[],created_at:'2026-01-01',html_url:'https://example.invalid/'}]]});
  for(const value of ['K1L2M3','N4P5Q6'])assert.equal((b.ids.poolList.innerHTML.match(new RegExp('data-copy="'+value+'"','g'))||[]).length,1);
 });

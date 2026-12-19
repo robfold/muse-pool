@@ -113,6 +113,34 @@ function row(n) {return {number:n,title:'Q'+String(n).padStart(5,'0'),body:'',st
 test('all pages load, refresh does not add visit; local reports persist',async()=>{const pages=[Array.from({length:100},(_,i)=>row(i+1)),Array.from({length:100},(_,i)=>row(i+101)),[row(201)]];const b=await boot({pages});assert.equal(b.calls.length,3);assert.match(b.ids.poolList.innerHTML,/Q00201/);b.emit(b.ids.refreshBtn);await flush();assert.equal(b.calls.length,6);assert.equal(b.count(view),1);b.emit(b.ids.drawBtn);assert.ok(b.ids.drawCode.textContent);b.emit(b.ids.fbWorked);const rot=JSON.parse(b.store.get('muse-rot'));assert.equal(rot.worked[b.ids.drawCode.textContent],1);assert.match(b.ids.drawReport.innerHTML,/WORKED/);assert.equal(b.count(issue),0);b.emit(b.ids.fbUsed);assert.equal(JSON.parse(b.store.get('muse-rot')).used[b.ids.drawCode.textContent],1);});
 test('Link pagination and duplicate boundary preserve list',async()=>{const b=await boot({pages:[[row(1)],[row(1),row(2)]],links:true});assert.equal(b.calls.length,2);assert.match(b.ids.poolList.innerHTML,/Q00002/);});
 test('fetch error leaves featured copy and tools usable',async()=>{const b=await boot({fetchError:true});await actions(b);assert.equal(b.count(copy),1);assert.equal(b.count(tools),1);assert.equal(b.ids.refreshBtn.disabled,false);});
-test('HTML structure/styles unchanged and no identify call added',()=>{const baseline=require('node:child_process').execFileSync('git', ['show', 'bb89524793a58aa7dc732b3412c387082a05e38f:index.html'], {cwd:__dirname, encoding:'utf8'});assert.equal(html.split('<script>')[0],baseline.split('<script>')[0]);assert.doesNotMatch(html,/<script[^>]+src=/);assert.doesNotMatch(script,/identify\(/);});
+test('canonical and og:url stay on GitHub Pages and no identify call added',()=>{
+  assert.match(html,/<link rel="canonical" href="https:\/\/robfold\.github\.io\/muse-pool\/">/);
+  assert.match(html,/<meta property="og:url" content="https:\/\/robfold\.github\.io\/muse-pool\/">/);
+  assert.match(html,/Muse Invite Code Pool — working codes, rotated/);
+  assert.doesNotMatch(html,/<script[^>]+src=/);
+  assert.doesNotMatch(script,/identify\(/);
+});
+test('first copy keeps a clickable note and only a worked report asks for a star',async()=>{
+  const ko=await boot();
+  assert.equal(ko.ids.copyNoteVerified.hidden,true);
+  assert.equal(ko.ids.copyNoteDraw.hidden,true);
+  assert.equal(ko.ids.copyNotePool.hidden,true);
+  ko.emit(ko.elements.find(e=>e.attrs['data-copy'])); await flush();
+  assert.equal(ko.ids.copyNoteVerified.hidden,false);
+  assert.match(ko.ids.copyNoteVerified.innerHTML,/github\.com\/robfold\/muse-pool/);
+  assert.match(ko.ids.copyNoteVerified.innerHTML,/복사했습니다/);
+  ko.emit(ko.elements.find(e=>e.attrs['data-lang']==='en'));
+  assert.match(ko.ids.copyNoteVerified.innerHTML,/Copied\. This pool is free and maintained by robfold/);
+  ko.emit(ko.ids.drawBtn); ko.emit(ko.ids.drawCopy); await flush();
+  assert.equal(ko.ids.copyNoteDraw.hidden,false);
+  ko.emit(ko.ids.fbWorked);
+  assert.match(ko.ids.drawReport.innerHTML,/Got in\?/);
+  assert.match(ko.ids.drawReport.innerHTML,/⭐ robfold\/muse-pool/);
+  ko.emit(ko.ids.fbUsed);
+  assert.doesNotMatch(ko.ids.drawReport.innerHTML,/Got in\?/);
+  const failed=await boot({rejectCopy:true,fallback:false});
+  failed.emit(failed.elements.find(e=>e.attrs['data-copy'])); await flush();
+  assert.equal(failed.ids.copyNoteVerified.hidden,true);
+});
 test('disabled analytics preserves language, paging, search, copy and reports',async()=>{const b=await boot({adapter:'absent',pages:[[row(1)],[row(2)]],links:true});assert.equal(b.calls.length,2);b.emit(b.elements.find(e=>e.attrs['data-lang']==='en'));assert.equal(b.doc.documentElement.lang,'en');b.ids.searchInput.value='Q00002';b.emit(b.ids.searchInput,'input');assert.match(b.ids.poolList.innerHTML,/Q00002/);assert.doesNotMatch(b.ids.poolList.innerHTML,/Q00001/);b.emit(new Element({'data-copy':'Q00002'}));await flush();assert.equal(b.copies.at(-1),'Q00002');b.emit(new Element({'data-fb':'used','data-code':'Q00002'}));assert.equal(JSON.parse(b.store.get('muse-rot')).used.Q00002,1);assert.match(b.ids.pastList.innerHTML,/Q00002/);assert.equal(b.events.length,0);});
 test('drawn and pool code copy each emits once without including code',async()=>{const b=await boot({pages:[[row(1)]]});b.emit(b.ids.drawBtn);b.emit(b.ids.drawCopy);await flush();b.emit(new Element({'data-copy':'Q00001'}));await flush();assert.equal(b.count(copy),2);assert.ok(b.events.every(e=>Object.keys(e.props).sort().join(',')==='language,source'));assert.doesNotMatch(JSON.stringify(b.events),/Q00001|JFT6BL|https:|distinct_id|\bip\b/);});

@@ -61,7 +61,13 @@ GitHub Pages (branch `main`, root). `.nojekyll`이 있어 Jekyll 처리를 건�
 
 ## English
 
-A single-page rotation pool for Meta Muse invite codes. Press **Draw a code** and the pool returns the code you have not seen for the longest time — the featured code `JFT6BL` comes up once per cycle, success-reported codes go first, and codes with two failure reports drop out of the rotation. Submit your own code (title = the 6-character code on a GitHub issue) and report `[WORKED] CODE` or `[USED] CODE`. No accounts, no tracking: rotation state lives in your browser's `localStorage`. Unofficial project, not affiliated with Meta.
+A single-page rotation pool for Meta Muse invite codes. Press **Draw a code** and the pool returns the code you have not seen for the longest time — the featured code `JFT6BL` comes up once per cycle, success-reported codes go first, and codes with two failure reports drop out of the rotation. Submit your own code (title = the 6-character code on a GitHub issue) and report `[WORKED] CODE` or `[USED] CODE`. No accounts, no personal data: rotation state lives in your browser's `localStorage`, and only anonymous pageview counts are measured. Unofficial project, not affiliated with Meta.
+
+## About this pool
+Maintained by [robfold](https://github.com/robfold). If the pool saved you a search, a ⭐ helps others find it.
+- Site: https://robfold.dev
+- X: https://x.com/robfold
+- Other small tools: [STE-KO](https://github.com/robfold/ste-ko), [intent-interview](https://github.com/robfold/intent-interview)
 
 ## 라이선스 / License
 
