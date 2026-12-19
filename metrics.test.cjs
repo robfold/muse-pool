@@ -144,3 +144,59 @@ test('first copy keeps a clickable note and only a worked report asks for a star
 });
 test('disabled analytics preserves language, paging, search, copy and reports',async()=>{const b=await boot({adapter:'absent',pages:[[row(1)],[row(2)]],links:true});assert.equal(b.calls.length,2);b.emit(b.elements.find(e=>e.attrs['data-lang']==='en'));assert.equal(b.doc.documentElement.lang,'en');b.ids.searchInput.value='Q00002';b.emit(b.ids.searchInput,'input');assert.match(b.ids.poolList.innerHTML,/Q00002/);assert.doesNotMatch(b.ids.poolList.innerHTML,/Q00001/);b.emit(new Element({'data-copy':'Q00002'}));await flush();assert.equal(b.copies.at(-1),'Q00002');b.emit(new Element({'data-fb':'used','data-code':'Q00002'}));assert.equal(JSON.parse(b.store.get('muse-rot')).used.Q00002,1);assert.match(b.ids.pastList.innerHTML,/Q00002/);assert.equal(b.events.length,0);});
 test('drawn and pool code copy each emits once without including code',async()=>{const b=await boot({pages:[[row(1)]]});b.emit(b.ids.drawBtn);b.emit(b.ids.drawCopy);await flush();b.emit(new Element({'data-copy':'Q00001'}));await flush();assert.equal(b.count(copy),2);assert.ok(b.events.every(e=>Object.keys(e.props).sort().join(',')==='language,source'));assert.doesNotMatch(JSON.stringify(b.events),/Q00001|JFT6BL|https:|distinct_id|\bip\b/);});
+test('both discovery links keep locale and attribution with one event per activation',async()=>{
+  const b=await boot(); b.emit(b.ids.drawBtn);
+  for(const lang of ['en','ko']) {
+    b.emit(b.elements.find(e=>e.attrs['data-lang']===lang));
+    for(const id of ['museTools','drawTools']) {
+      assert.equal(b.ids[id].pathname,lang==='en'?'/en/':'/');
+      assert.equal(b.ids[id].url.searchParams.get('assistant'),'muse');
+      assert.equal(b.ids[id].url.searchParams.get('utm_source'),'github_pages');
+      b.emit(b.ids[id]);
+    }
+  }
+  assert.equal(b.count(tools),4); assert.equal(b.count(view),1);
+  b.emit(b.ids.drawTools,'auxclick',{button:1});
+  b.emit(b.ids.drawTools,'auxclick',{button:2});
+  b.emit(b.ids.drawTools,'click',{defaultPrevented:true});
+  assert.equal(b.count(tools),5); assert.equal(b.count('muse_tools_arrival'),0);
+});
+test('draw copy and report states translate independently and reset on another draw',async()=>{
+  const b=await boot(); b.emit(b.ids.drawBtn); b.emit(b.ids.fbWorked);
+  b.emit(b.ids.drawCopy); await flush();
+  assert.match(b.ids.copyStatusDraw.textContent,/복사했어요/);
+  assert.match(b.ids.drawHint.textContent,/저장은 확인할 수 없습니다/);
+  b.emit(b.elements.find(e=>e.attrs['data-lang']==='en'));
+  assert.equal(b.ids.copyStatusDraw.textContent,'Code copied');
+  assert.match(b.ids.drawHint.textContent,/Storage is unconfirmed/);
+  assert.equal(b.copies.length,1);
+  b.emit(b.ids.drawAgain);
+  assert.equal(b.ids.copyStatusDraw.textContent,'');
+  assert.equal(b.ids.copyNoteDraw.hidden,true);
+  assert.equal(b.ids.drawReport.hidden,true);
+});
+test('copy refusal stays visible through reporting and language change without success events',async()=>{
+  const b=await boot({rejectCopy:true,fallback:false,noStorage:true});
+  b.emit(b.ids.drawBtn); b.emit(b.ids.drawCopy); await flush(); b.emit(b.ids.fbUsed);
+  assert.match(b.ids.copyStatusDraw.textContent,/직접 선택/);
+  assert.match(b.ids.drawHint.textContent,/저장은 확인할 수 없습니다/);
+  b.emit(b.elements.find(e=>e.attrs['data-lang']==='en'));
+  assert.match(b.ids.copyStatusDraw.textContent,/Select and copy/);
+  assert.equal(b.count(copy),0); assert.equal(b.ids.copyNoteDraw.hidden,true);
+});
+test('late clipboard completion cannot label a newly drawn code as copied',async()=>{
+  const b=await boot(); let resolve;
+  b.nav.clipboard.writeText=()=>new Promise(r=>{resolve=r;});
+  b.emit(b.ids.drawBtn); b.emit(b.ids.drawCopy); b.emit(b.ids.drawAgain);
+  resolve(); await flush();
+  assert.equal(b.ids.copyStatusDraw.textContent,'');
+  assert.equal(b.ids.copyNoteDraw.hidden,true);
+  assert.equal(b.count(copy),1);
+});
+test('first draw transfers hidden-button focus and repeat draw preserves its control',async()=>{
+  const b=await boot(); b.doc.activeElement=b.ids.drawBtn;
+  b.emit(b.ids.drawBtn); assert.equal(b.ids.drawAgain.focused,true);
+  b.doc.activeElement=b.ids.drawAgain; b.emit(b.ids.drawAgain);
+  assert.equal(b.doc.activeElement,b.ids.drawAgain);
+  assert.notEqual(b.ids.drawTools.focused,true);
+});
