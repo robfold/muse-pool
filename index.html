@@ -55,6 +55,8 @@
   .site-head{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     background:rgba(7,7,12,.72);border-bottom:1px solid var(--line2)}
   .head-in{display:flex;align-items:center;gap:14px;height:62px}
+  /* sticky header is 62px + 1px border = 63px; keep anchor targets clear of it */
+  main section[id]{scroll-margin-top:calc(63px + 16px)}
   .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
   .logo{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;font-weight:900;color:#08080e;
     background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 4px 18px rgba(139,92,246,.4)}
