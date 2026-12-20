@@ -114,8 +114,18 @@
   .seat-top span{color:var(--muted2)}
   .seat-bar{height:8px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
   .seat-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 16px rgba(34,211,238,.6)}
-  #museTools{display:inline-block;margin-top:12px;padding:4px 0;color:var(--accent2);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+  #museTools{display:inline-flex;align-items:center;min-width:44px;min-height:44px;max-width:100%;margin-top:12px;padding:10px 0;overflow-wrap:anywhere;color:var(--accent2);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
   .seat-note{margin:9px 0 0;font-size:11.5px;color:var(--muted2);line-height:1.6}
+
+  .tools-explore{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card2);text-align:left;overflow-wrap:anywhere}
+  .tools-explore h3{margin:0;font-size:16px;line-height:24px}
+  .tools-explore p{margin:8px 0;color:var(--muted);font-size:14px;line-height:22px}
+  .tools-explore a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;max-width:100%;padding:10px 0;color:var(--accent2);font-size:16px;line-height:24px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .copy-status{margin:8px 0;color:var(--text);font-size:14px;overflow-wrap:anywhere}
+  .copy-status:empty{display:none}
+  .copy-status.error{color:var(--bad)}
+  .dl-actions .btn{height:auto;min-height:48px;padding:12px 18px}
+  .fb-btn{min-height:44px;max-width:100%}
 
   /* sections */
   .section{margin-top:74px}
@@ -156,7 +166,7 @@
   .fb-btn.ok:hover{color:#0a0a12;background:linear-gradient(135deg,#6ee7b7,#34d399);border-color:transparent}
   .fb-btn.no:hover{color:#0a0a12;background:linear-gradient(135deg,#fca5a5,#f87171);border-color:transparent}
   .fb-btn.acted{color:#0a0a12;background:linear-gradient(135deg,#e5e7f5,#b9bfd8);border-color:transparent}
-  .dl-hint{margin:12px 0 0;font-size:12px;color:var(--muted2);line-height:1.6}
+  .dl-hint{margin:12px 0 0;font-size:14px;color:var(--muted2);line-height:22px}
   .dl-report{margin:8px 0 0;font-size:12px}
   .dl-report a{color:#a5b4fc;border-bottom:1px solid rgba(165,180,252,.4)}
 
@@ -183,8 +193,9 @@
 
   /* pool */
   .pool-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;align-items:start}
+  .pool-grid > *{min-width:0}
   @media(max-width:860px){ .pool-grid{grid-template-columns:1fr} }
-  .panel{background:var(--card);border:1px solid var(--line2);border-radius:var(--radius);padding:20px}
+  .panel{background:var(--card);border:1px solid var(--line2);border-radius:var(--radius);padding:20px;max-width:100%}
   .panel-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
   .panel-head h3{margin:0;font-size:1rem;font-weight:800;letter-spacing:-.01em}
   .count{margin-left:auto;font-size:11.5px;color:var(--muted2);font-variant-numeric:tabular-nums}
@@ -203,12 +214,12 @@
   .list::-webkit-scrollbar{width:6px}
   .list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:99px}
   .item{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:13px;background:rgba(255,255,255,.035);
-    border:1px solid transparent;transition:background .16s,border-color .16s}
+    border:1px solid transparent;transition:background .16s,border-color .16s;flex-wrap:wrap;max-width:100%}
   .item:hover{background:rgba(255,255,255,.06);border-color:var(--line)}
-  .item .c{font-family:var(--mono);font-size:.95rem;font-weight:700;letter-spacing:.11em;color:#e7e7f4}
+  .item .c{font-family:var(--mono);font-size:.95rem;font-weight:700;letter-spacing:.11em;color:#e7e7f4;min-width:0}
   .item .meta{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
   .item .time{font-size:11.5px;color:var(--muted2);white-space:nowrap}
-  .item .spacer{flex:1}
+  .item .spacer{flex:1 1 8px;min-width:0}
   .mini{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:var(--muted);background:rgba(255,255,255,.05);
     border:1px solid var(--line2);font-size:13px;font-weight:800;transition:color .16s,background .16s}
   .mini:hover{color:#0a0a12;background:linear-gradient(135deg,#c4b5fd,#7dd3fc);border-color:transparent}
@@ -356,7 +367,8 @@
         </div>
         <div class="seat-bar" role="img" aria-label="remaining seats"><i id="seatBar" style="width:93%"></i></div>
         <p class="seat-note" id="seatNote" data-i18n="v.seatNote">남은 자리는 마지막 확인 시점의 추정치이고, 초대코드는 선착순으로 소진됩니다. 실패하면 아래 뽑기나 코드 풀의 다른 코드를 쓰세요.</p>
-        <a id="museTools" data-i18n="v.tools" href="https://lovedbyagents.com/?screen=assistants&amp;assistant=muse&amp;utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=muse_pool" referrerpolicy="no-referrer">뮤즈로 쓸 도구 찾기 · Loved by Agents →</a>
+        <p class="copy-status" id="copyStatusVerified" role="status" aria-live="polite"></p>
+        <a id="museTools" data-muse-tools="" data-i18n="v.tools" href="https://lovedbyagents.com/?screen=assistants&amp;assistant=muse&amp;utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=muse_pool" referrerpolicy="no-referrer">뮤즈로 쓸 도구 찾기 · Loved by Agents →</a>
       </div>
     </section>
     <p class="copy-note" id="copyNoteVerified" hidden data-i18n="copy.star"><a href="https://github.com/robfold/muse-pool" target="_blank" rel="noopener">복사했습니다. 무료로 운영 중인 풀입니다 — 도움이 됐다면 GitHub ⭐로 응원해 주세요.</a></p>
@@ -388,6 +400,7 @@
               <span data-i18n="v.copy">코드 복사</span>
             </button>
           </div>
+          <p class="copy-status" id="copyStatusDraw" role="status" aria-live="polite"></p>
           <div class="dl-actions">
             <a class="btn btn-primary" href="https://muse.ai/join" target="_blank" rel="noopener noreferrer">
               <span data-i18n="v.join">muse.ai/join 가입하기</span>
@@ -397,14 +410,20 @@
           </div>
           <div class="fb">
             <span data-i18n="draw.fb">써 봤나요?</span>
-            <button class="fb-btn ok" id="fbWorked" type="button">✓ <span data-i18n="draw.worked">됐어요</span></button>
-            <button class="fb-btn no" id="fbUsed" type="button">✗ <span data-i18n="draw.used">안 됐어요</span></button>
+            <button class="fb-btn ok" id="fbWorked" type="button">✓ <span data-i18n="draw.worked">코드 사용 성공 신고</span></button>
+            <button class="fb-btn no" id="fbUsed" type="button">✗ <span data-i18n="draw.used">이미 사용된 코드로 신고</span></button>
           </div>
-          <p class="dl-hint" id="drawHint"></p>
+          <p class="dl-hint" id="drawHint" role="status" aria-live="polite"></p>
           <p class="dl-report" id="drawReport" hidden></p>
+          <p class="copy-note" id="copyNoteDraw" hidden data-i18n="copy.star"><a href="https://github.com/robfold/muse-pool" target="_blank" rel="noopener">복사했습니다. 무료로 운영 중인 풀입니다 — 도움이 됐다면 GitHub ⭐로 응원해 주세요.</a></p>
+          <section class="tools-explore" aria-labelledby="drawToolsTitle">
+            <h3 id="drawToolsTitle" data-i18n="tools.title">뮤즈로 쓸 도구 찾기</h3>
+            <p data-i18n="tools.description">용도·무료 범위·필요 계정을 비교해 보세요.</p>
+            <a id="drawTools" data-muse-tools="" data-i18n="tools.link" href="https://lovedbyagents.com/?screen=assistants&amp;assistant=muse&amp;utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=muse_pool" referrerpolicy="no-referrer">Loved by Agents에서 도구 보기 →</a>
+          </section>
         </div>
       </div>
-      <p class="copy-note" id="copyNoteDraw" hidden data-i18n="copy.star"><a href="https://github.com/robfold/muse-pool" target="_blank" rel="noopener">복사했습니다. 무료로 운영 중인 풀입니다 — 도움이 됐다면 GitHub ⭐로 응원해 주세요.</a></p>
+
       <div class="rules">
         <div class="rule"><b data-i18n="rules.1t">순서</b><p data-i18n="rules.1d">가장 오래 뽑히지 않은 코드부터. 한 바퀴 돌면 다시 처음부터.</p></div>
         <div class="rule"><b data-i18n="rules.2t">추천</b><p data-i18n="rules.2d">검증된 추천 코드는 매 사이클 한 번씩 포함됩니다.</p></div>
@@ -575,6 +594,11 @@
       "v.time":"마지막 확인 · 2026.12.10","v.label":"지금 바로 되는 코드",
       "v.copy":"코드 복사","v.join":"muse.ai/join 가입하기","v.rotate":"다른 코드 뽑기",
       "v.seatLeft":"약 28자리 남음","v.seatCap":"30자리 기준",
+      "tools.title":"뮤즈로 쓸 도구 찾기",
+      "tools.description":"용도·무료 범위·필요 계정을 비교해 보세요.",
+      "tools.link":"Loved by Agents에서 도구 보기 →",
+      "copy.success":"코드를 복사했어요",
+      "copy.failure":"복사하지 못했어요. 코드를 직접 선택해 복사해 주세요.",
       "v.tools":"뮤즈로 쓸 도구 찾기 · Loved by Agents →",
       "v.seatNote":"남은 자리는 마지막 확인 시점의 추정치이고, 초대코드는 선착순으로 소진됩니다. 실패하면 아래 뽑기나 코드 풀의 다른 코드를 쓰세요.",
       "v.seatWarn":"이 기기에서 이 코드가 실패했다는 신고가 있어요. 다른 코드도 함께 시도해 보세요.",
@@ -582,14 +606,14 @@
       "draw.desc":"버튼을 누르면 회전 풀에서 코드 하나를 골라 드립니다. 가장 오래 안 나온 코드부터 순서대로 돌아가고, 추천 코드는 매 사이클 한 번씩 들어갑니다.",
       "draw.btn":"코드 뽑기","draw.again":"다른 코드 뽑기",
       "draw.waiting":"회전 대기 중인 코드 <b>{n}</b>개 · 지금까지 {d}회 뽑힘",
-      "draw.round":"회전 #{n}","draw.fb":"써 봤나요?","draw.worked":"됐어요","draw.used":"이미 사용됨",
+      "draw.round":"회전 #{n}","draw.fb":"써 봤나요?","draw.worked":"코드 사용 성공 신고","draw.used":"이미 사용된 코드로 신고",
       "draw.hintVerified":"운영자 추천 코드입니다. 매 사이클 한 번씩 다시 돌아옵니다.",
       "draw.hintNew":"커뮤니티에서 새로 올라온 코드입니다.",
       "draw.hintCommunity":"커뮤니티 코드입니다. 다음 사이클에 다시 만나요.",
       "draw.hintCommunityOk":"성공 신고가 있는 커뮤니티 코드입니다.",
       "draw.hintDoubt":"실패 신고가 한 번 있는 코드입니다. 그래도 한 번 더 시도해 볼 만해요.",
-      "draw.workedThanks":"사용 성공으로 표시했습니다. 이 사이트·브라우저에만 반영하며 저장은 확인할 수 없습니다. GitHub에는 공유하지 않았습니다.",
-      "draw.usedThanks":"이미 사용됨으로 표시했습니다. 이 사이트·브라우저에만 반영하며 저장은 확인할 수 없습니다. GitHub에는 공유하지 않았습니다.",
+      "draw.workedThanks":"사용 성공으로 표시했습니다. 이 사이트·브라우저에만 반영하며 저장은 확인할 수 없습니다. GitHub에는 공유하지 않았습니다. 같은 신고 버튼을 다시 눌러 시도해 주세요.",
+      "draw.usedThanks":"이미 사용됨으로 표시했습니다. 이 사이트·브라우저에만 반영하며 저장은 확인할 수 없습니다. GitHub에는 공유하지 않았습니다. 같은 신고 버튼을 다시 눌러 시도해 주세요. 다른 코드를 뽑아 보세요.",
       "draw.reportLink":"다른 사람에게도 알리기 → GitHub에 신고 남기기",
       "draw.star":"성공했나요? GitHub ⭐ 하나가 다음 사람의 코드 탐색을 돕습니다 → <a href=\"https://github.com/robfold/muse-pool\" target=\"_blank\" rel=\"noopener\">⭐ robfold/muse-pool</a>",
       "draw.empty":"회전 풀에 코드가 없습니다.","draw.emptyDesc":"아래에서 코드를 올리면 바로 회전에 들어갑니다.",
@@ -652,6 +676,11 @@
       "v.time":"Last checked · Dec 10, 2026","v.label":"Code that works right now",
       "v.copy":"Copy code","v.join":"Join at muse.ai/join","v.rotate":"Draw another",
       "v.seatLeft":"~28 seats left","v.seatCap":"of 30",
+      "tools.title":"Find tools for Muse",
+      "tools.description":"Compare tasks, free tiers, and required accounts.",
+      "tools.link":"Explore tools on Loved by Agents →",
+      "copy.success":"Code copied",
+      "copy.failure":"Copy failed. Select and copy the code manually.",
       "v.tools":"Find tools for Muse · Loved by Agents →",
       "v.seatNote":"Seats are an estimate from the last check and codes run out first come, first served. If it fails, draw another code below.",
       "v.seatWarn":"You reported this code as failed on this device. Try another one too.",
@@ -659,14 +688,14 @@
       "draw.desc":"One press picks a code from the rotation pool. It cycles the code you haven't seen for the longest time, and the featured code comes up once per cycle.",
       "draw.btn":"Draw a code","draw.again":"Draw another",
       "draw.waiting":"<b>{n}</b> codes in rotation · {d} draws so far",
-      "draw.round":"Rotation #{n}","draw.fb":"Did it work?","draw.worked":"It worked","draw.used":"Already used",
+      "draw.round":"Rotation #{n}","draw.fb":"Did it work?","draw.worked":"Report code worked","draw.used":"Report code already used",
       "draw.hintVerified":"Featured code. It returns once every cycle.",
       "draw.hintNew":"Freshly shared by the community.",
       "draw.hintCommunity":"A community code. You'll see it again next cycle.",
       "draw.hintCommunityOk":"A community code with a success report.",
       "draw.hintDoubt":"One failure report on this code. Still worth one try.",
-      "draw.workedThanks":"Marked as reported working on this site in this browser only. Storage is unconfirmed. Not shared on GitHub.",
-      "draw.usedThanks":"Marked as already used on this site in this browser only. Storage is unconfirmed. Not shared on GitHub.",
+      "draw.workedThanks":"Marked as reported working on this site in this browser only. Storage is unconfirmed. Not shared on GitHub. Press the same report button to try again.",
+      "draw.usedThanks":"Marked as already used on this site in this browser only. Storage is unconfirmed. Not shared on GitHub. Press the same report button to try again. Try another code.",
       "draw.reportLink":"Tell everyone → open a GitHub report",
       "draw.star":"Got in? A star helps the next person find a working code → <a href=\"https://github.com/robfold/muse-pool\" target=\"_blank\" rel=\"noopener\">⭐ robfold/muse-pool</a>",
       "draw.empty":"No codes in rotation.","draw.emptyDesc":"Post one below and it joins the rotation immediately.",
@@ -838,8 +867,9 @@
   function applyLang(next, persist){
     lang = next === "en" ? "en" : "ko";
     document.documentElement.lang = lang;
-    var tools = document.getElementById("museTools");
-    if(tools) tools.pathname = lang === "en" ? "/en/" : "/";
+    document.querySelectorAll("[data-muse-tools]").forEach(function(link){
+      link.pathname = lang === "en" ? "/en/" : "/";
+    });
     var nodes = document.querySelectorAll("[data-i18n]");
     for(var i=0;i<nodes.length;i++){
       var key = nodes[i].getAttribute("data-i18n");
@@ -854,6 +884,7 @@
     renderPool();
     paintDraw();
     applySeatWarn();
+    renderCopyStatuses();
     renderDrawLabels();
   }
   var toastEl = document.getElementById("toast");
@@ -866,7 +897,17 @@
   }
 
   /* ---------------- copy ---------------- */
+  var copyStates = {};
+  var drawGeneration = 0;
+  function renderCopyStatuses(){
+    ["copyStatusVerified", "copyStatusDraw"].forEach(function(id){
+      var el = document.getElementById(id), state = copyStates[id];
+      el.textContent = state ? t("copy." + state) : "";
+      el.classList.toggle("error", state === "failure");
+    });
+  }
   function fallbackCopy(text){
+    var focused = document.activeElement;
     var ta = document.createElement("textarea");
     ta.value = text; ta.setAttribute("readonly","");
     ta.style.position = "fixed"; ta.style.top = "-1000px";
@@ -874,22 +915,33 @@
     var ok = false;
     try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
     document.body.removeChild(ta);
+    if(focused && focused.focus) focused.focus();
     return ok;
   }
   function copyText(text, btn){
     if(!text) return;
+    var isDraw = btn && btn.getAttribute("id") === "drawCopy";
+    var statusId = isDraw ? "copyStatusDraw" : btn && btn.classList.contains("copy-main") ? "copyStatusVerified" : null;
+    var generation = drawGeneration;
+    function feedback(state){
+      if(isDraw && generation !== drawGeneration) return false;
+      if(statusId){ copyStates[statusId] = state; renderCopyStatuses(); }
+      else toast(state === "success" ? t("pool.copied", {code:text}) : t("pool.copyFail"));
+      return true;
+    }
+    var failed = function(){ feedback("failure"); };
     var done = function(){
       measure("muse_code_copy_success");
-      toast(t("pool.copied", {code:text}));
+      if(!feedback("success")) return;
       showCopyNote(btn);
       if(btn){ btn.classList.add("done"); setTimeout(function(){ btn.classList.remove("done"); }, 1600); }
     };
     if(navigator.clipboard && window.isSecureContext){
       navigator.clipboard.writeText(text).then(done, function(){
-        if(fallbackCopy(text)) done(); else toast(t("pool.copyFail"));
+        if(fallbackCopy(text)) done(); else failed();
       });
     }else{
-      if(fallbackCopy(text)) done(); else toast(t("pool.copyFail"));
+      if(fallbackCopy(text)) done(); else failed();
     }
   }
   function showCopyNote(btn){
@@ -1082,12 +1134,19 @@
   }
 
   function showDraw(pick){
+    var firstDrawFocused = document.activeElement === document.getElementById("drawBtn");
+    drawGeneration++;
+    copyStates.copyStatusDraw = null;
+    renderCopyStatuses();
+    document.getElementById("copyNoteDraw").hidden = true;
+    document.getElementById("drawCopy").classList.remove("done");
     current = pick;
     reportKind = null;
     document.getElementById("drawIdle").hidden = true;
     var live = document.getElementById("drawLive");
     live.hidden = false;
     paintDraw();
+    if(firstDrawFocused) document.getElementById("drawAgain").focus();
     live.scrollIntoView({behavior:"smooth", block:"nearest"});
   }
 
@@ -1340,15 +1399,14 @@
     }
   });
 
-  var museTools = document.getElementById("museTools");
-  if(museTools){
+  document.querySelectorAll("[data-muse-tools]").forEach(function(museTools){
     museTools.addEventListener("click", function(ev){
       if(!ev.defaultPrevented) measure("muse_tools_click");
     });
     museTools.addEventListener("auxclick", function(ev){
       if(ev.button === 1 && !ev.defaultPrevented) measure("muse_tools_click");
     });
-  }
+  });
 
   /* ---------------- init ---------------- */
   document.querySelectorAll(".lang button").forEach(function(b){
