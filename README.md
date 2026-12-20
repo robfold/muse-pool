@@ -59,6 +59,25 @@ python3 -m http.server 8000   # http://localhost:8000
 
 GitHub Pages (branch `main`, root). `.nojekyll`이 있어 Jekyll 처리를 건너뜁니다.
 
+## 검색 등록 (Google Search Console)
+
+- `llms.txt` — AI 검색·도우미가 읽는 사이트 요약입니다. 주소: <https://robfold.github.io/muse-pool/llms.txt>
+- `robots.txt`·`sitemap.xml` — 이미 있습니다. 사이트맵 주소: <https://robfold.github.io/muse-pool/sitemap.xml>
+
+Search Console 소유 확인 값은 저장소에 아직 없습니다. 값은 Search Console에 로그인한 소유자만 받을 수 있습니다. 임의 값을 넣지 않습니다.
+
+1. 소유자가 Search Console에서 **URL 접두어** 속성 `https://robfold.github.io/muse-pool/`를 추가합니다. (도메인 속성은 `github.io`의 DNS를 바꿀 수 없어서 쓸 수 없습니다.)
+2. 확인 방법으로 **HTML 태그**를 고르고 `content` 값을 복사합니다.
+3. `index.html`의 `<meta name="robots" ...>` 바로 아래에 한 줄을 넣습니다.
+   ```html
+   <meta name="google-site-verification" content="받은_값">
+   ```
+   (HTML 파일 방법을 고르면 받은 `google….html` 파일을 저장소 루트에 그대로 넣습니다.)
+4. PR로 올리고, 승인 후 `main`에 머지합니다. GitHub Pages 반영 뒤 Search Console에서 **확인**을 누릅니다.
+5. 확인되면 **Sitemaps**에 `sitemap.xml`을 제출합니다.
+
+확인 태그는 확인이 끝난 뒤에도 지우지 않습니다. 지우면 소유 확인이 풀립니다.
+
 ## English
 
 A single-page rotation pool for Meta Muse invite codes. Press **Draw a code** and the pool returns the code you have not seen for the longest time — the featured code `JFT6BL` comes up once per cycle, success-reported codes go first, and codes with two failure reports drop out of the rotation. Submit your own code (title = the 6-character code on a GitHub issue) and report `[WORKED] CODE` or `[USED] CODE`. No accounts, no personal data: rotation state lives in your browser's `localStorage`, and only anonymous pageview counts are measured. Unofficial project, not affiliated with Meta.
