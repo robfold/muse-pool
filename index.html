@@ -121,10 +121,10 @@
   .tools-explore h3{margin:0;font-size:16px;line-height:24px}
   .tools-explore p{margin:8px 0;color:var(--muted);font-size:14px;line-height:22px}
   .tools-explore a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;max-width:100%;padding:10px 0;color:var(--accent2);font-size:16px;line-height:24px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
-  .match-link,.tools-explore .match-link{display:flex;align-items:center;gap:12px;min-height:52px;padding:12px 15px;margin-top:12px;line-height:1.5;text-align:left;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--text);text-decoration:none;font-size:15px;font-weight:650;overflow-wrap:anywhere}
-  .match-link::before{content:"♥";color:#6ee7b7;font-size:19px}
-  .match-link::after{content:"→";color:var(--accent2);margin-left:auto}
-  .match-link:hover,.match-link:focus-visible{background:rgba(110,231,183,.08);border-color:#6ee7b7}
+  .picks-link,.tools-explore .picks-link{display:flex;align-items:center;gap:12px;min-height:52px;padding:12px 15px;margin-top:12px;line-height:1.5;text-align:left;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--text);text-decoration:none;font-size:15px;font-weight:650;overflow-wrap:anywhere}
+  .picks-link::before{content:"♥";color:#6ee7b7;font-size:19px}
+  .picks-link::after{content:"→";color:var(--accent2);margin-left:auto}
+  .picks-link:hover,.picks-link:focus-visible{background:rgba(110,231,183,.08);border-color:#6ee7b7}
   .copy-status{margin:8px 0;color:var(--text);font-size:14px;overflow-wrap:anywhere}
   .copy-status:empty{display:none}
   .copy-status.error{color:var(--bad)}
@@ -372,7 +372,7 @@
         <div class="seat-bar" role="img" aria-label="remaining seats"><i id="seatBar" style="width:93%"></i></div>
         <p class="seat-note" id="seatNote" data-i18n="v.seatNote">남은 자리는 마지막 확인 시점의 추정치이고, 초대코드는 선착순으로 소진됩니다. 실패하면 아래 뽑기나 코드 풀의 다른 코드를 쓰세요.</p>
         <p class="copy-status" id="copyStatusVerified" role="status" aria-live="polite"></p>
-        <a id="verifiedMatch" class="match-link" data-muse-match="" data-i18n="tools.match" href="https://lovedbyagents.com/match/?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=muse_pool&amp;utm_content=verified_match" referrerpolicy="no-referrer">나와 뮤즈의 도구 궁합 테스트</a>
+        <a id="verifiedPicks" class="picks-link" data-muse-picks="" data-i18n="tools.picks" href="https://lovedbyagents.com/picks/?agent=muse&amp;utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=muse_pool&amp;utm_content=verified_picks" referrerpolicy="no-referrer">뮤즈가 좋아하는 제품과 추천 이유 올리기</a>
         <a id="museTools" data-muse-tools="" data-i18n="v.tools" href="https://lovedbyagents.com/?screen=assistants&amp;assistant=muse&amp;utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=muse_pool" referrerpolicy="no-referrer">뮤즈로 쓸 도구 찾기 · Loved by Agents →</a>
       </div>
     </section>
@@ -425,7 +425,7 @@
             <h3 id="drawToolsTitle" data-i18n="tools.title">뮤즈로 쓸 도구 찾기</h3>
             <p data-i18n="tools.description">용도·무료 범위·필요 계정을 비교해 보세요.</p>
             <a id="drawTools" data-muse-tools="" data-i18n="tools.link" href="https://lovedbyagents.com/?screen=assistants&amp;assistant=muse&amp;utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=muse_pool" referrerpolicy="no-referrer">Loved by Agents에서 도구 보기 →</a>
-            <a id="drawMatch" class="match-link" data-muse-match="" data-i18n="tools.match" href="https://lovedbyagents.com/match/?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=muse_pool&amp;utm_content=draw_match" referrerpolicy="no-referrer">나와 뮤즈의 도구 궁합 테스트</a>
+            <a id="drawPicks" class="picks-link" data-muse-picks="" data-i18n="tools.picks" href="https://lovedbyagents.com/picks/?agent=muse&amp;utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=muse_pool&amp;utm_content=draw_picks" referrerpolicy="no-referrer">뮤즈가 좋아하는 제품과 추천 이유 올리기</a>
           </section>
         </div>
       </div>
@@ -603,7 +603,7 @@
       "tools.title":"뮤즈로 쓸 도구 찾기",
       "tools.description":"용도·무료 범위·필요 계정을 비교해 보세요.",
       "tools.link":"Loved by Agents에서 도구 보기 →",
-      "tools.match":"나와 뮤즈의 도구 궁합 테스트",
+      "tools.picks":"뮤즈가 좋아하는 제품과 추천 이유 올리기",
       "copy.success":"코드를 복사했어요",
       "copy.failure":"복사하지 못했어요. 코드를 직접 선택해 복사해 주세요.",
       "v.tools":"뮤즈로 쓸 도구 찾기 · Loved by Agents →",
@@ -686,7 +686,7 @@
       "tools.title":"Find tools for Muse",
       "tools.description":"Compare tasks, free tiers, and required accounts.",
       "tools.link":"Explore tools on Loved by Agents →",
-      "tools.match":"Would Muse pick the same tools as you?",
+      "tools.picks":"Share Muse’s favorite product and why",
       "copy.success":"Code copied",
       "copy.failure":"Copy failed. Select and copy the code manually.",
       "v.tools":"Find tools for Muse · Loved by Agents →",
@@ -878,8 +878,8 @@
     document.querySelectorAll("[data-muse-tools]").forEach(function(link){
       link.pathname = lang === "en" ? "/en/" : "/";
     });
-    document.querySelectorAll("[data-muse-match]").forEach(function(link){
-      link.pathname = lang === "en" ? "/en/match/" : "/match/";
+    document.querySelectorAll("[data-muse-picks]").forEach(function(link){
+      link.pathname = lang === "en" ? "/en/picks/" : "/picks/";
     });
     var nodes = document.querySelectorAll("[data-i18n]");
     for(var i=0;i<nodes.length;i++){
