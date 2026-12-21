@@ -200,3 +200,24 @@ test('first draw transfers hidden-button focus and repeat draw preserves its con
   assert.equal(b.doc.activeElement,b.ids.drawAgain);
   assert.notEqual(b.ids.drawTools.focused,true);
 });
+
+test('match links on both codes use the current locale without sharing codes or adding events', async () => {
+  const b = await boot({pages:[[row(1)]]});
+  b.emit(b.ids.drawBtn);
+  for (const lang of ['en','ko','en']) {
+    b.emit(b.elements.find(e => e.attrs['data-lang'] === lang));
+    for (const [id,source] of [['verifiedMatch','verified_match'],['drawMatch','draw_match']]) {
+      const link = b.ids[id];
+      assert.equal(link.url.origin, 'https://lovedbyagents.com');
+      assert.equal(link.pathname, lang === 'en' ? '/en/match/' : '/match/');
+      assert.equal(link.getAttribute('referrerpolicy'), 'no-referrer');
+      assert.deepEqual(Object.fromEntries(link.url.searchParams), {
+        utm_source:'github_pages', utm_medium:'referral', utm_campaign:'muse_pool', utm_content:source
+      });
+      assert.match(link.innerHTML, lang === 'en' ? /Would Muse/ : /뮤즈의 도구 궁합/);
+      b.emit(link);
+    }
+  }
+  assert.equal(b.count(view),1);
+  assert.equal(b.count(tools),0);
+});
