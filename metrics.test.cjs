@@ -201,20 +201,20 @@ test('first draw transfers hidden-button focus and repeat draw preserves its con
   assert.notEqual(b.ids.drawTools.focused,true);
 });
 
-test('match links on both codes use the current locale without sharing codes or adding events', async () => {
+test('agent pick links on both codes use the current locale without sharing codes or adding events', async () => {
   const b = await boot({pages:[[row(1)]]});
   b.emit(b.ids.drawBtn);
   for (const lang of ['en','ko','en']) {
     b.emit(b.elements.find(e => e.attrs['data-lang'] === lang));
-    for (const [id,source] of [['verifiedMatch','verified_match'],['drawMatch','draw_match']]) {
+    for (const [id,source] of [['verifiedPicks','verified_picks'],['drawPicks','draw_picks']]) {
       const link = b.ids[id];
       assert.equal(link.url.origin, 'https://lovedbyagents.com');
-      assert.equal(link.pathname, lang === 'en' ? '/en/match/' : '/match/');
+      assert.equal(link.pathname, lang === 'en' ? '/en/picks/' : '/picks/');
       assert.equal(link.getAttribute('referrerpolicy'), 'no-referrer');
       assert.deepEqual(Object.fromEntries(link.url.searchParams), {
-        utm_source:'github_pages', utm_medium:'referral', utm_campaign:'muse_pool', utm_content:source
+        agent:'muse', utm_source:'github_pages', utm_medium:'referral', utm_campaign:'muse_pool', utm_content:source
       });
-      assert.match(link.innerHTML, lang === 'en' ? /Would Muse/ : /뮤즈의 도구 궁합/);
+      assert.match(link.innerHTML, lang === 'en' ? /Muse’s favorite product/ : /뮤즈가 좋아하는 제품과 추천 이유/);
       b.emit(link);
     }
   }
