@@ -46,11 +46,11 @@
 
 ## 개인정보
 
-페이지와 저장소에는 어떤 개인정보도 넣지 않습니다. 이름·이메일·핸들·IP를 수집하거나 저장하지 않습니다. 신고와 뽑기 순서 같은 방문자 상태는 각자 브라우저에만 남습니다.
+이슈와 댓글은 공개됩니다. 초대코드 외에 이름·이메일 등 개인정보를 적지 마세요. 뽑기 순서와 이 브라우저에서 누른 신고는 기기에 저장됩니다.
 
-### 익명 이용 통계
+### PostHog 이용 통계
 
-공개 사이트(`robfold.github.io/muse-pool/`)는 아래 이벤트의 **횟수**만 익명으로 셉니다. 사이트에 함께 들어 있는 고정 버전 SDK로 보내며, 외부 CDN은 쓰지 않습니다.
+공개 사이트는 포함된 PostHog SDK로 아래 행동을 집계합니다.
 
 | 이벤트 | 뜻 |
 | --- | --- |
@@ -61,13 +61,19 @@
 | `muse_tools_click` / `muse_picks_click` | Loved by Agents 도구·추천 링크 클릭 |
 | `muse_issue_open` | 코드 올리기 이슈 화면 열기 (이슈 등록이 아닙니다) |
 
-브라우저에 저장한 익명 식별자로 중복 방문을 구분합니다. 이벤트별로 기록하는 항목은 `source`, `lang`(ko/en), `entry`(들어온 고정 입구), `surface`(누른 위치)뿐입니다. 초대코드·클립보드 내용·입력값·주소·검색어·리퍼러·IP·위치는 보내지 않습니다. 브라우저의 DNT·GPC 설정, 자동화 브라우저, 검증용 주소(`?qa=1` 등)에서는 통계 도구를 아예 불러오지 않습니다.
+브라우저에 저장한 익명 식별자로 중복 방문을 구분합니다. PostHog에 이벤트별로 기록하는 항목은 `source`, `lang`(ko/en), `entry`(들어온 고정 입구), `surface`(누른 위치)뿐입니다. 초대코드·클립보드 내용·입력값·주소·검색어·리퍼러는 이벤트에 넣지 않습니다. 브라우저의 DNT·GPC 설정, 자동화 브라우저, 검증용 주소(`?qa=1` 등)에서는 통계 도구를 아예 불러오지 않습니다.
 
 `entry`는 GitHub 링크에 붙은 `?from=` 값으로, **어느 입구에서 왔는지만** 나타냅니다. 허용 값은 `gh_readme`(이 README), `gh_guide`(안내 이슈), `gh_new_issue`(새 이슈 화면의 뽑기 링크), `gh_about`(저장소 소개의 웹사이트 칸), `gh_issue_share`(코드 공유 양식), `gh_issue_report`(신고 양식)입니다. 값이 없거나 목록 밖이면 `other`로 셉니다. 페이지는 이 값을 읽은 직후 주소에서 지우고, 같은 탭을 새로 고칠 때만 유지합니다. 코드·작성자·이전 페이지 주소는 보내지 않습니다.
 
+### 선택 사항인 Google Analytics 4
+
+Google 통계를 허용하면 해당 시점부터 Google 태그가 쿠키로 방문을 구분합니다. 방문은 `page_view`로 한 번만 전송하고, 위 표의 행동은 같은 이벤트 이름으로 집계합니다. 거부해도 코드 뽑기·복사·신고 기능은 같습니다. 사이트 하단의 **Google 통계 설정**에서 선택을 바꿀 수 있습니다. 이 선택은 Google 통계에 적용됩니다.
+
+앱은 고정 입구, 언어, 버튼 위치만 추가로 전달합니다. 페이지 주소는 사이트 기본 주소로 고정합니다. 코드·입력값·클립보드 내용은 전달하지 않습니다. 동의 전에 발생한 행동은 나중에 전송하지 않습니다. 광고 개인 최적화와 Google 신호 데이터는 사용하지 않습니다. 운영 스트림의 향상된 측정은 끕니다. DNT·GPC, 자동화 브라우저와 검증용 주소에서는 Google 태그를 로드하지 않습니다.
+
 ## 로컬에서 열기
 
-빌드 없음, 의존성 없음. `index.html` 하나입니다.
+페이지를 빌드할 필요가 없습니다. 로컬에서는 운영용 분석 태그를 불러오지 않습니다.
 
 ```bash
 git clone https://github.com/robfold/muse-pool.git
@@ -81,28 +87,19 @@ python3 -m http.server 8000   # http://localhost:8000
 
 GitHub Pages (branch `main`, root). `.nojekyll`이 있어 Jekyll 처리를 건너뜁니다.
 
+배포 설정은 `GA4_MEASUREMENT_ID`와 `GOOGLE_VERIFICATION_FILE` 환경변수로 생성합니다. 아래 명령으로 만든 `ga4.json`과 Google 확인 파일만 정적 배포물에 포함합니다. 측정 ID와 소유 확인 파일 이름은 웹에 공개됩니다. API 키나 로그인 정보는 넣지 않습니다.
+
+```sh
+node scripts/google-config.cjs
+```
+
 ## 검색 등록 (Google Search Console)
 
-- `llms.txt` — AI 검색·도우미가 읽는 사이트 요약입니다. 주소: <https://robfold.github.io/muse-pool/llms.txt>
-- `robots.txt`·`sitemap.xml` — 이미 있습니다. 사이트맵 주소: <https://robfold.github.io/muse-pool/sitemap.xml>
-
-Search Console 소유 확인 값은 저장소에 아직 없습니다. 값은 Search Console에 로그인한 소유자만 받을 수 있습니다. 임의 값을 넣지 않습니다.
-
-1. 소유자가 Search Console에서 **URL 접두어** 속성 `https://robfold.github.io/muse-pool/`를 추가합니다. (도메인 속성은 `github.io`의 DNS를 바꿀 수 없어서 쓸 수 없습니다.)
-2. 확인 방법으로 **HTML 태그**를 고르고 `content` 값을 복사합니다.
-3. `index.html`의 `<meta name="robots" ...>` 바로 아래에 한 줄을 넣습니다.
-   ```html
-   <meta name="google-site-verification" content="받은_값">
-   ```
-   (HTML 파일 방법을 고르면 받은 `google….html` 파일을 저장소 루트에 그대로 넣습니다.)
-4. PR로 올리고, 승인 후 `main`에 머지합니다. GitHub Pages 반영 뒤 Search Console에서 **확인**을 누릅니다.
-5. 확인되면 **Sitemaps**에 `sitemap.xml`을 제출합니다.
-
-확인 태그는 확인이 끝난 뒤에도 지우지 않습니다. 지우면 소유 확인이 풀립니다.
+[뮤즈풀](https://robfold.github.io/muse-pool/) 경로만 URL 접두어 속성으로 등록합니다. Google에서 발급한 HTML 파일을 같은 경로에 게시해 소유권을 확인한 뒤 [사이트맵](https://robfold.github.io/muse-pool/sitemap.xml)을 제출하고 홈 주소를 검사합니다. 소유 확인이 끝난 뒤에도 파일을 유지합니다.
 
 ## English
 
-A single-page rotation pool for Meta Muse invite codes. Press **Draw a code** and the pool returns the code you have not seen for the longest time — the featured code `JFT6BL` comes up once per cycle, success-reported codes go first, and codes with two failure reports drop out of the rotation. Submit your own code (title = the 6-character code on a GitHub issue) and report `[WORKED] CODE` or `[USED] CODE`. No accounts, no personal data: rotation state lives in your browser's `localStorage`, and only anonymous pageview counts are measured. Unofficial project, not affiliated with Meta.
+A single-page rotation pool for Meta Muse invite codes. Press **Draw a code** and the pool returns the code you have not seen for the longest time — the featured code `JFT6BL` comes up once per cycle, success-reported codes go first, and codes with two failure reports drop out of the rotation. Submit your own code (title = the 6-character code on a GitHub issue) and report `[WORKED] CODE` or `[USED] CODE`. Rotation history stays in your browser. PostHog counts visits and actions. Google Analytics only loads if you opt in. You can change that choice in the footer. Unofficial project, not affiliated with Meta.
 
 ## About this pool
 Maintained by [robfold](https://github.com/robfold). If the pool saved you a search, a ⭐ helps others find it.
