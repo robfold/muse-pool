@@ -1005,11 +1005,15 @@
       window.dataLayer = window.dataLayer || [];
       gaCommand("consent", "default", {analytics_storage:"granted", ad_storage:"denied",
         ad_user_data:"denied", ad_personalization:"denied"});
-      gaCommand("js", new Date());
-      gaCommand("config", gaId, {send_page_view:false, allow_google_signals:false,
+      // Some tag builds initialize on "js" before the per-stream config is read.
+      // Apply the same privacy defaults first so the explicit view is the only hit.
+      var settings = {send_page_view:false, allow_google_signals:false,
         allow_ad_personalization_signals:false, cookie_prefix:"musepool", cookie_domain:"none",
         cookie_path:"/muse-pool/", cookie_flags:"SameSite=Lax;Secure",
-        page_location:SITE, page_referrer:"", page_title:"Muse Invite Code Pool"});
+        page_location:SITE, page_referrer:"", page_title:"Muse Invite Code Pool"};
+      gaCommand("set", settings);
+      gaCommand("js", new Date());
+      gaCommand("config", gaId, settings);
       gaReady = true;
       googleEvent("muse_pool_view", {language:lang, entry:entry});
       gaWaiting.forEach(function(item){
