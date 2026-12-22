@@ -5,7 +5,7 @@ title: ""
 labels: report
 ---
 
-Draw another code / 다른 코드 뽑기: https://robfold.github.io/muse-pool/?from=gh_issue_report#draw
+Draw another code / 다른 코드 뽑기: https://muse.robfold.dev/?from=gh_issue_report#draw
 
 **Title must be `[WORKED] CODE` or `[USED] CODE`.** Replace `CODE` with the 6-character code.
 

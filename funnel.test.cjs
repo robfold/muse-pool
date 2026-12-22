@@ -2,7 +2,7 @@
 // nothing leaves the process.
 const {JSDOM}=require('jsdom');
 const fs=require('node:fs'),assert=require('node:assert/strict'),{test}=require('node:test');
-const html=fs.readFileSync(__dirname+'/index.html','utf8');
+const html=fs.readFileSync(__dirname+'/legacy/index.html.txt','utf8');
 const script=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].at(-1)[1];
 const sdk=fs.readFileSync(__dirname+'/vendor/posthog-1.467.1.js','utf8');
 const tick=()=>new Promise(r=>setTimeout(r,20));
@@ -88,7 +88,7 @@ for(const [url,entry,lang,hash] of REAL) test('real address '+url.split('?')[1]+
 test('the repo files link with exactly the allowed entry values',()=>{
  const files=['README.md','.github/ISSUE_TEMPLATE/config.yml','.github/ISSUE_TEMPLATE/share-code.md','.github/ISSUE_TEMPLATE/report-code.md'];
  const seen=new Set();
- for(const f of files)for(const m of fs.readFileSync(__dirname+'/'+f,'utf8').matchAll(/robfold\.github\.io\/muse-pool\/\?from=([a-z_]+)/g))seen.add(m[1]);
+ for(const f of files)for(const m of fs.readFileSync(__dirname+'/'+f,'utf8').matchAll(/muse\.robfold\.dev\/\?from=([a-z_]+)/g))seen.add(m[1]);
  assert.deepEqual([...seen].sort(),['gh_issue_report','gh_issue_share','gh_new_issue','gh_readme']);
 });
 test('a later visit from another entrance is attributed to that entrance, not the first',async()=>{
