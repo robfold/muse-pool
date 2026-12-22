@@ -19,9 +19,9 @@ test('llms.txt links are absolute https URLs to this site or repo', () => {
   const links = [...llms.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]);
   assert.ok(links.length > 0);
   for (const url of links) {
-    assert.match(url, /^https:\/\/(robfold\.github\.io\/muse-pool\/|github\.com\/robfold\/muse-pool)/, url);
+    assert.match(url, /^https:\/\/(muse\.robfold\.dev\/|github\.com\/robfold\/muse-pool)/, url);
   }
-  assert.ok(links.includes('https://robfold.github.io/muse-pool/'), 'links the canonical page');
+  assert.ok(links.includes('https://muse.robfold.dev/'), 'links the canonical page');
 });
 
 test('issue template links point at templates that exist', () => {

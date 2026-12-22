@@ -2,11 +2,11 @@
 
 > Unofficial, community-run one-page web app for sharing Meta Muse invite codes. Visitors draw a code from the pool, copy it, report whether it worked, and add their own code to the pool. Not affiliated with Meta or Muse. No account is needed to draw a code. PostHog counts visits and actions using an anonymous browser ID. Google Analytics loads only after you opt in. You can change your choice in the footer.
 
-The page is available in Korean and English (auto-detected from the browser, switchable on the page). Codes are 6 characters. The pool data lives in public GitHub Issues of the repository, so anyone can read it without signing in.
+The page is available in Korean and English (auto-detected from the browser, switchable on the page). Codes are 6 characters. Visitors share codes and reports through public GitHub issues. The site keeps a synchronized copy and includes codes maintained by the operator.
 
 ## Main page
 
-- [Muse Invite Code Pool](https://robfold.github.io/muse-pool/): draw a rotated invite code, copy it, report success or failure, browse and search the shared pool, and submit a new code.
+- [Muse Invite Code Pool](https://muse.robfold.dev/): draw a rotated invite code, copy it, report success or failure, browse and search the shared pool, and submit a new code.
 
 ## How the rotation works
 
@@ -20,5 +20,5 @@ The page is available in Korean and English (auto-detected from the browser, swi
 
 ## Optional
 
-- [Source code](https://github.com/robfold/muse-pool): a single static `index.html` served by GitHub Pages.
+- [Source code](https://github.com/robfold/muse-pool): public entry points (README, issue templates) and the redirect from the old GitHub Pages address. The site itself runs on Cloudflare Workers.
 - [License](https://github.com/robfold/muse-pool/blob/main/LICENSE)

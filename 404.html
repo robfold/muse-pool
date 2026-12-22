@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Muse 초대코드 풀 · Muse Invite Code Pool</title>
+<link rel="canonical" href="https://muse.robfold.dev/">
+<script>
+(function(){
+  var BASE = "https://muse.robfold.dev/";
+  if(typeof URLSearchParams !== "function"){ window.location.replace(BASE); return; }
+  // Only known entry values pass to the new site. Any other query key, value or anchor is dropped.
+  var FROM = ["gh_readme", "gh_guide", "gh_new_issue", "gh_about", "gh_issue_share", "gh_issue_report"];
+  var LANG = ["ko", "en"];
+  var QA = ["qa", "muse_pool_test", "muse_pool_verification"];
+  var ANCHOR = ["top", "verified", "draw", "how", "pool", "faq", "submit"];
+  var q = new URLSearchParams(window.location.search), out = [];
+  function pick(name, allowed){
+    var all = q.getAll(name);
+    for(var i = 0; i < all.length; i++) if(allowed.indexOf(all[i]) !== -1) return all[i];
+    return null;
+  }
+  var from = pick("from", FROM), lang = pick("lang", LANG);
+  if(from) out.push("from=" + from);
+  if(lang) out.push("lang=" + lang);
+  for(var i = 0; i < QA.length; i++) if(pick(QA[i], ["1"])) out.push(QA[i] + "=1");
+  var anchor = window.location.hash.slice(1);
+  var to = BASE + (out.length ? "?" + out.join("&") : "") +
+    (ANCHOR.indexOf(anchor) !== -1 ? "#" + anchor : "");
+  window.location.replace(to);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://muse.robfold.dev/"></noscript>
+</head>
+<body>
+<p>Muse 초대코드 풀은 새 주소로 옮겼습니다. · The pool moved: <a href="https://muse.robfold.dev/">muse.robfold.dev</a></p>
+</body>
+</html>

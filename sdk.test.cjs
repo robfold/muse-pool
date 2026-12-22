@@ -1,6 +1,6 @@
 const {JSDOM}=require('jsdom');
 const fs=require('node:fs'),assert=require('node:assert/strict'),{test}=require('node:test');
-const html=fs.readFileSync(__dirname+'/index.html','utf8');
+const html=fs.readFileSync(__dirname+'/legacy/index.html.txt','utf8');
 const script=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].at(-1)[1];
 const sdk=fs.readFileSync(__dirname+'/vendor/posthog-1.467.1.js','utf8');
 const key=html.match(/var metricsKey = "([^"]+)"/)[1];

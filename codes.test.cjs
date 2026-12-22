@@ -5,7 +5,7 @@ const {test, after} = require('node:test');
 const windows = [];
 after(() => windows.forEach(w => w.close()));
 const {JSDOM} = require('jsdom');
-const html = fs.readFileSync(__dirname + '/index.html', 'utf8');
+const html = fs.readFileSync(__dirname + '/legacy/index.html.txt', 'utf8');
 
 // Pure parser, cut out of the page script.
 const start = html.indexOf('  var CODE_LABEL_RE');
