@@ -64,7 +64,11 @@ test('opt-in loads once and records only the fixed entry, language and surface',
   const link=b.byId('drawPicks');b.d.addEventListener('click',e=>e.preventDefault(),{once:true});link.click();
   assert.deepEqual(b.events().map(a=>a[1]),['page_view','muse_draw_success','muse_code_copy_success','muse_picks_click']);
   const cmds=Array.from(b.w.dataLayer,a=>Array.from(a));
+  assert.deepEqual(cmds.slice(0,5).map(a=>a[0]),['consent','set','js','config','event']);
   const cfg=cmds.find(a=>a[0]==='config')[2];
+  assert.deepEqual(cmds[1][1],cfg);
+  assert.equal(cmds[1][1].cookie_prefix,'musepool');
+  assert.equal(cmds[1][1].cookie_path,'/muse-pool/');
   assert.equal(cfg.page_location,home);assert.equal(cfg.page_referrer,'');
   assert.equal(cfg.send_page_view,false);assert.equal(cfg.allow_google_signals,false);
   assert.equal(cmds[0][2].ad_storage,'denied');
