@@ -9,6 +9,9 @@
 - **한국어** — 복사한 코드가 안 되나요? 뮤즈풀은 종료됐거나 실패 신고가 기준에 도달한 코드를 뽑기에서 제외합니다. 다른 코드를 뽑아 한 번에 복사하고, 가입 후에는 Loved by Agents에서 뮤즈와 함께 쓸 도구를 비교하세요.
 - **English** — Code already used? Muse Pool skips closed codes and codes that reach the failed-report limit. Draw another code, copy it in one tap, then compare tools for Muse on Loved by Agents.
 
+- [이슈에서 본 코드 상태 확인](https://muse.robfold.dev/?from=gh_readme&lang=ko#pool) · 6자리를 입력하면 종료·만료·실패 신고 여부를 확인하고 다른 코드를 뽑을 수 있습니다.
+- [Check a code from an issue](https://muse.robfold.dev/?from=gh_readme&lang=en#pool) · Enter the six characters to check for closure, expiry or failure reports and draw another code.
+
 - 라이브: <https://muse.robfold.dev/>
 - 저장소: <https://github.com/robfold/muse-pool>
 - 가입: <https://muse.ai/join>

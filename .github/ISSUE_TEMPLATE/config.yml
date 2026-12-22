@@ -2,4 +2,4 @@ blank_issues_enabled: true
 contact_links:
   - name: "🎲 Need a code? Draw one now / 코드가 필요하면 지금 뽑기"
     url: https://muse.robfold.dev/?from=gh_new_issue#draw
-    about: "Code already used? Draw another and copy it in one tap. No issue needed. / 코드가 안 되나요? 이슈를 열지 않고 다른 코드를 뽑아 한 번에 복사하세요."
+    about: "Check a code from an issue or draw another without opening an issue. / 이슈 제목에서 본 코드의 상태를 확인하거나 다른 코드를 뽑으세요."
