@@ -2,4 +2,4 @@ blank_issues_enabled: true
 contact_links:
   - name: "🎲 Need a code? Draw one now / 코드가 필요하면 지금 뽑기"
     url: https://robfold.github.io/muse-pool/?from=gh_new_issue#draw
-    about: "Draw a code with the fewest failure reports and copy it. No issue needed. / 실패 신고가 적은 코드를 뽑아 바로 복사합니다. 이슈를 열 필요가 없습니다."
+    about: "Press the button to draw one code from the pool and copy it. No issue needed. / 버튼을 눌러 풀에서 코드 하나를 뽑고 바로 복사합니다. 이슈를 열 필요가 없습니다."

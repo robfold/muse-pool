@@ -260,6 +260,8 @@
   .field.invalid .err{display:block}
   .submit .btn{width:100%}
   .submit .btn + .btn{margin-top:8px}
+  /* README "코드 올리기" lands on the form itself (#submit), clear of the 63px sticky header. */
+  #submit{scroll-margin-top:calc(63px + 16px)}
   .btn-ghost{border:1px solid var(--line);background:transparent;color:var(--muted);height:42px;font-size:13px;font-weight:600}
   .btn-ghost:hover{color:var(--text);background:rgba(255,255,255,.05)}
   .privacy{margin:12px 0 0;font-size:11.5px;color:var(--muted2);line-height:1.6}
@@ -498,7 +500,7 @@
           <noscript><p class="state">코드 목록을 보려면 자바스크립트가 필요합니다. 위의 추천 코드는 그대로 사용할 수 있어요.</p></noscript>
         </div>
 
-        <div class="panel submit">
+        <div class="panel submit" id="submit">
           <div class="panel-head"><h3 data-i18n="sub.title">내 코드 올리기</h3></div>
           <form id="submitForm" novalidate>
             <div class="field" id="codeField">

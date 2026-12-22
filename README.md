@@ -4,10 +4,10 @@
 
 > 비공식 커뮤니티 프로젝트입니다. Meta·Muse와 아무 제휴 관계가 없습니다.
 
-### 🎲 [지금 되는 코드 뽑기 →](https://robfold.github.io/muse-pool/?from=gh_readme&lang=ko#draw) · [Draw a working code →](https://robfold.github.io/muse-pool/?from=gh_readme&lang=en#draw)
+### 🎲 [코드 뽑기 →](https://robfold.github.io/muse-pool/?from=gh_readme&lang=ko#draw) · [Draw a code →](https://robfold.github.io/muse-pool/?from=gh_readme&lang=en#draw)
 
-- **한국어** — 이슈를 하나씩 열어 볼 필요 없이, 실패 신고가 적은 코드부터 한 번에 뽑고 복사합니다. 복사한 뒤에는 뮤즈가 고른 도구와 추천 이유도 볼 수 있습니다.
-- **English** — Skip scrolling through issues: draw one code with the fewest failure reports and copy it in one tap. After copying, you can also see the tools Muse picks and why.
+- **한국어** — 이슈를 하나씩 열어 볼 필요 없이, 버튼을 눌러 풀에서 코드 하나를 뽑고 한 번에 복사합니다. 복사한 뒤에는 Loved by Agents에서 뮤즈로 쓸 도구를 비교하거나, 뮤즈에게 좋아하는 제품과 이유를 물어 올릴 수 있습니다.
+- **English** — Skip scrolling through issues: press the button to draw one code from the pool and copy it in one tap. After copying, you can compare tools for Muse on Loved by Agents, or ask Muse for a product it likes and why and post it there.
 
 - 라이브: <https://robfold.github.io/muse-pool/>
 - 저장소: <https://github.com/robfold/muse-pool>
@@ -40,7 +40,7 @@
 
 풀은 **GitHub Issues를 데이터베이스로** 씁니다. 읽기는 인증이 필요 없습니다.
 
-- **코드 등록** — 페이지의 [코드 올리기](https://robfold.github.io/muse-pool/?from=gh_readme#pool)에서 6자리를 확인한 뒤 이슈를 열거나, [새 이슈](https://github.com/robfold/muse-pool/issues/new/choose)에서 제목을 6자리 코드로, 본문에 `남은 자리: 28` 같은 한 줄을 적습니다.
+- **코드 등록** — 페이지의 [코드 올리기](https://robfold.github.io/muse-pool/?from=gh_readme#submit)에서 6자리를 확인한 뒤 이슈를 열거나, [새 이슈](https://github.com/robfold/muse-pool/issues/new/choose)에서 제목을 6자리 코드로, 본문에 `남은 자리: 28` 같은 한 줄을 적습니다.
 - **신고** — 제목을 `[WORKED] ABC123` 또는 `[USED] ABC123` 형식으로 남깁니다. 페이지가 이 제목을 집계합니다.
 - 이슈를 **닫으면** 그 코드는 종료로 처리되어 회전에서 빠집니다.
 

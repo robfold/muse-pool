@@ -31,12 +31,14 @@ async function boot(options = {}) {
   const events = [], calls = [], opens = [], copies = [];
   const nav = {language: options.language || 'ko', doNotTrack:options.dnt, globalPrivacyControl:options.gpc, msDoNotTrack:options.msDnt, webdriver:options.webdriver, userAgent:options.ua};
   if(!options.noClipboard) nav.clipboard = {writeText: text => { copies.push(text); return options.rejectCopy ? Promise.reject(Error('mock refusal')) : Promise.resolve(); }};
+  const replaced = [];
   const win = {isSecureContext:true, doNotTrack:options.windowDnt, musePoolVerification:options.verification, open(...args) { opens.push(args); if(options.throwOpen) throw Error('mock popup failure'); return null; }};
   if(options.adapter !== 'absent') win.musePoolMetrics = {enabled:options.enabled ?? true, captureActions:options.captureActions ?? true, capture(event, props) {
     if(options.adapter === 'throws') throw Error('mock transport failure');
     if(options.adapter === 'rejects') return Promise.reject(Error('mock transport rejection'));
     events.push(JSON.parse(JSON.stringify({event,props})));
   }};
+  if(options.href){ win.location = {href:options.href}; win.history = {state:null, replaceState(state,title,url){ replaced.push(url); }}; }
   const context = vm.createContext({window:win, document:doc, navigator:nav,
     localStorage:{getItem:k => {if(options.noStorage) throw Error('mock storage denial'); return store.get(k) || null;},setItem:(k,v) => {if(options.noStorage) throw Error('mock storage denial');store.set(k,v);}},
     setTimeout:() => 1, clearTimeout(){}, URL, Map, Date, console,
@@ -54,7 +56,7 @@ async function boot(options = {}) {
     for(const f of el.listeners[type] || []) f(ev);
     if(el !== doc) for(const f of doc.listeners[type] || []) f(ev);
   }
-  return {elements,ids,events,calls,opens,copies,store,doc,emit,win,nav,reinitialize:()=>vm.runInContext(script,context,{timeout:1000}), count:name => events.filter(e=>e.event===name).length};
+  return {elements,ids,events,calls,opens,copies,store,doc,emit,win,nav,replaced,reinitialize:()=>vm.runInContext(script,context,{timeout:1000}), count:name => events.filter(e=>e.event===name).length};
 }
 async function actions(b) {
   b.emit(b.elements.find(e=>e.attrs['data-copy'])); await flush();
@@ -65,8 +67,18 @@ const view='muse_pool_view', copy='muse_code_copy_success', issue='muse_issue_op
 for(const language of ['ko','en']) test('independent combined privacy '+language,async()=>{
  const b=await boot({language,captureActions:false});
  b.ids.codeInput.value='PRIVATE-INPUT'; b.reinitialize(); await actions(b);
- assert.deepEqual(b.events,[{event:'muse_pool_view',props:{source:'github_pages',language}}]);
+ assert.deepEqual(b.events,[{event:'muse_pool_view',props:{source:'github_pages',language,entry:'other'}}]);
  assert.equal(b.calls.length,1);
+ b.win.musePoolMetrics.captureActions=true; b.nav.doNotTrack='1'; await actions(b);
+ assert.equal(b.events.length,1);
+});
+const page='https://robfold.github.io/muse-pool/';
+for(const language of ['ko','en']) for(const [query,entry] of [['?from=gh_readme','gh_readme'],['?from=gh_guide','gh_guide'],['?from=gh_new_issue','gh_new_issue'],['?from=gh_about','gh_about'],['?from=elsewhere','other'],['?from=ABC123','other'],['','other']]) test('independent entry privacy '+language+' '+(query||'none'),async()=>{
+ const b=await boot({language,captureActions:false,href:page+query+(query?'&':'?')+'x=1#draw'});
+ b.ids.codeInput.value='PRIVATE-INPUT'; await actions(b);
+ // Same allowed fields only; entry is a fixed value, never the raw query, a code, or an author.
+ assert.deepEqual(b.events,[{event:'muse_pool_view',props:{source:'github_pages',language,entry}}]);
+ if(query) assert.deepEqual(b.replaced,['/muse-pool/?x=1#draw']);
  b.win.musePoolMetrics.captureActions=true; b.nav.doNotTrack='1'; await actions(b);
  assert.equal(b.events.length,1);
 });
