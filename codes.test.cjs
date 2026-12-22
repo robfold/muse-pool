@@ -195,3 +195,8 @@ for (const lang of ['ko', 'en']) test('submitted codes round-trip through the is
     assert.deepEqual(parse('', body), [value]);
   }
 });
+
+test('the page and discovery text do not promise code availability', () => {
+  const copy = html + fs.readFileSync(__dirname + '/llms.txt', 'utf8');
+  assert.doesNotMatch(copy, /always works|should still work|featured code and the draw still work|지금 바로 되는 코드|돌려 쓰면 계속 나옵니다/i);
+});

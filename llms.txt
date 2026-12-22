@@ -1,6 +1,6 @@
 # Muse Invite Code Pool
 
-> Unofficial, community-run one-page web app for sharing Meta Muse invite codes. Visitors draw a code that should still work, copy it, report whether it worked, and add their own code to the pool. Not affiliated with Meta or Muse. No accounts, no server, no personal data collected.
+> Unofficial, community-run one-page web app for sharing Meta Muse invite codes. Visitors draw a code from the pool, copy it, report whether it worked, and add their own code to the pool. Not affiliated with Meta or Muse. No account is needed to draw a code. The page counts visits and actions using an anonymous browser ID.
 
 The page is available in Korean and English (auto-detected from the browser, switchable on the page). Codes are 6 characters. The pool data lives in public GitHub Issues of the repository, so anyone can read it without signing in.
 
