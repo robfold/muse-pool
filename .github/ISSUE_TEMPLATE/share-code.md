@@ -5,7 +5,7 @@ title: ""
 labels: code
 ---
 
-Draw a code / 코드 뽑기: https://muse.robfold.dev/?from=gh_issue_share#draw
+Need another code? Draw and copy / 다른 코드 뽑고 복사하기: https://muse.robfold.dev/?from=gh_issue_share#draw
 
 **Title = the 6-character code only** (uppercase letters and digits, for example `ABC123`). One code per issue.
 
