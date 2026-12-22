@@ -93,7 +93,7 @@ test('local reports never assert storage success or GitHub sharing',async()=>{
     }
   }
 });
-test('one initial view and one event per successful primary action',async()=>{const b=await boot();await actions(b);assert.deepEqual(b.events.map(e=>e.event),[view,copy,issue,tools]);for(const e of b.events)assert.deepEqual(e.props,{source:'github_pages',language:'ko',entry:'other'});assert.equal(b.opens.length,1);assert.equal(b.copies.length,1);});
+test('one initial view and one event per successful primary action',async()=>{const b=await boot();await actions(b);assert.deepEqual(b.events.map(e=>e.event),[view,copy,issue,tools]);assert.deepEqual(b.events.map(e=>e.props),[{source:'github_pages',language:'ko',entry:'other'},{source:'github_pages',language:'ko',entry:'other',surface:'verified'},{source:'github_pages',language:'ko',entry:'other'},{source:'github_pages',language:'ko',entry:'other',surface:'verified'}]);assert.equal(b.opens.length,1);assert.equal(b.copies.length,1);});
 test('default absent adapter preserves all primary actions with zero events',async()=>{const b=await boot({adapter:'absent'});await actions(b);assert.equal(b.events.length,0);assert.equal(b.opens.length,1);assert.equal(b.copies.length,1);assert.match(b.ids.toast.textContent,/GitHub/);});
 test('explicit disabled adapter preserves actions',async()=>{const b=await boot({enabled:false});await actions(b);assert.equal(b.events.length,0);assert.equal(b.opens.length,1);});
 for(const adapter of ['throws','rejects']) test('adapter '+adapter+' cannot break UI',async()=>{const b=await boot({adapter});await actions(b);await flush();assert.equal(b.opens.length,1);assert.ok(b.ids.toast.textContent);assert.equal(b.ids.refreshBtn.disabled,false);});
@@ -116,7 +116,7 @@ test('fetch error leaves featured copy and tools usable',async()=>{const b=await
 test('canonical and og:url stay on GitHub Pages and no identify call added',()=>{
   assert.match(html,/<link rel="canonical" href="https:\/\/robfold\.github\.io\/muse-pool\/">/);
   assert.match(html,/<meta property="og:url" content="https:\/\/robfold\.github\.io\/muse-pool\/">/);
-  assert.match(html,/Muse Invite Code Pool — working codes, rotated/);
+  assert.match(html,/Muse Invite Code Pool — shared codes, rotated/);
   assert.doesNotMatch(html,/<script[^>]+src=/);
   assert.doesNotMatch(script,/identify\(/);
 });
@@ -143,7 +143,7 @@ test('first copy keeps a clickable note and only a worked report asks for a star
   assert.equal(failed.ids.copyNoteVerified.hidden,true);
 });
 test('disabled analytics preserves language, paging, search, copy and reports',async()=>{const b=await boot({adapter:'absent',pages:[[row(1)],[row(2)]],links:true});assert.equal(b.calls.length,2);b.emit(b.elements.find(e=>e.attrs['data-lang']==='en'));assert.equal(b.doc.documentElement.lang,'en');b.ids.searchInput.value='Q00002';b.emit(b.ids.searchInput,'input');assert.match(b.ids.poolList.innerHTML,/Q00002/);assert.doesNotMatch(b.ids.poolList.innerHTML,/Q00001/);b.emit(new Element({'data-copy':'Q00002'}));await flush();assert.equal(b.copies.at(-1),'Q00002');b.emit(new Element({'data-fb':'used','data-code':'Q00002'}));assert.equal(JSON.parse(b.store.get('muse-rot')).used.Q00002,1);assert.match(b.ids.pastList.innerHTML,/Q00002/);assert.equal(b.events.length,0);});
-test('drawn and pool code copy each emits once without including code',async()=>{const b=await boot({pages:[[row(1)]]});b.emit(b.ids.drawBtn);b.emit(b.ids.drawCopy);await flush();b.emit(new Element({'data-copy':'Q00001'}));await flush();assert.equal(b.count(copy),2);assert.ok(b.events.every(e=>Object.keys(e.props).sort().join(',')==='entry,language,source'));assert.doesNotMatch(JSON.stringify(b.events),/Q00001|JFT6BL|https:|distinct_id|\bip\b/);});
+test('drawn and pool code copy each emits once without including code',async()=>{const b=await boot({pages:[[row(1)]]});b.emit(b.ids.drawBtn);b.emit(b.ids.drawCopy);await flush();b.emit(new Element({'data-copy':'Q00001'}));await flush();assert.equal(b.count(copy),2);assert.deepEqual(b.events.filter(e=>e.event===copy).map(e=>e.props.surface),['draw','pool']);assert.ok(b.events.every(e=>/^entry,language,source(,surface)?$/.test(Object.keys(e.props).sort().join(','))));assert.doesNotMatch(JSON.stringify(b.events),/Q00001|JFT6BL|https:|distinct_id|\bip\b/);});
 test('both discovery links keep locale and attribution with one event per activation',async()=>{
   const b=await boot(); b.emit(b.ids.drawBtn);
   for(const lang of ['en','ko']) {

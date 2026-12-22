@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Muse 초대코드 로테이션 풀 · 지금 쓰는 코드</title>
-<meta name="description" content="메타 뮤즈(Meta Muse) 초대코드 로테이션 풀. 지금 쓸 수 있는 코드를 뽑아 복사하고, 성공·실패를 신고하고, 내 코드도 올려 서로 10억 토큰을 받으세요.">
+<title>Muse 초대코드 로테이션 풀 · 공유 코드 뽑기</title>
+<meta name="description" content="메타 뮤즈(Meta Muse) 초대코드 로테이션 풀. 공유된 코드를 뽑아 복사하고, 성공·실패를 신고하고, 내 코드도 올려 서로 10억 토큰을 받으세요.">
 <meta name="theme-color" content="#07070c">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://robfold.github.io/muse-pool/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Muse Pool">
-<meta property="og:title" content="Muse Invite Code Pool — working codes, rotated">
-<meta property="og:description" content="Draw a Muse invite code that still works, report success or failure, and share yours. Free, unofficial, no sign-up.">
+<meta property="og:title" content="Muse Invite Code Pool — shared codes, rotated">
+<meta property="og:description" content="Draw a shared Muse invite code, report whether it worked, and share yours. Free, unofficial, no sign-up.">
 <meta property="og:url" content="https://robfold.github.io/muse-pool/">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Muse Invite Code Pool — working codes, rotated">
-<meta name="twitter:description" content="Draw a Muse invite code that still works, report success or failure, and share yours. Free, unofficial, no sign-up.">
+<meta name="twitter:title" content="Muse Invite Code Pool — shared codes, rotated">
+<meta name="twitter:description" content="Draw a shared Muse invite code, report whether it worked, and share yours. Free, unofficial, no sign-up.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Helvetica,Arial,sans-serif' font-size='34' font-weight='bold' fill='%2309090f' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
 <style>
   :root{
@@ -115,6 +115,7 @@
   .seat-top b{font-weight:800;color:#d6d9ea}
   .seat-top span{color:var(--muted2)}
   .seat-bar{height:8px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+  .seat-bar.unknown{background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 6px,rgba(255,255,255,.11) 6px 12px)}
   .seat-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 16px rgba(34,211,238,.6)}
   #museTools{display:inline-flex;align-items:center;min-width:44px;min-height:44px;max-width:100%;margin-top:12px;padding:10px 0;overflow-wrap:anywhere;color:var(--accent2);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
   .seat-note{margin:9px 0 0;font-size:11.5px;color:var(--muted2);line-height:1.6}
@@ -336,7 +337,7 @@
     <section class="hero">
       <span class="pill"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.pill">2026.12.10 · 한국 정식 오픈</span></span>
       <h1><span data-i18n="hero.title1">Muse 초대코드,</span><br><span class="grad" data-i18n="hero.title2">돌려 쓰면 계속 나옵니다</span></h1>
-      <p class="lead" data-i18n="hero.lead">추천 코드와 커뮤니티 코드를 <strong>순환</strong>시켜 지금 쓸 수 있는 코드 하나를 뽑아 드립니다. 가입 후 <strong>48시간 이내</strong>에 입력하면 나와 코드 주인 모두 <strong>10억 토큰</strong>을 받습니다.</p>
+      <p class="lead" data-i18n="hero.lead">추천 코드와 커뮤니티 코드를 <strong>순환</strong>시켜 코드 하나를 뽑아 드립니다. 코드가 되는지는 뽑은 뒤 신고로만 알 수 있습니다. 가입 후 <strong>48시간 이내</strong>에 입력하면 나와 코드 주인 모두 <strong>10억 토큰</strong>을 받습니다.</p>
       <div class="stats">
         <div class="stat"><b data-i18n="hero.n1">10억</b><span data-i18n="hero.s1">양쪽 모두 토큰 지급</span></div>
         <div class="stat"><b data-i18n="hero.n2">48시간</b><span data-i18n="hero.s2">가입 후 입력 기한</span></div>
@@ -349,11 +350,11 @@
       <div class="v-head">
         <span class="v-badge">
           <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M16.7 5.3a1 1 0 0 1 0 1.4l-7.5 7.5a1 1 0 0 1-1.4 0L3.3 9.7a1 1 0 1 1 1.4-1.4l3.8 3.8 6.8-6.8a1 1 0 0 1 1.4 0Z"/></svg>
-          VERIFIED
+          <span data-i18n="v.badge">운영자 추천</span>
         </span>
-        <span class="v-time" data-i18n="v.time">마지막 확인 · 2026.12.10</span>
+        <span class="v-time" data-i18n="v.time">운영자 등록 · 2026.12.10</span>
       </div>
-      <p class="v-label" id="v-label" data-i18n="v.label">지금 바로 되는 코드</p>
+      <p class="v-label" id="v-label" data-i18n="v.label">운영자 추천 코드</p>
       <div class="code-line">
         <span class="code" id="mainCode">JFT6BL</span>
         <button class="copy-main" type="button" data-copy="JFT6BL">
@@ -362,7 +363,7 @@
         </button>
       </div>
       <div class="actions">
-        <a class="btn btn-primary" href="https://muse.ai/join" target="_blank" rel="noopener noreferrer">
+        <a class="btn btn-primary" data-measure="join" data-surface="verified" href="https://muse.ai/join" target="_blank" rel="noopener noreferrer">
           <span data-i18n="v.join">muse.ai/join 가입하기</span>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
         </a>
@@ -370,14 +371,14 @@
       </div>
       <div class="seat-block">
         <div class="seat-top">
-          <b data-i18n="v.seatLeft">약 28자리 남음</b>
-          <span data-i18n="v.seatCap">30자리 기준</span>
+          <b data-i18n="v.seatLeft">남은 자리 미확인</b>
+          <span id="verifiedReports">사용 확인 없음</span>
         </div>
-        <div class="seat-bar" role="img" aria-label="remaining seats"><i id="seatBar" style="width:93%"></i></div>
-        <p class="seat-note" id="seatNote" data-i18n="v.seatNote">남은 자리는 마지막 확인 시점의 추정치이고, 초대코드는 선착순으로 소진됩니다. 실패하면 아래 뽑기나 코드 풀의 다른 코드를 쓰세요.</p>
+        <div class="seat-bar unknown" id="seatBarWrap" role="img" aria-label="남은 자리 미확인"><i id="seatBar" style="width:0%"></i></div>
+        <p class="seat-note" id="seatNote" data-i18n="v.seatNote">남은 자리와 사용 가능 여부는 확인되지 않았습니다. 실제 사용 근거는 성공·실패 신고(GitHub 신고와 이 기기에서 누른 신고)뿐입니다. 실패하면 아래 뽑기나 코드 풀의 다른 코드를 쓰세요.</p>
         <p class="copy-status" id="copyStatusVerified" role="status" aria-live="polite"></p>
-        <a id="verifiedPicks" class="picks-link" data-muse-picks="" data-i18n="tools.picks" href="https://lovedbyagents.com/picks/?agent=muse&amp;utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=muse_pool&amp;utm_content=verified_picks" referrerpolicy="no-referrer">뮤즈가 좋아하는 제품과 추천 이유 올리기</a>
-        <a id="museTools" data-muse-tools="" data-i18n="v.tools" href="https://lovedbyagents.com/?screen=assistants&amp;assistant=muse&amp;utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=muse_pool" referrerpolicy="no-referrer">뮤즈로 쓸 도구 찾기 · Loved by Agents →</a>
+        <a id="verifiedPicks" class="picks-link" data-muse-picks="" data-measure="picks" data-surface="verified" data-i18n="tools.picks" href="https://lovedbyagents.com/picks/?agent=muse&amp;utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=muse_pool&amp;utm_content=verified_picks" referrerpolicy="no-referrer">뮤즈가 좋아하는 제품과 추천 이유 올리기</a>
+        <a id="museTools" data-muse-tools="" data-measure="tools" data-surface="verified" data-i18n="v.tools" href="https://lovedbyagents.com/?screen=assistants&amp;assistant=muse&amp;utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=muse_pool&amp;utm_content=verified_tools" referrerpolicy="no-referrer">뮤즈로 쓸 도구 찾기 · Loved by Agents →</a>
       </div>
     </section>
     <p class="copy-note" id="copyNoteVerified" hidden data-i18n="copy.star"><a href="https://github.com/robfold/muse-pool" target="_blank" rel="noopener">복사했습니다. 무료로 운영 중인 풀입니다 — 도움이 됐다면 GitHub ⭐로 응원해 주세요.</a></p>
@@ -411,7 +412,7 @@
           </div>
           <p class="copy-status" id="copyStatusDraw" role="status" aria-live="polite"></p>
           <div class="dl-actions">
-            <a class="btn btn-primary" href="https://muse.ai/join" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-primary" data-measure="join" data-surface="draw" href="https://muse.ai/join" target="_blank" rel="noopener noreferrer">
               <span data-i18n="v.join">muse.ai/join 가입하기</span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
             </a>
@@ -428,15 +429,15 @@
           <section class="tools-explore" aria-labelledby="drawToolsTitle">
             <h3 id="drawToolsTitle" data-i18n="tools.title">뮤즈로 쓸 도구 찾기</h3>
             <p data-i18n="tools.description">용도·무료 범위·필요 계정을 비교해 보세요.</p>
-            <a id="drawTools" data-muse-tools="" data-i18n="tools.link" href="https://lovedbyagents.com/?screen=assistants&amp;assistant=muse&amp;utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=muse_pool" referrerpolicy="no-referrer">Loved by Agents에서 도구 보기 →</a>
-            <a id="drawPicks" class="picks-link" data-muse-picks="" data-i18n="tools.picks" href="https://lovedbyagents.com/picks/?agent=muse&amp;utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=muse_pool&amp;utm_content=draw_picks" referrerpolicy="no-referrer">뮤즈가 좋아하는 제품과 추천 이유 올리기</a>
+            <a id="drawTools" data-muse-tools="" data-measure="tools" data-surface="draw" data-i18n="tools.link" href="https://lovedbyagents.com/?screen=assistants&amp;assistant=muse&amp;utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=muse_pool&amp;utm_content=draw_tools" referrerpolicy="no-referrer">Loved by Agents에서 도구 보기 →</a>
+            <a id="drawPicks" class="picks-link" data-muse-picks="" data-measure="picks" data-surface="draw" data-i18n="tools.picks" href="https://lovedbyagents.com/picks/?agent=muse&amp;utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=muse_pool&amp;utm_content=draw_picks" referrerpolicy="no-referrer">뮤즈가 좋아하는 제품과 추천 이유 올리기</a>
           </section>
         </div>
       </div>
 
       <div class="rules">
         <div class="rule"><b data-i18n="rules.1t">순서</b><p data-i18n="rules.1d">가장 오래 뽑히지 않은 코드부터. 한 바퀴 돌면 다시 처음부터.</p></div>
-        <div class="rule"><b data-i18n="rules.2t">추천</b><p data-i18n="rules.2d">검증된 추천 코드는 매 사이클 한 번씩 포함됩니다.</p></div>
+        <div class="rule"><b data-i18n="rules.2t">추천</b><p data-i18n="rules.2d">운영자 추천 코드는 매 사이클 한 번씩 포함됩니다.</p></div>
         <div class="rule"><b data-i18n="rules.3t">신고</b><p data-i18n="rules.3d">성공 신고가 있는 코드를 먼저, 실패 2회 누적 코드는 제외.</p></div>
         <div class="rule"><b data-i18n="rules.4t">기록</b><p data-i18n="rules.4d">신고는 이 브라우저에 저장되고, GitHub 이슈로 풀 전체에 공유할 수 있어요.</p></div>
       </div>
@@ -571,7 +572,8 @@
 
 <footer>
   <div class="wrap f-in">
-    <p class="disclaimer" data-i18n="foot.left">비공식 커뮤니티 페이지입니다. Meta·Muse와 제휴 관계가 없으며, 가입과 초대코드 입력은 <a href="https://muse.ai/join" target="_blank" rel="noopener noreferrer">muse.ai</a>에서 직접 진행하세요.</p>
+    <p class="disclaimer" data-i18n="foot.metrics">익명 이용 통계: 방문과 뽑기·복사·외부 링크 클릭 횟수만 셉니다. 초대코드·입력값·주소·IP는 보내지 않습니다. 브라우저의 추적 거부(DNT·GPC) 설정을 따릅니다.</p>
+    <p class="disclaimer" data-i18n="foot.left">비공식 커뮤니티 페이지입니다. Meta·Muse와 제휴 관계가 없으며, 가입과 초대코드 입력은 <a data-measure="join" data-surface="footer" href="https://muse.ai/join" target="_blank" rel="noopener noreferrer">muse.ai</a>에서 직접 진행하세요.</p>
     <p class="foot-meta"><a href="https://github.com/robfold/muse-pool" target="_blank" rel="noopener noreferrer" data-i18n="foot.repo">코드 풀 저장소</a><span class="foot-credit" data-i18n="foot.credit">제작 robfold · <a href="https://robfold.dev" target="_blank" rel="noopener">robfold.dev</a> · <a href="https://x.com/robfold" target="_blank" rel="noopener">@robfold</a></span></p>
   </div>
 </footer>
@@ -588,7 +590,9 @@
   var SITE = "https://robfold.github.io/muse-pool/";
   var OPEN_URL = "https://muse.ai/join";
   var ISSUES_URL = "https://github.com/" + REPO + "/issues";
-  var VERIFIED = { code:"JFT6BL", seats:28, cap:30 };
+  // No trustworthy remaining-seat count exists for the featured code. Show only
+  // what GitHub reports confirm; never a fixed number.
+  var VERIFIED = { code:"JFT6BL", seats:null };
 
   /* ---------------- i18n ---------------- */
   var I18N = {
@@ -598,12 +602,12 @@
       "hero.pill":"2026.12.10 · 한국 정식 오픈",
       "hero.title1":"Muse 초대코드,",
       "hero.title2":"돌려 쓰면 계속 나옵니다",
-      "hero.lead":"추천 코드와 커뮤니티 코드를 <strong>순환</strong>시켜 지금 쓸 수 있는 코드 하나를 뽑아 드립니다. 가입 후 <strong>48시간 이내</strong>에 입력하면 나와 코드 주인 모두 <strong>10억 토큰</strong>을 받습니다.",
+      "hero.lead":"추천 코드와 커뮤니티 코드를 <strong>순환</strong>시켜 코드 하나를 뽑아 드립니다. 코드가 되는지는 뽑은 뒤 신고로만 알 수 있습니다. 가입 후 <strong>48시간 이내</strong>에 입력하면 나와 코드 주인 모두 <strong>10억 토큰</strong>을 받습니다.",
       "hero.n1":"10억","hero.n2":"48시간",
       "hero.s1":"양쪽 모두 토큰 지급","hero.s2":"가입 후 입력 기한","hero.s3":"회전 중인 코드",
-      "v.time":"마지막 확인 · 2026.12.10","v.label":"지금 바로 되는 코드",
+      "v.badge":"운영자 추천","v.time":"운영자 등록 · 2026.12.10","v.label":"운영자 추천 코드",
       "v.copy":"코드 복사","v.join":"muse.ai/join 가입하기","v.rotate":"다른 코드 뽑기",
-      "v.seatLeft":"약 28자리 남음","v.seatCap":"30자리 기준",
+      "v.seatLeft":"남은 자리 미확인","v.seatBar":"남은 자리 미확인","v.reportsNone":"사용 확인 없음","v.reports":"성공 신고 {w}건 · 실패 신고 {u}건",
       "tools.title":"뮤즈로 쓸 도구 찾기",
       "tools.description":"용도·무료 범위·필요 계정을 비교해 보세요.",
       "tools.link":"Loved by Agents에서 도구 보기 →",
@@ -611,7 +615,7 @@
       "copy.success":"코드를 복사했어요",
       "copy.failure":"복사하지 못했어요. 코드를 직접 선택해 복사해 주세요.",
       "v.tools":"뮤즈로 쓸 도구 찾기 · Loved by Agents →",
-      "v.seatNote":"남은 자리는 마지막 확인 시점의 추정치이고, 초대코드는 선착순으로 소진됩니다. 실패하면 아래 뽑기나 코드 풀의 다른 코드를 쓰세요.",
+      "v.seatNote":"남은 자리와 사용 가능 여부는 확인되지 않았습니다. 실제 사용 근거는 성공·실패 신고(GitHub 신고와 이 기기에서 누른 신고)뿐입니다. 실패하면 아래 뽑기나 코드 풀의 다른 코드를 쓰세요.",
       "v.seatWarn":"이 기기에서 이 코드가 실패했다는 신고가 있어요. 다른 코드도 함께 시도해 보세요.",
       "draw.kicker":"ROTATION","draw.title":"코드 뽑기",
       "draw.desc":"버튼을 누르면 회전 풀에서 코드 하나를 골라 드립니다. 가장 오래 안 나온 코드부터 순서대로 돌아가고, 추천 코드는 매 사이클 한 번씩 들어갑니다.",
@@ -629,7 +633,7 @@
       "draw.star":"성공했나요? GitHub ⭐ 하나가 다음 사람의 코드 탐색을 돕습니다 → <a href=\"https://github.com/robfold/muse-pool\" target=\"_blank\" rel=\"noopener\">⭐ robfold/muse-pool</a>",
       "draw.empty":"회전 풀에 코드가 없습니다.","draw.emptyDesc":"아래에서 코드를 올리면 바로 회전에 들어갑니다.",
       "rules.1t":"순서","rules.1d":"가장 오래 뽑히지 않은 코드부터. 한 바퀴 돌면 다시 처음부터.",
-      "rules.2t":"추천","rules.2d":"검증된 추천 코드는 매 사이클 한 번씩 포함됩니다.",
+      "rules.2t":"추천","rules.2d":"운영자 추천 코드는 매 사이클 한 번씩 포함됩니다.",
       "rules.3t":"신고","rules.3d":"성공 신고가 있는 코드를 먼저, 실패 2회 누적 코드는 제외.",
       "rules.4t":"기록","rules.4d":"신고는 이 브라우저에 저장되고, GitHub 이슈로 풀 전체에 공유할 수 있어요.",
       "how.kicker":"3 STEPS","how.title":"3분이면 끝납니다",
@@ -644,8 +648,8 @@
       "pool.count":"{n}개 회전 중","pool.empty":"아직 공유된 코드가 없습니다.","pool.emptyDesc":"첫 번째로 내 코드를 올려 보세요.",
       "pool.nomatch":"검색 결과가 없습니다.","pool.nomatchDesc":"다른 코드를 입력해 보세요.",
       "pool.error":"코드 풀을 불러오지 못했습니다.","pool.errorDesc":"잠시 뒤 다시 시도해 보세요. 추천 코드와 뽑기는 그대로 쓸 수 있습니다.",
-      "pool.retry":"다시 시도","pool.new":"NEW","pool.seatN":"{n}자리",
-      "pool.badgeVerified":"검증","pool.badgeDoubt":"실패 1회","pool.badgeUsed":"종료",
+      "pool.retry":"다시 시도","pool.new":"NEW","pool.seatN":"등록자 주장 {n}자리",
+      "pool.badgeVerified":"성공 신고","pool.badgeDoubt":"실패 1회","pool.badgeUsed":"종료",
       "pool.copied":"{code} 복사됨","pool.copyFail":"복사하지 못했습니다. 코드를 직접 선택해 주세요.",
       "copy.star":"<a href=\"https://github.com/robfold/muse-pool\" target=\"_blank\" rel=\"noopener\">복사했습니다. 무료로 운영 중인 풀입니다 — 도움이 됐다면 GitHub ⭐로 응원해 주세요.</a>",
       "sub.title":"내 코드 올리기","sub.code":"초대 코드 (6자리)",
@@ -670,7 +674,8 @@
       "faq.a6":"코드는 Muse가 서버에서 검증하므로, 잘못된 코드는 입력 단계에서 거절될 뿐 계정에 문제가 생기지 않습니다. 다만 코드를 빌미로 개인정보나 결제를 요구하는 곳은 피하세요.",
       "faq.q7":"이 페이지는 메타 공식인가요?",
       "faq.a7":"아닙니다. 사용자들이 코드를 나누려고 만든 비공식 페이지이고, Meta·Muse와 아무 제휴 관계가 없습니다. 가입과 코드 입력은 muse.ai에서 직접 하세요.",
-      "foot.left":"비공식 커뮤니티 페이지입니다. Meta·Muse와 제휴 관계가 없으며, 가입과 초대코드 입력은 <a href=\"https://muse.ai/join\" target=\"_blank\" rel=\"noopener noreferrer\">muse.ai</a>에서 직접 진행하세요.",
+      "foot.metrics":"익명 이용 통계: 방문과 뽑기·복사·외부 링크 클릭 횟수만 셉니다. 초대코드·입력값·주소·IP는 보내지 않습니다. 브라우저의 추적 거부(DNT·GPC) 설정을 따릅니다.",
+      "foot.left":"비공식 커뮤니티 페이지입니다. Meta·Muse와 제휴 관계가 없으며, 가입과 초대코드 입력은 <a data-measure=\"join\" data-surface=\"footer\" href=\"https://muse.ai/join\" target=\"_blank\" rel=\"noopener noreferrer\">muse.ai</a>에서 직접 진행하세요.",
       "foot.repo":"코드 풀 저장소",
       "foot.credit":"제작 robfold · <a href=\"https://robfold.dev\" target=\"_blank\" rel=\"noopener\">robfold.dev</a> · <a href=\"https://x.com/robfold\" target=\"_blank\" rel=\"noopener\">@robfold</a>",
       "t.now":"방금","t.min":"{n}분 전","t.hour":"{n}시간 전","t.day":"{n}일 전"
@@ -681,12 +686,12 @@
       "hero.pill":"Live in Korea · Dec 10, 2026",
       "hero.title1":"A Muse invite code,",
       "hero.title2":"rotated so one always works",
-      "hero.lead":"We rotate a featured code and community codes and hand you one that should work now. Redeem it <strong>within 48 hours</strong> of signing up and <strong>both of you get 1B tokens</strong>.",
+      "hero.lead":"We rotate a featured code and community codes and hand you one. Whether it works is only known from reports after you try it. Redeem it <strong>within 48 hours</strong> of signing up and <strong>both of you get 1B tokens</strong>.",
       "hero.n1":"1B","hero.n2":"48h",
       "hero.s1":"tokens for both","hero.s2":"to redeem it","hero.s3":"codes in rotation",
-      "v.time":"Last checked · Dec 10, 2026","v.label":"Code that works right now",
+      "v.badge":"FEATURED","v.time":"Added by maintainer · Dec 10, 2026","v.label":"Maintainer's featured code",
       "v.copy":"Copy code","v.join":"Join at muse.ai/join","v.rotate":"Draw another",
-      "v.seatLeft":"~28 seats left","v.seatCap":"of 30",
+      "v.seatLeft":"Seats left: unconfirmed","v.seatBar":"Seats left unconfirmed","v.reportsNone":"No confirmed uses","v.reports":"{w} worked · {u} failed reports",
       "tools.title":"Find tools for Muse",
       "tools.description":"Compare tasks, free tiers, and required accounts.",
       "tools.link":"Explore tools on Loved by Agents →",
@@ -694,7 +699,7 @@
       "copy.success":"Code copied",
       "copy.failure":"Copy failed. Select and copy the code manually.",
       "v.tools":"Find tools for Muse · Loved by Agents →",
-      "v.seatNote":"Seats are an estimate from the last check and codes run out first come, first served. If it fails, draw another code below.",
+      "v.seatNote":"Remaining seats and availability are not confirmed. Only worked/failed reports (on GitHub and from this device) count as evidence of real use. If it fails, draw another code below.",
       "v.seatWarn":"You reported this code as failed on this device. Try another one too.",
       "draw.kicker":"ROTATION","draw.title":"Draw a code",
       "draw.desc":"One press picks a code from the rotation pool. It cycles the code you haven't seen for the longest time, and the featured code comes up once per cycle.",
@@ -709,10 +714,10 @@
       "draw.workedThanks":"Marked as reported working on this site in this browser only. Storage is unconfirmed. Not shared on GitHub. Press the same report button to try again.",
       "draw.usedThanks":"Marked as already used on this site in this browser only. Storage is unconfirmed. Not shared on GitHub. Press the same report button to try again. Try another code.",
       "draw.reportLink":"Tell everyone → open a GitHub report",
-      "draw.star":"Got in? A star helps the next person find a working code → <a href=\"https://github.com/robfold/muse-pool\" target=\"_blank\" rel=\"noopener\">⭐ robfold/muse-pool</a>",
+      "draw.star":"Got in? A star helps the next person find the pool → <a href=\"https://github.com/robfold/muse-pool\" target=\"_blank\" rel=\"noopener\">⭐ robfold/muse-pool</a>",
       "draw.empty":"No codes in rotation.","draw.emptyDesc":"Post one below and it joins the rotation immediately.",
       "rules.1t":"Order","rules.1d":"The code you haven't drawn for longest goes first, then wraps around.",
-      "rules.2t":"Featured","rules.2d":"The verified featured code is included once per cycle.",
+      "rules.2t":"Featured","rules.2d":"The maintainer's featured code is included once per cycle.",
       "rules.3t":"Reports","rules.3d":"Codes with a success report come first; two failures remove a code.",
       "rules.4t":"Storage","rules.4d":"Reports save in this browser; a GitHub issue shares them with the whole pool.",
       "how.kicker":"3 STEPS","how.title":"Done in about 3 minutes",
@@ -727,8 +732,8 @@
       "pool.count":"{n} in rotation","pool.empty":"No codes shared yet.","pool.emptyDesc":"Be the first to post yours.",
       "pool.nomatch":"No match.","pool.nomatchDesc":"Try another code.",
       "pool.error":"Couldn't load the pool.","pool.errorDesc":"Try again in a moment. The featured code and the draw still work.",
-      "pool.retry":"Retry","pool.new":"NEW","pool.seatN":"{n} left",
-      "pool.badgeVerified":"Verified","pool.badgeDoubt":"1 failure","pool.badgeUsed":"Closed",
+      "pool.retry":"Retry","pool.new":"NEW","pool.seatN":"poster says {n} left",
+      "pool.badgeVerified":"Worked report","pool.badgeDoubt":"1 failure","pool.badgeUsed":"Closed",
       "pool.copied":"{code} copied","pool.copyFail":"Copy failed. Please select the code manually.",
       "copy.star":"<a href=\"https://github.com/robfold/muse-pool\" target=\"_blank\" rel=\"noopener\">Copied. This pool is free and maintained by robfold — ⭐ star it on GitHub if it helped.</a>",
       "sub.title":"Post your code","sub.code":"Invite code (6 characters)",
@@ -753,7 +758,8 @@
       "faq.a6":"Muse validates every code on its servers, so an invalid code is simply rejected — it won't harm your account. Still, avoid anyone asking for personal data or payment in exchange for a code.",
       "faq.q7":"Is this an official Meta page?",
       "faq.a7":"No. It's an unofficial page where users share codes, not affiliated with Meta or Muse. Sign up and redeem on muse.ai.",
-      "foot.left":"Unofficial community page, not affiliated with Meta or Muse. Sign up and redeem codes directly on <a href=\"https://muse.ai/join\" target=\"_blank\" rel=\"noopener noreferrer\">muse.ai</a>.",
+      "foot.metrics":"Anonymous usage stats: we count visits and draw, copy and outbound-link clicks only. Invite codes, typed input, URLs and IPs are never sent. Do Not Track and GPC are respected.",
+      "foot.left":"Unofficial community page, not affiliated with Meta or Muse. Sign up and redeem codes directly on <a data-measure=\"join\" data-surface=\"footer\" href=\"https://muse.ai/join\" target=\"_blank\" rel=\"noopener noreferrer\">muse.ai</a>.",
       "foot.repo":"Repo",
       "foot.credit":"Built by robfold · <a href=\"https://robfold.dev\" target=\"_blank\" rel=\"noopener\">robfold.dev</a> · <a href=\"https://x.com/robfold\" target=\"_blank\" rel=\"noopener\">@robfold</a>",
       "t.now":"just now","t.min":"{n}m ago","t.hour":"{n}h ago","t.day":"{n}d ago"
@@ -763,16 +769,27 @@
   var lang = "ko";
 
   /* GitHub entry links carry one fixed value (?from=gh_*) and an optional
-     ?lang=. Only allowlisted values survive; anything else becomes "other".
-     No code, author or referrer is read or sent. */
-  var ENTRY_VALUES = ["gh_readme", "gh_guide", "gh_new_issue", "gh_about"];
+     ?lang=. This is the only place the entry is read. Only allowlisted values
+     survive; a missing or unknown value becomes "other". No code, author,
+     referrer or full address is read or sent. A reload in the same tab keeps
+     the entry; a new ?from= in the same tab replaces it. */
+  var ENTRY_VALUES = {gh_readme:1, gh_guide:1, gh_new_issue:1, gh_about:1,
+    gh_issue_share:1, gh_issue_report:1, other:1};
   var entry = "other", entryLang = null;
   try{
     if(window.location){
       var landing = new URL(window.location.href);
       var from = landing.searchParams.get("from"), qLang = landing.searchParams.get("lang");
-      if(ENTRY_VALUES.indexOf(from) !== -1) entry = from;
       if(qLang === "ko" || qLang === "en") entryLang = qLang;
+      if(from !== null){
+        entry = entryValue(from);
+        try{ if(window.sessionStorage) window.sessionStorage.setItem("muse_pool_entry", entry); }catch(e){}
+      }else{
+        try{
+          var kept = window.sessionStorage ? window.sessionStorage.getItem("muse_pool_entry") : null;
+          if(kept && Object.prototype.hasOwnProperty.call(ENTRY_VALUES, kept)) entry = kept;
+        }catch(e){}
+      }
       if(landing.searchParams.has("from") || landing.searchParams.has("lang")){
         landing.searchParams.delete("from"); landing.searchParams.delete("lang");
         // Shared or bookmarked copies of this page must not repeat the entry value.
@@ -781,8 +798,12 @@
       }
     }
   }catch(e){ entry = "other"; entryLang = null; }
+  function entryValue(value){
+    return (typeof value === "string" && Object.prototype.hasOwnProperty.call(ENTRY_VALUES, value)) ? value : "other";
+  }
 
-  /* Only this page's anonymous visit is collected. Load the pinned SDK after
+  /* Anonymous counts only: one visit plus the fixed action events below, each
+     with source, lang, entry and (for some) surface. Load the pinned SDK after
      checking privacy and verification signals, never from a third-party CDN. */
   var metricsKey = "phc_nJFNYWt2YkFoUh7KesQuHucjxPht4Eq8mWYz79oxgFhJ";
   function measurementExcluded(){
@@ -810,18 +831,46 @@
     }catch(e){ return true; }
     return false;
   }
+  // Action events and the page surfaces they may name. A join click is only a
+  // click to muse.ai, never a sign-up or a code redemption.
+  var ACTION_EVENTS = {muse_draw_success:0, muse_draw_empty:0, muse_issue_open:0,
+    muse_code_copy_success:1, muse_code_copy_fail:1, muse_join_click:1, muse_tools_click:1, muse_picks_click:1};
+  var SURFACES = {verified:1, draw:1, pool:1, footer:1};
+  var metricsClient = null, metricsRequested = false, pendingActions = [];
+  function cleanProperties(event, properties){
+    var clean = {lang:properties.language === "en" ? "en" : "ko",
+      entry:entryValue(properties.entry)};
+    if(ACTION_EVENTS[event] === 1){
+      if(SURFACES[properties.surface] !== 1) return null;
+      clean.surface = properties.surface;
+    }
+    return clean;
+  }
+  function sendAction(client, event, clean){
+    if(measurementExcluded() || client.has_opted_out_capturing()) return;
+    client.capture(event, clean, {transport:"fetch", send_instantly:true});
+  }
   function captureVisit(event, properties){
-    if(event !== "muse_pool_view" || measurementExcluded()) return;
+    if(measurementExcluded()) return;
+    if(event !== "muse_pool_view" && !Object.prototype.hasOwnProperty.call(ACTION_EVENTS, event)) return;
     if(window.location.origin !== "https://robfold.github.io" ||
        !/^\/muse-pool\/(?:index\.html)?$/.test(window.location.pathname)) return;
+    var clean = cleanProperties(event, properties || {});
+    if(!clean) return;
+    if(event !== "muse_pool_view"){
+      // Actions ride on the visit's SDK; before it loads they wait briefly in memory.
+      if(metricsClient) sendAction(metricsClient, event, clean);
+      else if(metricsRequested && pendingActions.length < 20) pendingActions.push([event, clean]);
+      return;
+    }
+    if(metricsRequested) return;
     // Storage must work before the SDK creates any anonymous identity.
     try{
       localStorage.setItem("muse_pool_storage_probe", "1");
       if(localStorage.getItem("muse_pool_storage_probe") !== "1") return;
       localStorage.removeItem("muse_pool_storage_probe");
     }catch(e){ return; }
-    var visitLanguage = properties.language === "en" ? "en" : "ko";
-    var visitEntry = ENTRY_VALUES.indexOf(properties.entry) !== -1 ? properties.entry : "other";
+    metricsRequested = true;
     var sdkScript = document.createElement("script");
     sdkScript.src = "./vendor/posthog-1.467.1.js";
     sdkScript.async = true;
@@ -843,13 +892,21 @@
         rewriteRequestPath:function(url){ url.searchParams.set("ip", "0"); return url; },
         api_transport:"fetch", fetch_options:{credentials:"omit", referrerPolicy:"no-referrer"},
         before_send:function(data){
-          if(measurementExcluded() || data.event !== "muse_pool_view") return null;
+          if(measurementExcluded()) return null;
+          var name = data.event;
+          if(name !== "muse_pool_view" && !Object.prototype.hasOwnProperty.call(ACTION_EVENTS, name)) return null;
+          var given = data.properties || {};
+          var props = {token:metricsKey, distinct_id:given.distinct_id,
+            source:"github_pages", lang:given.lang === "en" ? "en" : "ko",
+            entry:entryValue(given.entry),
+            $process_person_profile:false, $geoip_disable:true, $ip:"0.0.0.0"};
+          if(ACTION_EVENTS[name] === 1){
+            if(SURFACES[given.surface] !== 1) return null;
+            props.surface = given.surface;
+          }
           // Reconstruct the envelope: default URL, device, session and person
           // enrichment must not survive serialization, including top-level sets.
-          return {event:"muse_pool_view", uuid:data.uuid, timestamp:data.timestamp,
-            properties:{token:metricsKey, distinct_id:data.properties.distinct_id,
-              source:"github_pages", lang:visitLanguage, entry:visitEntry,
-              $process_person_profile:false, $geoip_disable:true, $ip:"0.0.0.0"}};
+          return {event:name, uuid:data.uuid, timestamp:data.timestamp, properties:props};
         },
         loaded:function(client){
           var retryQueue = client._retryQueue;
@@ -859,20 +916,25 @@
             if(measurementExcluded() || client.has_opted_out_capturing()) return;
             return attempt.apply(this, arguments);
           };
-          if(!measurementExcluded() && !client.has_opted_out_capturing())
-            client.capture("muse_pool_view", {}, {transport:"fetch", send_instantly:true});
+          if(measurementExcluded() || client.has_opted_out_capturing()){ pendingActions = []; return; }
+          client.capture("muse_pool_view", clean, {transport:"fetch", send_instantly:true});
+          metricsClient = client;
+          var waiting = pendingActions; pendingActions = [];
+          waiting.forEach(function(item){ sendAction(client, item[0], item[1]); });
         }
       });
     };
     document.head.appendChild(sdkScript);
   }
-  function measure(event){
+  function measure(event, surface){
     try{
-      var metrics = window.musePoolMetrics || {enabled:true, capture:captureVisit};
+      var metrics = window.musePoolMetrics || {enabled:true, captureActions:true, capture:captureVisit};
       if(!metrics || metrics.enabled !== true || typeof metrics.capture !== "function") return;
       if(event !== "muse_pool_view" && metrics.captureActions !== true) return;
       if(measurementExcluded()) return;
-      var result = metrics.capture(event, {source:"github_pages", language:lang, entry:entry});
+      var props = {source:"github_pages", language:lang, entry:entry};
+      if(surface) props.surface = surface;
+      var result = metrics.capture(event, props);
       if(result && typeof result.catch === "function") result.catch(function(){});
     }catch(e){ /* Measurement must never interrupt page actions. */ }
   }
@@ -915,7 +977,7 @@
     for(var j=0;j<ph.length;j++) ph[j].setAttribute("placeholder", t(ph[j].getAttribute("data-i18n-placeholder")));
     var btns = document.querySelectorAll(".lang button");
     for(var m=0;m<btns.length;m++) btns[m].setAttribute("aria-pressed", String(btns[m].getAttribute("data-lang") === lang));
-    document.title = lang === "ko" ? "Muse 초대코드 로테이션 풀 · 지금 쓰는 코드" : "Muse Invite Code Rotation Pool";
+    document.title = lang === "ko" ? "Muse 초대코드 로테이션 풀 · 공유 코드 뽑기" : "Muse Invite Code Rotation Pool";
     if(persist){ try{ localStorage.setItem("muse-pool-lang", lang); }catch(e){} }
     renderPool();
     paintDraw();
@@ -965,9 +1027,10 @@
       else toast(state === "success" ? t("pool.copied", {code:text}) : t("pool.copyFail"));
       return true;
     }
-    var failed = function(){ feedback("failure"); };
+    var surface = isDraw ? "draw" : btn && btn.classList.contains("copy-main") ? "verified" : "pool";
+    var failed = function(){ measure("muse_code_copy_fail", surface); feedback("failure"); };
     var done = function(){
-      measure("muse_code_copy_success");
+      measure("muse_code_copy_success", surface);
       if(!feedback("success")) return;
       showCopyNote(btn);
       if(btn){ btn.classList.add("done"); setTimeout(function(){ btn.classList.remove("done"); }, 1600); }
@@ -1014,27 +1077,108 @@
 
   var REPORT_RE = /^\s*\[(USED|WORKED|FAIL|OK)\]\s*([A-Z0-9]{6})(?![A-Z0-9])/i;
 
-  function codesFromIssue(issue){
-    // Read fields, not arbitrary six-letter words in the surrounding prose.
-    var fields = [issue.title || "", issue.body || ""];
-    var all = [];
-    for(var i=0;i<fields.length;i++){
-      var text = fields[i].replace(/https?:\/\/\S+/gi, "").replace(/[*`]/g, "");
-      var labelled = text.match(/(?:^|\s|\[)(?:invite\s+codes?|codes?|(?:초대\s*)?코드|邀请码|邀請碼|\[invite\])[\s\]:：-]+([a-z0-9]{6}(?:\s*[,/，、]\s*[a-z0-9]{6})*)(?![a-z0-9])/i);
-      var leading = text.match(/^\s*([A-Z0-9]{6})(?=\s|[,，。—-])/);
-      var values = labelled ? labelled[1].split(/\s*[,/，、]\s*/) : [];
-      // Contributors also post one code per line, often as a Markdown list.
-      text.split(/\r?\n/).forEach(function(line){
-        var item = line.match(/^\s*(?:(?:[-+•]|\d+[.)])\s+)?([a-z0-9]{6})\s*$/i);
-        if(item) values.push(item[1]);
-      });
-      if(!values.length && leading) values.push(leading[1]);
-      var found = Array.from(new Set(values.map(function(code){ return code.toUpperCase(); }))).filter(function(code){
-        return !/^(INVITE|REDEEM|TOKENS|REWARD|WITHIN|PLEASE|SHARED|SIGNUP|UNUSED|WORKED)$/.test(code);
-      });
-      all = all.concat(found);
+  // A code is read only where its shape AND its position both say "code".
+  // Shape: see isCodeValue. A token mixing letters and digits is code-like. An
+  // all-letters token (written in capitals) or an all-digits token must stand
+  // out from ordinary text: right after a code label in a normal sentence, or
+  // alone on a line under a code label, or as the whole title. So "the code
+  // leaves" / "save the code before" / "THE CODE LEAVES THE ROTATION" / a lone
+  // "THANKS" are never codes, while real letters-only codes such as "JALANN"
+  // still are. No per-word exceptions. All patterns are linear-time.
+  var CODE_LABEL_RE = /(^|[^a-z])((?:(?:invite|referral|share|shared)\s*)?codes?|(?:초대\s*)?코드|邀请码|邀請碼|招待コード|\[(?:invite|share|codes?)[^\]\n]{0,20}\])/gi;
+  var CODE_SEP = /^[\s\]】)）]*(?:(?:은|는|이|가|は|が|是|为|為|[:：=\-—–>→⇒➡])[\s️]*)*(?:[←-⯿☀-➿️]|[\uD83C-\uDBFF][\uDC00-\uDFFF]){0,3}\s*/;
+  var CODE_LIST_RE = /^([a-z0-9]{6})(?![a-z0-9])((?:\s*(?:[,/，、;|&]|\band\b|\bor\b|和|及|및)\s*[a-z0-9]{6}(?![a-z0-9]))*)/i;
+  var LIST_SPLIT = /\s*(?:[,/，、;|&]|\band\b|\bor\b|和|及|및)\s*/i;
+  var PROSE = /[a-z぀-ヿ㐀-鿿가-힯]/;
+  // One rule for the submit form and the reader: six capital letters/digits,
+  // not a placeholder such as XXXXXX or 000000, not a template word. Whatever
+  // the form accepts, the reader takes back from the issue the form opens.
+  function isCodeValue(code){
+    return /^[A-Z0-9]{6}$/.test(code) && !/^(.)\1{5}$/.test(code) &&
+      !/^(INVITE|REDEEM|TOKENS|REWARD|WITHIN|PLEASE|SHARED|SIGNUP|UNUSED|WORKED)$/.test(code);
+  }
+  function codeShaped(tok){
+    return isCodeValue(tok.toUpperCase()) && (/[0-9]/.test(tok) || tok === tok.toUpperCase());
+  }
+  // Letters mixed with digits look like a code anywhere a code goes. All letters
+  // or all digits (a word, a date, a count) need the stricter placement.
+  function mixed(tok){ return /[0-9]/.test(tok) && /[A-Za-z]/.test(tok); }
+  function listAt(text){
+    var m = text.match(CODE_LIST_RE);
+    return m ? { codes:m[0].split(LIST_SPLIT), after:text.slice(m[0].length) } : { codes:[], after:text };
+  }
+  function hasLabel(line){
+    CODE_LABEL_RE.lastIndex = 0;
+    var hit = CODE_LABEL_RE.test(line);
+    CODE_LABEL_RE.lastIndex = 0;
+    return hit;
+  }
+  function codesFromField(raw, isTitle){
+    var text = raw.slice(0, 70000).replace(/https?:\/\/\S+/gi, " ")
+      // "[WORKED] ABC123" inside a share or a how-to is a report example, not a share.
+      .replace(/\[(?:USED|WORKED|FAIL|OK)\]\s*[A-Za-z0-9]{6}/gi, " ")
+      // So is a format example: "for example `ABC123`", "예: ABC123", "sample code: X", "X (example)".
+      .replace(/(?:for\s+example|for\s+instance|e\.g\.|such\s+as|(?:sample|example|dummy|placeholder|fake)(?:\s+invite)?(?:\s+codes?)?|예시|예\s*[:：]|例如|比如|示例|例[:：])[\s:：,，(（]*[`*"'“‘]*[A-Za-z0-9]{6}(?![A-Za-z0-9])/gi, " ")
+      .replace(/[A-Za-z0-9]{6}[`*"'”’]*\s*[(（]\s*(?:example|e\.g\.|sample|placeholder|예시|示例|例)\s*[)）]/gi, " ");
+    var plain = text.replace(/[*`_~"'“”‘’「」『』]/g, "");
+    var lines = plain.split(/\r?\n/);
+    var values = [];
+    function take(list, strictOk){
+      list.forEach(function(tok){ if(codeShaped(tok) && (mixed(tok) || strictOk)) values.push(tok); });
     }
-    return Array.from(new Set(all));
+    // 1. After a label: "Code: X", "邀请码：X", "[Invite Code] X", "초대코드는 X", "code submission: X".
+    lines.forEach(function(line){
+      var prose = PROSE.test(line);
+      CODE_LABEL_RE.lastIndex = 0;
+      var m;
+      while((m = CODE_LABEL_RE.exec(line))){
+        var rest = line.slice(m.index + m[0].length, m.index + m[0].length + 200);
+        var direct = listAt(rest.slice(rest.match(CODE_SEP)[0].length));
+        if(direct.codes.length){
+          // In an all-capitals sentence a following word is only a code when nothing else follows it.
+          take(direct.codes, prose || /^\s*($|[.。!！,，(（—–\-])/.test(direct.after));
+          continue;
+        }
+        var gap = rest.match(/^[^.。!?！？:：\n]{0,40}[:：]\s*/);
+        if(gap) take(listAt(rest.slice(gap[0].length)).codes, prose);
+      }
+    });
+    // 2. Code(s) on their own line, often a Markdown list item with a note:
+    //    "- **FZ8J9C**（还可使用 30 次）". An all-letters or all-digits line needs a code label
+    //    on the nearest line above that is not a list item, and nothing after it.
+    var context = false, codeRun = false;
+    lines.forEach(function(line){
+      // A blank line after a run of codes ends that label's block.
+      if(!line.trim()){ if(codeRun) context = codeRun = false; return; }
+      var item = line.match(/^\s*((?:[-+*•]|\d+[.)])\s+)?(.*)$/);
+      var head = listAt(item[2]);
+      if(head.codes.length){
+        var lineOk = /^\s*($|[（(—–\-:：,，。])/.test(head.after);
+        var strictOk = context && /^\s*($|[（(])/.test(head.after);
+        if(lineOk) take(head.codes, strictOk);
+        codeRun = codeRun || lineOk;
+      }
+      // Code lines keep the label context so stacked codes under one label all count.
+      // A six-letter heading like "Invite code" starts with a token that
+      // looks like a code but is rejected by the form. Keep its label.
+      if(!item[1] && (!head.codes.length || !isCodeValue(head.codes[0].toUpperCase())))
+        context = hasLabel(line);
+    });
+    // 3. Emphasised token with a digit: **X1Y2Z3** or `X1Y2Z3`.
+    text.replace(/(\*\*|`)([A-Za-z0-9]{6})\1/g, function(all, mark, tok){ take([tok], false); return all; });
+    // 4. A title that starts with the code as written: "4DQ65P — free invite code",
+    //    "QWERTZ", "ZN1M5X / NUEOYD - ...". All letters or all digits needs a separator after it.
+    if(isTitle){
+      var lead = listAt(plain.replace(/^\s+/, ""));
+      var caps = lead.codes.filter(function(tok){ return tok === tok.toUpperCase(); });
+      if(caps.length === lead.codes.length && /^\s*($|[\s,，。—–\-:：(（|])/.test(lead.after)){
+        take(caps, /^\s*($|[,，。—–\-:：(（|])/.test(lead.after));
+      }
+    }
+    return values.map(function(code){ return code.toUpperCase(); });
+  }
+  function codesFromIssue(issue){
+    return Array.from(new Set(codesFromField(issue.title || "", true).concat(codesFromField(issue.body || "", false))));
   }
   function seatsFromIssue(issue){
     var m = (issue.body || "").match(/(?:seats?|remaining|남은\s*자리)\s*[:：]?\s*(\d{1,2})/i);
@@ -1077,7 +1221,8 @@
     var list = [];
     var vUsed = (globalReports.used[VERIFIED.code] || 0) + (rot.used[VERIFIED.code] || 0) * 2;
     if(vUsed < 3){
-      list.push({ code:VERIFIED.code, seats:VERIFIED.seats, status:"verified", featured:true, createdAt:"2026-12-10T00:00:00Z" });
+      var vWorked = (globalReports.worked[VERIFIED.code] || 0) + (rot.worked[VERIFIED.code] || 0);
+      list.push({ code:VERIFIED.code, seats:VERIFIED.seats, status:vWorked ? "verified" : "new", featured:true, createdAt:"2026-12-10T00:00:00Z" });
     }
     for(var i=0;i<codes.length;i++){
       if(codes[i].status !== "dead") list.push(codes[i]);
@@ -1108,6 +1253,7 @@
     if(!pick){
       document.getElementById("drawIdle").innerHTML =
         '<div class="state"><b>' + esc(t("draw.empty")) + '</b>' + esc(t("draw.emptyDesc")) + '</div>';
+      measure("muse_draw_empty");
       return;
     }
     rot.shown[pick.code] = Date.now();
@@ -1115,6 +1261,8 @@
     rot.draws = (rot.draws || 0) + 1;
     saveRot();
     showDraw(pick);
+    // A code was shown. Whether it works is only known from later reports.
+    measure("muse_draw_success");
   }
 
   var current = null;
@@ -1144,8 +1292,8 @@
     document.getElementById("drawCopy").setAttribute("data-copy", current.code);
 
     var badges = "";
-    if(current.featured) badges += '<span class="tag verified">VERIFIED</span>';
-    if(current.status === "verified" && !current.featured) badges += '<span class="tag verified">' + esc(t("pool.badgeVerified")) + '</span>';
+    if(current.featured) badges += '<span class="tag rot">' + esc(t("v.badge")) + '</span>';
+    if(current.status === "verified") badges += '<span class="tag verified">' + esc(t("pool.badgeVerified")) + '</span>';
     if(current.status === "doubt") badges += '<span class="tag doubt">' + esc(t("pool.badgeDoubt")) + '</span>';
     if(current.seats != null) badges += '<span class="tag seat">' + esc(t("pool.seatN", {n:current.seats})) + '</span>';
     document.getElementById("drawBadges").innerHTML = badges;
@@ -1203,8 +1351,11 @@
     else { rot.used[code] = (rot.used[code] || 0) + 1; }
     saveRot();
     enrich();
+    // The featured entry is built per draw, so refresh its report-based status here.
+    if(current.featured && kind === "worked") current.status = "verified";
     reportKind = kind;
     paintDraw();
+    paintVerifiedReports();
 
     if(code === VERIFIED.code && kind === "used"){
       verifiedWarned = true;
@@ -1213,7 +1364,19 @@
     renderPool();
   }
 
+  // Featured code: show only GitHub reports (real use), never a seat estimate.
+  function paintVerifiedReports(){
+    var el = document.getElementById("verifiedReports");
+    var bar = document.getElementById("seatBarWrap");
+    if(bar) bar.setAttribute("aria-label", t("v.seatBar"));
+    if(!el) return;
+    // Same sources as the draw/pool badges: GitHub reports plus this browser's own.
+    var w = (globalReports.worked[VERIFIED.code] || 0) + (rot.worked[VERIFIED.code] || 0);
+    var u = (globalReports.used[VERIFIED.code] || 0) + (rot.used[VERIFIED.code] || 0);
+    el.textContent = (w || u) ? t("v.reports", {w:w, u:u}) : t("v.reportsNone");
+  }
   function applySeatWarn(){
+    paintVerifiedReports();
     if(!verifiedWarned) return;
     var note = document.getElementById("seatNote");
     note.textContent = t("v.seatWarn");
@@ -1343,6 +1506,7 @@
         });
         poolState = "ready";
         enrich();
+        paintVerifiedReports();
       })
       .catch(function(){ poolState = "error"; })
       .then(function(){
@@ -1406,7 +1570,7 @@
   }
   function validCode(){
     var code = input.value.trim().toUpperCase();
-    if(!/^[A-Z0-9]{6}$/.test(code)){ field.classList.add("invalid"); input.focus(); return null; }
+    if(!isCodeValue(code)){ field.classList.add("invalid"); input.focus(); return null; }
     field.classList.remove("invalid");
     return code;
   }
@@ -1435,14 +1599,18 @@
     }
   });
 
-  document.querySelectorAll("[data-muse-tools]").forEach(function(museTools){
-    museTools.addEventListener("click", function(ev){
-      if(!ev.defaultPrevented) measure("muse_tools_click");
-    });
-    museTools.addEventListener("auxclick", function(ev){
-      if(ev.button === 1 && !ev.defaultPrevented) measure("muse_tools_click");
-    });
-  });
+  // Outbound links: muse.ai join, Loved by Agents tools and picks. Counts the
+  // click only; arrival is measured on the destination, sign-up is unmeasured.
+  function measureOutbound(ev){
+    if(ev.defaultPrevented) return;
+    var link = ev.target && ev.target.closest ? ev.target.closest("[data-measure]") : null;
+    if(!link) return;
+    var kind = link.getAttribute("data-measure");
+    if(kind !== "join" && kind !== "tools" && kind !== "picks") return;
+    measure("muse_" + kind + "_click", link.getAttribute("data-surface"));
+  }
+  document.addEventListener("click", measureOutbound);
+  document.addEventListener("auxclick", function(ev){ if(ev.button === 1) measureOutbound(ev); });
 
   /* ---------------- init ---------------- */
   document.querySelectorAll(".lang button").forEach(function(b){
