@@ -35,8 +35,8 @@ test('real SDK serializes only allowlisted fields and no secondary requests',asy
  const b=await boot();try{
  assert.equal(b.requests.length,1);const r=b.requests[0],p=payload(r);
  assert.deepEqual(Object.keys(p).sort(),['event','properties','timestamp','uuid'].sort());
- assert.deepEqual(Object.keys(p.properties).sort(),['token','distinct_id','source','lang','$process_person_profile','$geoip_disable','$ip'].sort());
- assert.equal(p.properties.lang,'ko');assert.equal(p.properties.source,'github_pages');assert.ok(p.properties.distinct_id);
+ assert.deepEqual(Object.keys(p.properties).sort(),['token','distinct_id','source','lang','entry','$process_person_profile','$geoip_disable','$ip'].sort());
+ assert.equal(p.properties.lang,'ko');assert.equal(p.properties.source,'github_pages');assert.equal(p.properties.entry,'other');assert.ok(p.properties.distinct_id);
  assert.equal(p.properties.$ip,'0.0.0.0');assert.equal(p.properties.$geoip_disable,true);
  assert.doesNotMatch(r.init.body,/SECRET|PRIVATE|\$current_url|\$device|\$session|\$set|\$referrer/);
  assert.equal(r.init.referrerPolicy,'no-referrer');assert.equal(r.init.credentials,'omit');
@@ -66,3 +66,11 @@ for(const lang of ['ko','en'])test('normal '+lang+' visit control without automa
  const b=await boot({url:'https://robfold.github.io/muse-pool/',saved:{'muse-pool-lang':lang},nav:{webdriver:false,userAgent:'Mozilla/5.0 Chrome/159.0.0.0 Safari/537.36'}});
  try{assert.equal(b.loads.length,1);assert.equal(b.requests.length,1);assert.equal(payload(b.requests[0]).properties.lang,lang);}finally{b.close()}
 });
+
+for(const [query,entry,lang] of [['from=gh_readme&lang=en','gh_readme','en'],['from=gh_guide&lang=ko','gh_guide','ko'],['from=gh_new_issue','gh_new_issue','ko'],['from=gh_about','gh_about','ko'],['from=evil&lang=fr','other','ko'],['from=ABC123','other','ko']])test('entry '+query+' sends one fixed value and cleans the address',async()=>{
+ const b=await boot({url:'https://robfold.github.io/muse-pool/?'+query+'#draw',nav:{webdriver:false,userAgent:'Mozilla/5.0 Chrome/159.0.0.0 Safari/537.36'}});
+ try{assert.equal(b.requests.length,1);const p=payload(b.requests[0]);assert.equal(p.properties.entry,entry);assert.equal(p.properties.lang,lang);
+ assert.equal(b.w.location.search,'');assert.equal(b.w.location.hash,'#draw');assert.doesNotMatch(b.requests[0].init.body,/ABC123|evil/);
+ assert.equal(b.w.document.documentElement.lang,lang);assert.equal(b.w.localStorage.getItem('muse-pool-lang'),null);}finally{b.close()}
+});
+test('qa flag still blocks measurement on an entry link',async()=>{const b=await boot({url:'https://robfold.github.io/muse-pool/?from=gh_readme&qa=1',nav:{webdriver:false,userAgent:'Mozilla/5.0 Chrome/159.0.0.0 Safari/537.36'}});try{assert.equal(b.loads.length,0);assert.equal(b.requests.length,0);assert.equal(b.w.location.search,'?qa=1')}finally{b.close()}});

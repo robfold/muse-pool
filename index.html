@@ -758,6 +758,26 @@
 
   var lang = "ko";
 
+  /* GitHub entry links carry one fixed value (?from=gh_*) and an optional
+     ?lang=. Only allowlisted values survive; anything else becomes "other".
+     No code, author or referrer is read or sent. */
+  var ENTRY_VALUES = ["gh_readme", "gh_guide", "gh_new_issue", "gh_about"];
+  var entry = "other", entryLang = null;
+  try{
+    if(window.location){
+      var landing = new URL(window.location.href);
+      var from = landing.searchParams.get("from"), qLang = landing.searchParams.get("lang");
+      if(ENTRY_VALUES.indexOf(from) !== -1) entry = from;
+      if(qLang === "ko" || qLang === "en") entryLang = qLang;
+      if(landing.searchParams.has("from") || landing.searchParams.has("lang")){
+        landing.searchParams.delete("from"); landing.searchParams.delete("lang");
+        // Shared or bookmarked copies of this page must not repeat the entry value.
+        if(window.history && window.history.replaceState)
+          window.history.replaceState(window.history.state, "", landing.pathname + landing.search + landing.hash);
+      }
+    }
+  }catch(e){ entry = "other"; entryLang = null; }
+
   /* Only this page's anonymous visit is collected. Load the pinned SDK after
      checking privacy and verification signals, never from a third-party CDN. */
   var metricsKey = "phc_nJFNYWt2YkFoUh7KesQuHucjxPht4Eq8mWYz79oxgFhJ";
@@ -797,6 +817,7 @@
       localStorage.removeItem("muse_pool_storage_probe");
     }catch(e){ return; }
     var visitLanguage = properties.language === "en" ? "en" : "ko";
+    var visitEntry = ENTRY_VALUES.indexOf(properties.entry) !== -1 ? properties.entry : "other";
     var sdkScript = document.createElement("script");
     sdkScript.src = "./vendor/posthog-1.467.1.js";
     sdkScript.async = true;
@@ -823,7 +844,7 @@
           // enrichment must not survive serialization, including top-level sets.
           return {event:"muse_pool_view", uuid:data.uuid, timestamp:data.timestamp,
             properties:{token:metricsKey, distinct_id:data.properties.distinct_id,
-              source:"github_pages", lang:visitLanguage,
+              source:"github_pages", lang:visitLanguage, entry:visitEntry,
               $process_person_profile:false, $geoip_disable:true, $ip:"0.0.0.0"}};
         },
         loaded:function(client){
@@ -847,7 +868,7 @@
       if(!metrics || metrics.enabled !== true || typeof metrics.capture !== "function") return;
       if(event !== "muse_pool_view" && metrics.captureActions !== true) return;
       if(measurementExcluded()) return;
-      var result = metrics.capture(event, {source:"github_pages", language:lang});
+      var result = metrics.capture(event, {source:"github_pages", language:lang, entry:entry});
       if(result && typeof result.catch === "function") result.catch(function(){});
     }catch(e){ /* Measurement must never interrupt page actions. */ }
   }
@@ -1425,6 +1446,7 @@
   });
   var saved = null;
   try{ saved = localStorage.getItem("muse-pool-lang"); }catch(e){}
+  if(entryLang) saved = entryLang;
   if(!saved) saved = (navigator.language || "ko").toLowerCase().indexOf("ko") === 0 ? "ko" : "en";
   applyLang(saved, false);
   measure("muse_pool_view");

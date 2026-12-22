@@ -4,6 +4,11 @@
 
 > 비공식 커뮤니티 프로젝트입니다. Meta·Muse와 아무 제휴 관계가 없습니다.
 
+### 🎲 [지금 되는 코드 뽑기 →](https://robfold.github.io/muse-pool/?from=gh_readme&lang=ko#draw) · [Draw a working code →](https://robfold.github.io/muse-pool/?from=gh_readme&lang=en#draw)
+
+- **한국어** — 이슈를 하나씩 열어 볼 필요 없이, 실패 신고가 적은 코드부터 한 번에 뽑고 복사합니다. 복사한 뒤에는 뮤즈가 고른 도구와 추천 이유도 볼 수 있습니다.
+- **English** — Skip scrolling through issues: draw one code with the fewest failure reports and copy it in one tap. After copying, you can also see the tools Muse picks and why.
+
 - 라이브: <https://robfold.github.io/muse-pool/>
 - 저장소: <https://github.com/robfold/muse-pool>
 - 가입: <https://muse.ai/join>
@@ -35,13 +40,15 @@
 
 풀은 **GitHub Issues를 데이터베이스로** 씁니다. 읽기는 인증이 필요 없습니다.
 
-- **코드 등록** — [새 이슈](https://github.com/robfold/muse-pool/issues/new)에서 제목을 6자리 코드로, 본문에 `남은 자리: 28` 같은 한 줄을 적습니다.
+- **코드 등록** — 페이지의 [코드 올리기](https://robfold.github.io/muse-pool/?from=gh_readme#pool)에서 6자리를 확인한 뒤 이슈를 열거나, [새 이슈](https://github.com/robfold/muse-pool/issues/new/choose)에서 제목을 6자리 코드로, 본문에 `남은 자리: 28` 같은 한 줄을 적습니다.
 - **신고** — 제목을 `[WORKED] ABC123` 또는 `[USED] ABC123` 형식으로 남깁니다. 페이지가 이 제목을 집계합니다.
 - 이슈를 **닫으면** 그 코드는 종료로 처리되어 회전에서 빠집니다.
 
 ## 개인정보
 
 페이지와 저장소에는 어떤 개인정보도 넣지 않습니다. 코드 6자리 외에는 이름·이메일·핸들·IP를 수집하거나 저장하지 않고, 방문자 상태는 각자 브라우저에만 남습니다.
+
+GitHub의 링크에는 `?from=gh_readme`처럼 **어느 입구에서 왔는지만** 나타내는 고정 값이 붙습니다(`gh_readme`·`gh_guide`·`gh_new_issue`·`gh_about`). 페이지는 이 값을 익명 방문 집계에만 쓰고, 읽은 직후 주소에서 지웁니다. 코드·작성자·이전 페이지 주소는 보내지 않습니다.
 
 ## 로컬에서 열기
 
