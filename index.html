@@ -300,6 +300,15 @@
     .toast{transform:translate(-50%,0)}
   }
   .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .ga-choice:not([hidden]){position:fixed;z-index:40;inset:auto 12px max(12px,env(safe-area-inset-bottom));margin:auto;max-width:670px;display:flex;align-items:center;gap:14px;background:#171724;border:1px solid #47475e;border-radius:15px;padding:14px 18px;box-shadow:0 5px 28px #0007}
+  .ga-choice p{font-size:13px;line-height:1.55;margin:0}
+  .ga-choice div{display:flex;gap:8px;flex:none}
+  .ga-choice button{border:1px solid #767d95;border-radius:10px;background:var(--bg2);color:var(--text);padding:8px 16px;min-height:42px;font-size:14px;cursor:pointer}
+  .ga-choice button:hover,.ga-choice button:focus-visible{border-color:var(--accent2)}
+  .ga-settings{color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer}
+  @media(max-width:560px){.ga-choice:not([hidden]){display:block;padding:12px 14px}.ga-choice div{margin-top:9px}.ga-choice button{flex:1}}
+  body:has(#submit:target) .ga-choice:not([hidden]){position:static;margin:12px auto}
+  @media(max-height:520px){.ga-choice:not([hidden]){position:static;margin:12px auto}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -572,12 +581,20 @@
 
 <footer>
   <div class="wrap f-in">
-    <p class="disclaimer" data-i18n="foot.metrics">익명 이용 통계: 방문과 뽑기·복사·외부 링크 클릭 횟수만 셉니다. 초대코드·입력값·주소·IP는 보내지 않습니다. 브라우저의 추적 거부(DNT·GPC) 설정을 따릅니다.</p>
+    <p class="disclaimer" data-i18n="foot.metrics">PostHog로 방문과 뽑기·복사·링크 클릭을 익명 집계합니다. 추적 거부(DNT·GPC) 설정을 따릅니다.</p>
+    <button class="ga-settings" id="gaSettings" type="button" data-i18n="ga.settings" hidden>Google 통계 설정</button>
     <p class="disclaimer" data-i18n="foot.left">비공식 커뮤니티 페이지입니다. Meta·Muse와 제휴 관계가 없으며, 가입과 초대코드 입력은 <a data-measure="join" data-surface="footer" href="https://muse.ai/join" target="_blank" rel="noopener noreferrer">muse.ai</a>에서 직접 진행하세요.</p>
     <p class="foot-meta"><a href="https://github.com/robfold/muse-pool" target="_blank" rel="noopener noreferrer" data-i18n="foot.repo">코드 풀 저장소</a><span class="foot-credit" data-i18n="foot.credit">제작 robfold · <a href="https://robfold.dev" target="_blank" rel="noopener">robfold.dev</a> · <a href="https://x.com/robfold" target="_blank" rel="noopener">@robfold</a></span></p>
   </div>
 </footer>
 
+<aside class="ga-choice" id="gaChoice" aria-labelledby="gaText" hidden>
+  <p id="gaText" data-i18n="ga.info">방문과 뽑기·복사·링크 클릭을 분석하기 위해 Google Analytics 쿠키를 허용하시겠어요? 선택은 아래 설정에서 바꿀 수 있습니다.</p>
+  <div>
+    <button type="button" id="gaNo" data-i18n="ga.no">거부</button>
+    <button type="button" id="gaYes" data-i18n="ga.yes">허용</button>
+  </div>
+</aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -674,7 +691,11 @@
       "faq.a6":"코드는 Muse가 서버에서 검증하므로, 잘못된 코드는 입력 단계에서 거절될 뿐 계정에 문제가 생기지 않습니다. 다만 코드를 빌미로 개인정보나 결제를 요구하는 곳은 피하세요.",
       "faq.q7":"이 페이지는 메타 공식인가요?",
       "faq.a7":"아닙니다. 사용자들이 코드를 나누려고 만든 비공식 페이지이고, Meta·Muse와 아무 제휴 관계가 없습니다. 가입과 코드 입력은 muse.ai에서 직접 하세요.",
-      "foot.metrics":"익명 이용 통계: 방문과 뽑기·복사·외부 링크 클릭 횟수만 셉니다. 초대코드·입력값·주소·IP는 보내지 않습니다. 브라우저의 추적 거부(DNT·GPC) 설정을 따릅니다.",
+      "foot.metrics":"PostHog로 방문과 뽑기·복사·링크 클릭을 익명 집계합니다. 추적 거부(DNT·GPC) 설정을 따릅니다.",
+      "ga.settings":"Google 통계 설정",
+      "ga.info":"방문과 뽑기·복사·링크 클릭을 분석하기 위해 Google Analytics 쿠키를 허용하시겠어요? 선택은 아래 설정에서 바꿀 수 있습니다.",
+      "ga.yes":"허용",
+      "ga.no":"거부",
       "foot.left":"비공식 커뮤니티 페이지입니다. Meta·Muse와 제휴 관계가 없으며, 가입과 초대코드 입력은 <a data-measure=\"join\" data-surface=\"footer\" href=\"https://muse.ai/join\" target=\"_blank\" rel=\"noopener noreferrer\">muse.ai</a>에서 직접 진행하세요.",
       "foot.repo":"코드 풀 저장소",
       "foot.credit":"제작 robfold · <a href=\"https://robfold.dev\" target=\"_blank\" rel=\"noopener\">robfold.dev</a> · <a href=\"https://x.com/robfold\" target=\"_blank\" rel=\"noopener\">@robfold</a>",
@@ -758,7 +779,11 @@
       "faq.a6":"Muse validates every code on its servers, so an invalid code is simply rejected — it won't harm your account. Still, avoid anyone asking for personal data or payment in exchange for a code.",
       "faq.q7":"Is this an official Meta page?",
       "faq.a7":"No. It's an unofficial page where users share codes, not affiliated with Meta or Muse. Sign up and redeem on muse.ai.",
-      "foot.metrics":"Anonymous usage stats: we count visits and draw, copy and outbound-link clicks only. Invite codes, typed input, URLs and IPs are never sent. Do Not Track and GPC are respected.",
+      "foot.metrics":"PostHog counts visits, draws, copies and link clicks anonymously. We respect Do Not Track and GPC.",
+      "ga.settings":"Google Analytics settings",
+      "ga.info":"Allow Google Analytics cookies to measure visits, draws, copies and link clicks? You can change your choice in the footer.",
+      "ga.yes":"Allow",
+      "ga.no":"Decline",
       "foot.left":"Unofficial community page, not affiliated with Meta or Muse. Sign up and redeem codes directly on <a data-measure=\"join\" data-surface=\"footer\" href=\"https://muse.ai/join\" target=\"_blank\" rel=\"noopener noreferrer\">muse.ai</a>.",
       "foot.repo":"Repo",
       "foot.credit":"Built by robfold · <a href=\"https://robfold.dev\" target=\"_blank\" rel=\"noopener\">robfold.dev</a> · <a href=\"https://x.com/robfold\" target=\"_blank\" rel=\"noopener\">@robfold</a>",
@@ -926,6 +951,105 @@
     };
     document.head.appendChild(sdkScript);
   }
+  // Optional Google Analytics. No Google tags or pings before an explicit opt-in.
+  var gaChoice = "muse_pool_ga4_v1", gaId = "", gaReady = false, gaLoading = false;
+  var gaWaiting = [], gaPanel = document.getElementById("gaChoice");
+  var gaSettings = document.getElementById("gaSettings");
+  function googleEligible(){
+    try{
+      return window.location.origin === "https://robfold.github.io" &&
+        /^\/muse-pool\/(?:index\.html)?$/.test(window.location.pathname) && !measurementExcluded();
+    }catch(e){ return false; }
+  }
+  function allowsGoogle(){
+    try{ return googleEligible() && localStorage.getItem(gaChoice) === "yes"; }
+    catch(e){ return false; }
+  }
+  function gaCommand(){ window.dataLayer.push(arguments); }
+  function googleEvent(name, props){
+    if(!allowsGoogle()) return;
+    var view = name === "muse_pool_view";
+    if(!view && !Object.prototype.hasOwnProperty.call(ACTION_EVENTS, name)) return;
+    var fields = cleanProperties(name, props);
+    if(!fields) return;
+    if(!gaReady){
+      if(!view && gaLoading && gaWaiting.length < 20) gaWaiting.push([name, fields]);
+      return;
+    }
+    fields.send_to = gaId;
+    gaCommand("event", view ? "page_view" : name, fields);
+  }
+  function disableGoogle(){
+    gaWaiting = [];
+    if(!gaId) return;
+    window["ga-disable-" + gaId] = true;
+    // Only remove cookies written by this site, not other projects on the host.
+    document.cookie.split(";").forEach(function(part){
+      var key = part.trim().split("=")[0];
+      if(/^musepool_ga(?:_[A-Z0-9]+)?$/.test(key))
+        document.cookie = key + "=; Max-Age=0; Path=/muse-pool/; Secure; SameSite=Lax";
+    });
+  }
+  async function enableGoogle(){
+    if(!allowsGoogle() || gaLoading) return;
+    if(gaReady){ window["ga-disable-" + gaId] = false; return; }
+    gaLoading = true;
+    try{
+      // The deployment supplies only the public web stream ID, never a server key.
+      var response = await fetch("./ga4.json", {credentials:"omit", referrerPolicy:"no-referrer", redirect:"error"});
+      if(!response.ok) return;
+      var id = (await response.json()).measurementId;
+      if(typeof id !== "string" || !/^G-[A-Z0-9]{6,16}$/.test(id) || !allowsGoogle()) return;
+      gaId = id;
+      window["ga-disable-" + gaId] = false;
+      window.dataLayer = window.dataLayer || [];
+      gaCommand("consent", "default", {analytics_storage:"granted", ad_storage:"denied",
+        ad_user_data:"denied", ad_personalization:"denied"});
+      gaCommand("js", new Date());
+      gaCommand("config", gaId, {send_page_view:false, allow_google_signals:false,
+        allow_ad_personalization_signals:false, cookie_prefix:"musepool", cookie_domain:"none",
+        cookie_path:"/muse-pool/", cookie_flags:"SameSite=Lax;Secure",
+        page_location:SITE, page_referrer:"", page_title:"Muse Invite Code Pool"});
+      gaReady = true;
+      googleEvent("muse_pool_view", {language:lang, entry:entry});
+      gaWaiting.forEach(function(item){
+        if(allowsGoogle()) gaCommand("event", item[0], Object.assign({send_to:gaId},item[1]));
+      });
+      var script = document.createElement("script");
+      script.async = true;
+      script.referrerPolicy = "no-referrer";
+      script.src = "https://www.googletagmanager.com/gtag/js?id=" + gaId;
+      document.head.appendChild(script);
+    }catch(e){ /* Analytics cannot block drawing or copying. */ }
+    finally{ gaLoading = false; gaWaiting = []; }
+  }
+  function initGoogleChoice(){
+    if(!googleEligible()) return;
+    var choice;
+    try{ choice = localStorage.getItem(gaChoice); }catch(e){ return; }
+    gaPanel.hidden = choice === "yes" || choice === "no";
+    gaSettings.hidden = false;
+    gaSettings.addEventListener("click", function(){
+      gaPanel.hidden = false;
+      document.getElementById("gaNo").focus();
+    });
+    function select(value){
+      try{ localStorage.setItem(gaChoice, value); }catch(e){ value = "no"; }
+      gaPanel.hidden = true;
+      if(value === "yes") enableGoogle();
+      else disableGoogle();
+    }
+    document.getElementById("gaYes").addEventListener("click", function(){ select("yes"); });
+    document.getElementById("gaNo").addEventListener("click", function(){ select("no"); });
+    if(window.addEventListener) window.addEventListener("storage", function(e){
+      if(e.key === gaChoice || e.key === null){
+        if(!allowsGoogle()) disableGoogle();
+        gaPanel.hidden = true;
+      }
+    });
+    if(choice === "yes") enableGoogle();
+  }
+
   function measure(event, surface){
     try{
       var metrics = window.musePoolMetrics || {enabled:true, captureActions:true, capture:captureVisit};
@@ -934,6 +1058,9 @@
       if(measurementExcluded()) return;
       var props = {source:"github_pages", language:lang, entry:entry};
       if(surface) props.surface = surface;
+      if(event !== "muse_pool_view"){
+        try{ googleEvent(event, props); }catch(e){ /* Keep the existing counter independent. */ }
+      }
       var result = metrics.capture(event, props);
       if(result && typeof result.catch === "function") result.catch(function(){});
     }catch(e){ /* Measurement must never interrupt page actions. */ }
@@ -1622,6 +1749,7 @@
   if(!saved) saved = (navigator.language || "ko").toLowerCase().indexOf("ko") === 0 ? "ko" : "en";
   applyLang(saved, false);
   measure("muse_pool_view");
+  initGoogleChoice();
   loadPool();
 })();
 </script>
