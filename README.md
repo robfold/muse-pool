@@ -1,8 +1,13 @@
 # Muse 초대코드 로테이션 풀 (Muse Invite Code Rotation Pool)
 
-메타 뮤즈(Meta Muse) 초대코드를 **돌려 쓰는** 1페이지 웹앱입니다. 방문자는 지금 쓸 수 있는 코드를 뽑아 복사하고, 성공·실패를 신고하고, 자기 코드를 풀에 올릴 수 있습니다.
+메타 뮤즈(Meta Muse) 초대코드를 **돌려 쓰는** 1페이지 웹앱입니다. 방문자는 버튼을 눌러 풀에서 코드 하나를 뽑아 복사하고, 성공·실패를 신고하고, 자기 코드를 풀에 올릴 수 있습니다.
 
 > 비공식 커뮤니티 프로젝트입니다. Meta·Muse와 아무 제휴 관계가 없습니다.
+
+### 🎲 [코드 뽑기 →](https://robfold.github.io/muse-pool/?from=gh_readme&lang=ko#draw) · [Draw a code →](https://robfold.github.io/muse-pool/?from=gh_readme&lang=en#draw)
+
+- **한국어** — 이슈를 하나씩 열어 볼 필요 없이, 버튼을 눌러 풀에서 코드 하나를 뽑고 한 번에 복사합니다. 복사한 뒤에는 Loved by Agents에서 뮤즈로 쓸 도구를 비교하거나, 뮤즈에게 좋아하는 제품과 이유를 물어 올릴 수 있습니다.
+- **English** — Skip scrolling through issues: press the button to draw one code from the pool and copy it in one tap. After copying, you can compare tools for Muse on Loved by Agents, or ask Muse for a product it likes and why and post it there.
 
 - 라이브: <https://robfold.github.io/muse-pool/>
 - 저장소: <https://github.com/robfold/muse-pool>
@@ -12,10 +17,10 @@
 
 | 영역 | 동작 |
 | --- | --- |
-| **추천(Verified) 코드** | `JFT6BL`을 상단에 고정. 남은 자리 추정치·복사 버튼·가입 링크 제공 |
+| **운영자 추천 코드** | `JFT6BL`을 상단에 고정. 남은 자리는 미확인으로 표시하고 성공·실패 신고 수만 근거로 보여 줌. 복사 버튼·가입 링크 제공 |
 | **뽑기(로테이션)** | 추천 코드 1개 + 커뮤니티 코드를 "가장 오래 안 나온 순서"로 한 바퀴씩 회전 |
 | **신고** | 뽑은 코드가 됐는지/안 됐는지 기록. 이 브라우저에 즉시 반영, GitHub 이슈로 전체 공유 |
-| **코드 풀** | 공유된 코드 목록·검색·복사·상태 배지(검증 / NEW / 실패 1회 / 종료) |
+| **코드 풀** | 공유된 코드 목록·검색·복사·상태 배지(성공 신고 / NEW / 실패 1회 / 종료, 남은 자리는 등록자 주장으로 표시) |
 | **코드 올리기** | 6자리 검증 후 GitHub 이슈 작성 화면으로 연결(제목 = 코드) |
 | **언어** | 한국어 / 영어 토글 (브라우저 언어 자동 감지, 선택은 localStorage 저장) |
 
@@ -35,13 +40,30 @@
 
 풀은 **GitHub Issues를 데이터베이스로** 씁니다. 읽기는 인증이 필요 없습니다.
 
-- **코드 등록** — [새 이슈](https://github.com/robfold/muse-pool/issues/new)에서 제목을 6자리 코드로, 본문에 `남은 자리: 28` 같은 한 줄을 적습니다.
+- **코드 등록** — 페이지의 [코드 올리기](https://robfold.github.io/muse-pool/?from=gh_readme#submit)에서 6자리를 확인한 뒤 이슈를 열거나, [새 이슈](https://github.com/robfold/muse-pool/issues/new/choose)에서 제목을 6자리 코드로, 본문에 `남은 자리: 28` 같은 한 줄을 적습니다.
 - **신고** — 제목을 `[WORKED] ABC123` 또는 `[USED] ABC123` 형식으로 남깁니다. 페이지가 이 제목을 집계합니다.
 - 이슈를 **닫으면** 그 코드는 종료로 처리되어 회전에서 빠집니다.
 
 ## 개인정보
 
-페이지와 저장소에는 어떤 개인정보도 넣지 않습니다. 코드 6자리 외에는 이름·이메일·핸들·IP를 수집하거나 저장하지 않고, 방문자 상태는 각자 브라우저에만 남습니다.
+페이지와 저장소에는 어떤 개인정보도 넣지 않습니다. 이름·이메일·핸들·IP를 수집하거나 저장하지 않습니다. 신고와 뽑기 순서 같은 방문자 상태는 각자 브라우저에만 남습니다.
+
+### 익명 이용 통계
+
+공개 사이트(`robfold.github.io/muse-pool/`)는 아래 이벤트의 **횟수**만 익명으로 셉니다. 사이트에 함께 들어 있는 고정 버전 SDK로 보내며, 외부 CDN은 쓰지 않습니다.
+
+| 이벤트 | 뜻 |
+| --- | --- |
+| `muse_pool_view` | 페이지 방문 1회 |
+| `muse_draw_success` / `muse_draw_empty` | 뽑기에서 코드가 나옴 / 나올 코드가 없음 |
+| `muse_code_copy_success` / `muse_code_copy_fail` | 코드 복사 성공 / 실패 |
+| `muse_join_click` | muse.ai 가입 링크 클릭 (가입·코드 사용 성공이 아닙니다) |
+| `muse_tools_click` / `muse_picks_click` | Loved by Agents 도구·추천 링크 클릭 |
+| `muse_issue_open` | 코드 올리기 이슈 화면 열기 (이슈 등록이 아닙니다) |
+
+브라우저에 저장한 익명 식별자로 중복 방문을 구분합니다. 이벤트별로 기록하는 항목은 `source`, `lang`(ko/en), `entry`(들어온 고정 입구), `surface`(누른 위치)뿐입니다. 초대코드·클립보드 내용·입력값·주소·검색어·리퍼러·IP·위치는 보내지 않습니다. 브라우저의 DNT·GPC 설정, 자동화 브라우저, 검증용 주소(`?qa=1` 등)에서는 통계 도구를 아예 불러오지 않습니다.
+
+`entry`는 GitHub 링크에 붙은 `?from=` 값으로, **어느 입구에서 왔는지만** 나타냅니다. 허용 값은 `gh_readme`(이 README), `gh_guide`(안내 이슈), `gh_new_issue`(새 이슈 화면의 뽑기 링크), `gh_about`(저장소 소개의 웹사이트 칸), `gh_issue_share`(코드 공유 양식), `gh_issue_report`(신고 양식)입니다. 값이 없거나 목록 밖이면 `other`로 셉니다. 페이지는 이 값을 읽은 직후 주소에서 지우고, 같은 탭을 새로 고칠 때만 유지합니다. 코드·작성자·이전 페이지 주소는 보내지 않습니다.
 
 ## 로컬에서 열기
 
