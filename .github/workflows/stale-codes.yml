@@ -1,0 +1,39 @@
+name: Stale code cleanup
+
+on:
+  schedule:
+    # Daily at 03:17 UTC. Scheduled runs close stale codes (dry_run=false).
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+    inputs:
+      stale_hours:
+        description: Close code issues older than this many hours
+        type: string
+        default: '72'
+        required: false
+      dry_run:
+        description: Preview only. Leave true to list candidates without closing.
+        type: boolean
+        default: true
+        required: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: muse-pool-stale-codes
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Close expired code issues
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STALE_HOURS: ${{ github.event_name == 'workflow_dispatch' && inputs.stale_hours || '72' }}
+          # Manual runs default to preview. The daily schedule actually closes.
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+        run: node scripts/run-stale-codes.cjs

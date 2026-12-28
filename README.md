@@ -46,6 +46,7 @@
 - **코드 등록** — 페이지의 [코드 올리기](https://muse.robfold.dev/?from=gh_readme#submit)에서 6자리를 확인한 뒤 이슈를 열거나, [새 이슈](https://github.com/robfold/muse-pool/issues/new/choose)에서 제목을 6자리 코드로, 본문에 `남은 자리: 28` 같은 한 줄을 적습니다.
 - **신고** — 제목을 `[WORKED] ABC123` 또는 `[USED] ABC123` 형식으로 남깁니다. 페이지가 이 제목을 집계합니다.
 - 이슈를 **닫으면** 그 코드는 종료로 처리되어 회전에서 빠집니다.
+- 같은 코드의 열린 이슈가 이미 있으면 새 이슈는 중복으로 닫힙니다. 코드 이슈는 72시간이 지나면 만료로 닫힐 수 있습니다. 남은 사용이 있으면 같은 코드로 새 이슈를 열어 주세요.
 
 ## 개인정보
 
@@ -86,7 +87,7 @@ Google 통계를 허용하면 해당 시점부터 Google 태그가 쿠키로 방
 
 ## English
 
-A single-page rotation pool for Meta Muse invite codes. Press **Draw a code** and the pool returns the code you have not seen for the longest time — the featured code comes up once per cycle, success-reported codes go first, and community codes with two failure reports and featured codes with three drop out of the rotation. Share a code or make a report for everyone through GitHub issues. Use the following titles: title = the 6-character code to share, `[WORKED] CODE` or `[USED] CODE` to report. Rotation history stays in your browser. PostHog counts visits and actions. Google Analytics only loads if you opt in. You can change that choice in the footer. Unofficial project, not affiliated with Meta.
+A single-page rotation pool for Meta Muse invite codes. Press **Draw a code** and the pool returns the code you have not seen for the longest time — the featured code comes up once per cycle, success-reported codes go first, and community codes with two failure reports and featured codes with three drop out of the rotation. Share a code or make a report for everyone through GitHub issues. Use the following titles: title = the 6-character code to share, `[WORKED] CODE` or `[USED] CODE` to report. Duplicate open codes are closed against the original issue, and code issues may expire after 72 hours. Rotation history stays in your browser. PostHog counts visits and actions. Google Analytics only loads if you opt in. You can change that choice in the footer. Unofficial project, not affiliated with Meta.
 
 ## About this pool
 Maintained by [robfold](https://github.com/robfold). If the pool saved you a search, a ⭐ helps others find it.
