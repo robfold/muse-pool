@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "test": "node --test *.test.cjs"
+  },
   "dependencies": {
     "jsdom": "26.1.0",
     "posthog-js": "1.467.1"
