@@ -61,7 +61,9 @@ for (const file of ['index.html', '404.html']) {
     assert.equal(redirectOf(file, B + '?from=gh_readme#draw', {}), NEW, 'no URLSearchParams still redirects');
     const html = fs.readFileSync(path.join(root, file), 'utf8');
     assert.match(html, /<meta name="referrer" content="strict-origin-when-cross-origin">/);
-    assert.match(html, /<noscript><meta http-equiv="refresh" content="0; url=https:\/\/muse\.robfold\.dev\/"><\/noscript>/);
+    assert.match(html, /<meta http-equiv="refresh" content="0; url=https:\/\/muse\.robfold\.dev\/">/);
+    assert.doesNotMatch(html, /<noscript>/);
+    assert.ok(html.indexOf('<script>') < html.indexOf('http-equiv="refresh"'), 'query forwarding runs before meta refresh');
     assert.match(html, /<a href="https:\/\/muse\.robfold\.dev\/">/);
   });
   test(`${file} loads no measurement or outside script`, () => {
@@ -71,10 +73,13 @@ for (const file of ['index.html', '404.html']) {
   });
 }
 
-test('old sitemap and ownership file stay in place', () => {
-  assert.match(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), /<loc>https:\/\/robfold\.github\.io\/muse-pool\/<\/loc>/);
+test('Pages sitemap and robots stop advertising the old GitHub URL', () => {
+  const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+  assert.match(sitemap, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
+  assert.doesNotMatch(sitemap, /robfold\.github\.io\/muse-pool/);
+  assert.doesNotMatch(sitemap, /<loc>/);
   const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');
-  assert.match(robots, /Sitemap: https:\/\/robfold\.github\.io\/muse-pool\/sitemap\.xml/);
+  assert.doesNotMatch(robots, /Sitemap: https:\/\/robfold\.github\.io\/muse-pool\/sitemap\.xml/);
   assert.match(robots, /Sitemap: https:\/\/muse\.robfold\.dev\/sitemap\.xml/);
   assert.match(fs.readFileSync(path.join(root, 'google81897dff6331bbb6.html'), 'utf8'), /google-site-verification: google81897dff6331bbb6\.html/);
 });

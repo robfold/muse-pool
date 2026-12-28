@@ -78,11 +78,11 @@ Google 통계를 허용하면 해당 시점부터 Google 태그가 쿠키로 방
 
 [뮤즈풀](https://muse.robfold.dev/)은 Cloudflare Workers와 D1에서 운영합니다. 코드별 뽑기·복사·가입 링크 클릭은 D1에서 횟수만 집계합니다. 이전 공개 버전은 [소스 파일](legacy/index.html.txt)과 회귀 시험으로 보관합니다.
 
-이 저장소의 GitHub Pages 주소(`https://robfold.github.io/muse-pool/`)는 새 주소로 넘기는 안내 페이지만 남깁니다. 주소 뒤의 `?from=`·`?lang=`과 `#draw`·`#submit`은 그대로 넘어갑니다. 안내 페이지는 통계 도구를 불러오지 않습니다.
+이 저장소의 GitHub Pages 주소(`https://robfold.github.io/muse-pool/`)는 새 주소로 넘기는 안내 페이지만 남깁니다. 안내 페이지는 즉시 meta refresh와 정규 URL을 `https://muse.robfold.dev/`로 두고, 주소 뒤의 `?from=`·`?lang=`과 `#draw`·`#submit`은 그대로 넘어갑니다. 안내 페이지는 통계 도구를 불러오지 않습니다. Pages의 `sitemap.xml`은 옛 주소를 더 이상 제출하지 않습니다.
 
 ## 검색 등록 (Google Search Console)
 
-새 주소 <https://muse.robfold.dev/>를 속성으로 등록하고 [사이트맵](https://muse.robfold.dev/sitemap.xml)을 제출합니다. 기존 Pages 속성의 소유 확인 파일은 이 저장소에 그대로 둡니다.
+새 주소 <https://muse.robfold.dev/>를 속성으로 등록하고 [사이트맵](https://muse.robfold.dev/sitemap.xml)을 제출합니다. 기존 Pages 속성의 소유 확인 파일은 이 저장소에 그대로 둡니다. Pages 사이트맵에서 옛 주소를 뺀 뒤에는 Search Console에서 새 사이트맵을 다시 읽고, 옛 주소가 새 주소로 넘어가는지 확인하면 됩니다.
 
 ## English
 
